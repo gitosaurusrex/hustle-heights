@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-15
+
+### Added
+
+- Shop scenes: visiting a location opens a small 3-D view of its interior beside the menu (above it on phones), with a blocky clerk behind the counter.
+- Fourteen clerks, one per location, each with their own look, props and running jokes: Rhonda at Sizzle Shack, Mr. Pell at Granite Trust, Sal at Brickside, Tyler at Corner Grocer, Desmond at Starlight, Skyler at Meridian Tower, Trent at Keystone Realty, Bernard at Parkview Towers, Dev at Voltage, Margaux at Threadline, Dr. Halloway at Northgate, Gus at the Ironworks, Vinnie at Second Chance Pawn and Fern at Willow Park.
+- Clerks say a dry line when you walk in, picked from your situation (already fed, rent owed, broke, working there), and react to what you buy or do, with a matching facial expression.
+- Wall clocks in the shops show town time, from 8:00 at the start of the week to midnight when the hours run out.
+- A sun-yellow scrollbar for the location menu that sits inside its rounded corners.
+
 ## [0.2.0] - 2026-12-15
 
 ### Added
@@ -38,6 +48,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 - One to four players on one screen, each a human or a computer player, with a save at the start of every turn.
 - A credit to *Jones in the Fast Lane* as the game's inspiration, in the README and the How to play panel.
 
-[Unreleased]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/gitosaurusrex/hustle-heights/releases/tag/v0.1.0

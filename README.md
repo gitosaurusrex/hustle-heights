@@ -10,7 +10,7 @@ Hustle Heights is directly inspired by *Jones in the Fast Lane*, the 1990 life-s
 
 ## Play
 
-The whole game is one file, `index.html`. It loads three.js and two Google Fonts from CDNs, so you need an internet connection.
+The game is `index.html`, plus `shop-scenes.js`, which draws the inside of each location when you visit it. It loads three.js and three Google Fonts from CDNs, so you need an internet connection.
 
 Serve the folder and open it in a browser:
 

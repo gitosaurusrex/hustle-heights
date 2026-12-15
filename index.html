@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Caveat:wght@600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a tabletop life-sim game
    IDEA a pop-up board-game town: chunky toy buildings around a ring road, cardboard cards with ink outlines
@@ -132,7 +132,27 @@ details li{margin-bottom:5px}
   #banner{bottom:auto;top:calc(128px + env(safe-area-inset-top,0px))}
   .scores{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (prefers-reduced-motion:reduce){#toast div{animation:none}}
+/* shop scenes: the inside of a location, beside its menu (above it on phones) */
+#panel::-webkit-scrollbar{width:12px}
+#panel::-webkit-scrollbar-track{background:transparent;margin:12px 0}
+#panel::-webkit-scrollbar-button{display:none;height:0}
+#panel::-webkit-scrollbar-thumb{background:var(--sun);border:2px solid var(--ink);border-radius:8px}
+@supports not selector(::-webkit-scrollbar){#panel{scrollbar-width:thin;scrollbar-color:var(--ink) transparent}}
+#scene{position:fixed;z-index:4;top:var(--pt,110px);right:calc(max(16px,env(safe-area-inset-right,0px)) + 396px);width:min(calc(100vw - 444px),820px);height:var(--ph,520px);display:flex;flex-direction:column;overflow:hidden;animation:scin .3s ease-out}
+@keyframes scin{from{transform:translateY(14px) scale(.98);opacity:0}}
+#scene .sv{position:relative;flex:1;min-height:0;border-bottom:2px solid var(--ink);background:#fdf1da}
+#scene canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+#scene .swho{position:absolute;left:12px;bottom:10px;background:var(--ink);color:#fff;padding:5px 11px;border-radius:9px;font-weight:800;font-size:13px;max-width:calc(100% - 24px)}
+#scene .swho span{color:#c9cede;font-weight:700}
+#scene .sx{position:absolute;top:10px;right:10px;z-index:2;box-shadow:2px 2px 0 var(--ink);background:var(--paper)}
+#scene .sline{flex:none;background:#fff6dc;padding:12px 16px;font:700 clamp(16px,1.5vw,20px)/1.25 "Baloo 2",Nunito,sans-serif;min-height:calc(2.5em + 24px)}
+@media (max-width:700px){
+  #panel.shop{max-height:44%!important}
+  #scene{left:10px;right:10px;width:auto;top:var(--ht,140px);height:auto;bottom:calc(44% + 10px)}
+  #scene .sline{font-size:15px;min-height:0;padding:8px 12px}
+  #scene .swho{font-size:12px;bottom:6px;left:8px}
+}
+@media (prefers-reduced-motion:reduce){#toast div,#scene{animation:none}}
 </style>
 
 <div id="stage"></div>
@@ -154,6 +174,7 @@ details li{margin-bottom:5px}
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="shop-scenes.js"></script>
 <script>
 {
 'use strict';
@@ -165,7 +186,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const rnd=Math.random;
 
 /* ================= GAME DATA ================= */
-const VERSION='0.2.0'; // bump on every release, see README
+const VERSION='0.3.0'; // bump on every release, see README
 const WEEK=60, SHIFT=6, SAVE_KEY='hustle-heights-save-v1';
 const COLORS=['#ff5b3a','#2f7de1','#f2b705','#13a39a'];
 const LOCS=[
@@ -257,7 +278,7 @@ const EVENTS=[
 ];
 
 /* ================= STATE ================= */
-let S=null, turnToken=0, openNode=null, walking=false, meOpen=false;
+let S=null, turnToken=0, openNode=null, walking=false, meOpen=false, lastMsg='', visitN=0, sceneVisit=-1;
 const cur=()=>S.players[S.turn];
 const price=n=>Math.round(n*S.eco);
 function newPlayer(cfg,i){return {name:cfg.name,cpu:cfg.cpu,color:COLORS[i],idx:i,hours:WEEK,loc:0,cash:200,bank:0,shares:0,happy:25,home:'brick',rentOwed:0,late:false,job:null,jobWeeks:0,raise:0,exp:0,degrees:[],enrolled:{},clothes:{1:4,2:0,3:0},items:{},food:0,fed:false,starving:false,fun:0,relaxN:0,classes:0,studiedHome:false,worked:0};}
@@ -378,7 +399,7 @@ function perform(p,a){
   const w=canDo(p,a);
   if(w){if(!p.cpu)toast(w,'bad');return false;}
   p.hours-=a.hours;p.cash-=a.cost;
-  const m=a.run();
+  const m=a.run();lastMsg=m||'';
   if(m)say(p,m);
   refresh();
   if(checkWin(p))return true;
@@ -863,15 +884,29 @@ function renderHUD(){
   $('#endBtn').disabled=p.cpu||S.over;$('#meBtn').disabled=false;
   $('#log').hidden=false;
 }
-function openPanel(n,watch){openNode=n;$('#panel').classList.remove('pmin');renderPanel(watch);}
+function openPanel(n,watch){openNode=n;visitN++;$('#panel').classList.remove('pmin');renderPanel(watch);}
 function closePanel(){openNode=null;meOpen=innerWidth>700;if(S&&S.players)renderPanel();}
-function layoutPanel(){const pn=$('#panel'),h=$('#hud');if(innerWidth>700&&!h.hidden){const t=h.getBoundingClientRect().bottom+12;pn.style.top=t+'px';pn.style.maxHeight=`calc(100% - ${t+16}px)`;}else{pn.style.top='';pn.style.maxHeight='';}}
+function layoutPanel(){
+  const pn=$('#panel'),h=$('#hud'),de=document.documentElement.style,shop=pn.classList.contains('shop');
+  const hb=h.hidden?0:h.getBoundingClientRect().bottom;de.setProperty('--ht',(hb+10)+'px');
+  if(innerWidth>700&&!h.hidden){const t=hb+12,H=Math.max(200,Math.min(innerHeight-t-16,640));pn.style.top=t+'px';pn.style.maxHeight=`calc(100% - ${t+16}px)`;pn.style.height=shop?H+'px':'';de.setProperty('--pt',t+'px');de.setProperty('--ph',H+'px');}
+  else{pn.style.top='';pn.style.maxHeight='';pn.style.height=shop?'44%':'';}
+}
+// the shop scene beside the menu: shown for a person (not the computer) standing in a location
+function sceneCtx(p){const st=S.stock;return {eco:S.eco,stockCh:st.prev?(st.price-st.prev)/st.prev:0,jobLoc:p.job?JB[p.job].loc:null,cl:clLevel(p),hours:()=>p.hours};}
+function syncScene(id,p){
+  const SS=window.ShopScenes,pn=$('#panel');if(!SS)return;
+  if(!id){if(SS.showing())SS.hide();sceneVisit=-1;}
+  else if(sceneVisit!==visitN){sceneVisit=visitN;SS.enter(id,p,sceneCtx(p));}
+  const on=!!id&&SS.showing();if(on!==pn.classList.contains('shop')){pn.classList.toggle('shop',on);layoutPanel();}
+}
+document.addEventListener('scenehide',()=>{$('#panel').classList.remove('shop');layoutPanel();});
 function actBtn(a,p,locked){
   const w=locked?'':canDo(p,a);const c=[];if(a.hours)c.push(a.hours+'h');if(a.cost)c.push(money(a.cost));if(a.gain)c.push('+'+money(a.gain));
   return `<button class="act${a.mine?' mine':''}" data-a="${esc(a.id)}" ${w||locked?'disabled':''}><b>${esc(a.label)}</b><span class="c">${c.join(' · ')||'free'}</span>${a.detail?`<span class="d">${esc(a.detail)}</span>`:''}${w&&w!=='Not your home'?`<span class="why">${esc(w)}</span>`:''}</button>`;
 }
 function renderPanel(watch){
-  const pn=$('#panel');if(!S||!S.players||S.over){pn.hidden=true;return;}
+  const pn=$('#panel');if(!S||!S.players||S.over){pn.hidden=true;syncScene(null);return;}
   pn.hidden=false;const p=cur();layoutPanel();
   if(openNode!==null&&p.loc===openNode){
     const l=LOCS[openNode],acts=getActions(p,l.id),locked=p.cpu;
@@ -887,8 +922,9 @@ function renderPanel(watch){
     if(jobs.length){h+=`<div class="sec">Jobs here<span>${p.job?'You: '+esc(JB[p.job].title):'You are unemployed'}</span></div>`;
       h+=jobs.map(a=>{const j=a.job;let b=actBtn(a,p,locked);const req=[`${CL[j.cl]} clothes`];if(j.exp)req.push(`${j.exp} shifts`);j.deg.forEach(d=>req.push(DG[d].name));return b.replace('</button>',`<span class="d">Needs: ${esc(req.join(', '))}</span></button>`);}).join('');}
     pn.innerHTML=h;
+    syncScene(locked||S.fast?null:l.id,p);
   } else {
-    pn.innerHTML=statusHTML(p);
+    pn.innerHTML=statusHTML(p);syncScene(null);
     pn.classList.toggle('pmin',!meOpen);
     const t=$('#pMin');if(t)t.textContent=meOpen?'▾':'▴';
   }
@@ -918,7 +954,7 @@ $('#panel').addEventListener('click',e=>{
   if(e.target.closest('#pMin')){meOpen=!meOpen;renderPanel();return;}
   const b=e.target.closest('.act');if(!b||b.disabled)return;
   const p=cur();if(p.cpu||openNode===null||p.loc!==openNode||S.ending)return;
-  const a=getActions(p,LOCS[openNode].id).find(a=>a.id===b.dataset.a);if(a)perform(p,a);
+  const lid=LOCS[openNode].id,a=getActions(p,lid).find(a=>a.id===b.dataset.a);if(a&&perform(p,a)&&window.ShopScenes&&openNode!==null)ShopScenes.react(lid,a.id,p,sceneCtx(p),lastMsg);
 });
 $('#endBtn').onclick=()=>{const p=cur();if(p.cpu||S.over||walking)return;endTurnSoon();};
 $('#meBtn').onclick=()=>{openNode=null;meOpen=true;renderPanel();};
