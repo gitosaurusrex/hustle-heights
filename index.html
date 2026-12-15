@@ -165,6 +165,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const rnd=Math.random;
 
 /* ================= GAME DATA ================= */
+const VERSION='0.2.0'; // bump on every release, see README
 const WEEK=60, SHIFT=6, SAVE_KEY='hustle-heights-save-v1';
 const COLORS=['#ff5b3a','#2f7de1','#f2b705','#13a39a'];
 const LOCS=[
@@ -937,7 +938,7 @@ function hideModal(){$('#modal').hidden=true;}
 function setupHTML(){
   const saved=loadSave();
   const names=['You','Rae','Milo','Juno'],kinds=['human','cpu','off','off'];
-  return `<h1>Hustle Heights</h1><p class="lede">Fourteen stops around one ring road and sixty hours a week. Land the job, earn the degrees, build the savings and keep smiling. Hit all four goals first to win.</p>
+  return `<h1>Hustle Heights <span class="sub" style="font:700 13px Nunito,sans-serif;vertical-align:middle">v${VERSION}</span></h1><p class="lede">Fourteen stops around one ring road and sixty hours a week. Land the job, earn the degrees, build the savings and keep smiling. Hit all four goals first to win.</p>
   ${saved?`<div class="mrow"><button class="btn primary" id="contBtn">Continue week ${saved.week}</button></div>`:''}
   <h3>Players</h3>${names.map((n,i)=>`<div class="prow"><span class="dot" style="background:${COLORS[i]}"></span><input id="pn${i}" value="${n}" maxlength="14" aria-label="Player ${i+1} name"><select id="pk${i}" aria-label="Player ${i+1} type"><option value="human"${kinds[i]==='human'?' selected':''}>Human</option><option value="cpu"${kinds[i]==='cpu'?' selected':''}>Computer</option><option value="off"${kinds[i]==='off'?' selected':''}>Off</option></select></div>`).join('')}
   <h3>Goals to win</h3>${GOALS.map(([k,n],i)=>`<div class="slider"><label for="gl${k}">${n}</label><input type="range" id="gl${k}" min="10" max="100" step="5" value="${[40,60,40,50][i]}"><small id="gh${k}"></small></div>`).join('')}

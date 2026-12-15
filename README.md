@@ -39,3 +39,22 @@ Then visit http://localhost:8000. Opening `index.html` directly from disk also w
 - Click or tap a building to walk there.
 - Drag to orbit the camera; scroll or pinch to zoom.
 - **End week** ends your turn early. **Me** shows your stats. **Skip ahead** speeds through computer turns.
+
+## Versions and releases
+
+Hustle Heights uses [Semantic Versioning](https://semver.org/). The current version is shown on the title screen, and every release is listed in [CHANGELOG.md](CHANGELOG.md). Until 1.0.0, a new feature bumps the minor number (0.2.0 to 0.3.0) and a fix bumps the patch number (0.2.0 to 0.2.1).
+
+To release a new version:
+
+1. As you make changes, add them under `## [Unreleased]` in `CHANGELOG.md`, grouped as Added, Changed, Fixed or Removed.
+2. Pick the new version number, then rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, add a fresh empty `## [Unreleased]` above it, and update the compare links at the bottom of the file.
+3. Set `const VERSION='X.Y.Z'` near the top of the script in `index.html`.
+4. Commit to `main`, then tag and publish the release:
+
+```bash
+git tag -a vX.Y.Z -m "vX.Y.Z"
+git push origin vX.Y.Z
+gh release create vX.Y.Z --title "vX.Y.Z" --notes "Paste this version's CHANGELOG section here"
+```
+
+GitHub Pages redeploys from `main`, so the live game shows the new number once the commit lands.
