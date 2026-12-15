@@ -6,6 +6,41 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-15
+
+### Added
+
+- A skull on the book stack at Northgate College.
+- A printed "We check pockets for outside food" notice on the wall at Starlight Cinema.
+- A roll of mints in the duck food dispenser at Willow Park.
+
+### Changed
+
+- Elevator doors at Brickside, Meridian Tower and Parkview Towers now reach the floor.
+- The pennant's NORTHGATE lettering shrinks toward the point, following the pennant's taper.
+- Price tags at Second Chance Pawn use larger printed text instead of handwriting.
+- The sold sign on Keystone Realty's model house is a bigger printed yard sign.
+- Margaux's tape measure has markings and metal tips, so it reads as a tape measure.
+- The grocer's tent card now advertises free samples from 2012.
+- "(ish)" on the Ironworks safety board sits to the right of the number.
+- Threadline's mirror hangs lower, clear of the shop sign.
+
+### Removed
+
+- Counter tent cards at Ironworks, Northgate, Threadline, Voltage, Parkview, Keystone, Meridian and Starlight.
+- Northgate's stack of forms.
+- The hard-to-read second line on the name tags of Dev, Skyler and Desmond.
+
+### Fixed
+
+- Hair no longer lets the top rim of a clerk's head poke through.
+- Lowered eyelids now cover the whole eye, so no white shows above a weary or unimpressed look.
+- The pawn shop trumpet's bell faces outward, Vinnie's toothpick sits in the corner of his mouth, and the shelf lamp no longer hides the taped note.
+- Slanted books at Northgate keep their spine stripes in line with the book.
+- The palm fronds at Parkview join the trunk.
+- The hanging bulb at Brickside no longer casts a shadow on the wall.
+- At Willow Park, the duck food note has no tape, the "Gerald, this means you" note fits on two lines, Fern's pocket no longer covers her name tag, and no willow strand pokes out above its canopy.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added
@@ -48,7 +83,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 - One to four players on one screen, each a human or a computer player, with a save at the start of every turn.
 - A credit to *Jones in the Fast Lane* as the game's inspiration, in the README and the How to play panel.
 
-[Unreleased]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/gitosaurusrex/hustle-heights/releases/tag/v0.1.0
