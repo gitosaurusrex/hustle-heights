@@ -1,0 +1,37 @@
+# Hustle Heights
+
+A 3-D life-sim board game for the browser, built with [three.js](https://threejs.org/).
+
+Fourteen stops around one ring road and sixty hours a week. Land a job, earn degrees, build your savings and keep smiling. The first player to reach all four goals wins.
+
+## Play
+
+The whole game is one file, `index.html`. It loads three.js and two Google Fonts from CDNs, so you need an internet connection.
+
+Serve the folder and open it in a browser:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit http://localhost:8000. Opening `index.html` directly from disk also works in most browsers.
+
+## How it works
+
+- **Weeks:** every player gets 60 hours a week. Walking one block costs 2 hours, or 1 with a scooter. Click a building to walk there, then choose an action. The sun sets as your hours run out.
+- **Needs:** eat every week at Sizzle Shack, or keep groceries at home. Skip it and you start the next week weak. Rent is due every 4 weeks at Keystone Realty. Late rent means half your wages go to the landlord.
+- **Jobs:** 28 jobs across 8 levels. Each needs the right clothes, experience (shifts worked) and sometimes degrees. Clothes wear out.
+- **Education:** 8 degrees at Northgate College, with prerequisites. Enroll, then attend classes.
+- **Money:** savings earn interest, the City Index fund moves every week, and the economy shifts every month.
+- **Luck:** random weekend events, break-ins at the cheap apartment, appliances that break, scratch cards at the pawn shop.
+- **Goals:** wealth, happiness, education and career. You set their targets before the game starts.
+
+## Players
+
+1–4 players sharing one screen. Each seat can be a human or a computer player. The game saves itself in the browser at the start of every turn.
+
+## Controls
+
+- Click or tap a building to walk there.
+- Drag to orbit the camera; scroll or pinch to zoom.
+- **End week** ends your turn early. **Me** shows your stats. **Skip ahead** speeds through computer turns.
