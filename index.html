@@ -915,7 +915,8 @@ function rulesHTML(){return `<details><summary>How to play</summary><ul>
   <li><b>Jobs</b> need the right clothes, experience (shifts worked) and sometimes degrees. Apply where you want to work, then work shifts there.</li>
   <li><b>Education</b>: enroll at Northgate College and attend classes. Each degree is worth ${Math.round(100/DEGREES.length)} education points.</li>
   <li><b>Wealth</b> counts cash, savings, shares and what your stuff would sell for: one point per $100. <b>Career</b> grows with job level and weeks on the job.</li>
-  <li>Cash at Brickside can get stolen. Keep it in the bank.</li></ul></details>`;}
+  <li>Cash at Brickside can get stolen. Keep it in the bank.</li></ul>
+  <p class="sub" style="white-space:normal;margin:12px 0 0">Inspired by <i>Jones in the Fast Lane</i> (Sierra On-Line, 1990). Hustle Heights is an original fan-made homage, not affiliated with or endorsed by Sierra or the game's owners.</p></details>`;}
 function wireSetup(){
   const upd=()=>{const v=k=>+$('#gl'+k).value;$('#ghwealth').textContent=`${money(v('wealth')*100)} net worth`;$('#ghhappy').textContent=`${v('happy')} happiness`;$('#ghedu').textContent=`${Math.ceil(v('edu')/100*DEGREES.length-.01)} of ${DEGREES.length} degrees`;
     const lv=Math.min(8,Math.ceil((v('career')-20)/10));$('#ghcareer').textContent=`a level ${Math.max(1,lv)}+ job`;};
