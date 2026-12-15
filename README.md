@@ -4,6 +4,10 @@ A 3-D life-sim board game for the browser, built with [three.js](https://threejs
 
 Fourteen stops around one ring road and sixty hours a week. Land a job, earn degrees, build your savings and keep smiling. The first player to reach all four goals wins.
 
+## Inspiration
+
+Hustle Heights is directly inspired by *Jones in the Fast Lane*, the 1990 life-sim board game from Sierra On-Line. It borrows the genre and the core idea: a weekly time budget, a town of shops and workplaces, and goals for wealth, happiness, education and career. The town, buildings, characters, names, art, rules and numbers are all original. It is a fan-made homage, not affiliated with or endorsed by Sierra or the owners of that game, and it contains none of the original's assets.
+
 ## Play
 
 The whole game is one file, `index.html`. It loads three.js and two Google Fonts from CDNs, so you need an internet connection.
