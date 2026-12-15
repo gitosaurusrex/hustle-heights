@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-15
+
+### Added
+
+- A title screen. The logo is spelled out in toy blocks that drop in and hop when you click them, under the skyline badge from the favicon, with a version sticker on the corner.
+- A rotating sticker of tongue-in-cheek mottos under the logo. Click it for another one.
+- A "Heights Bulletin" news ticker along the bottom, full of town gossip.
+- While the title screen is up, four toy figures stroll the ring road, the camera drifts around the town and a full day passes in under a minute.
+- Play, Continue (when a saved game exists) and How to play buttons on the title screen.
+
+### Changed
+
+- Game setup opens from the title screen's Play button, has a Back button, and warns when a new game would replace a saved one.
+- Quitting a game from the menu, or playing again after a win, returns to the title screen.
+
 ## [0.3.3] - 2026-12-15
 
 ### Fixed
@@ -95,7 +110,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 - One to four players on one screen, each a human or a computer player, with a save at the start of every turn.
 - A credit to *Jones in the Fast Lane* as the game's inspiration, in the README and the How to play panel.
 
-[Unreleased]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.3...HEAD
+[Unreleased]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.3...v0.4.0
 [0.3.3]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.0...v0.3.1
