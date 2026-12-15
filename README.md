@@ -2,6 +2,8 @@
 
 A 3-D life-sim board game for the browser, built with [three.js](https://threejs.org/).
 
+**[▶ Play Hustle Heights in your browser](https://gitosaurusrex.github.io/hustle-heights/)**
+
 Fourteen stops around one ring road and sixty hours a week. Land a job, earn degrees, build your savings and keep smiling. The first player to reach all four goals wins.
 
 ## Inspiration
@@ -10,7 +12,9 @@ Hustle Heights is directly inspired by *Jones in the Fast Lane*, the 1990 life-s
 
 ## Play
 
-The game is `index.html`, plus `shop-scenes.js`, which draws the inside of each location when you visit it. It loads three.js and three Google Fonts from CDNs, so you need an internet connection.
+Play the live build at **https://gitosaurusrex.github.io/hustle-heights/**. No install needed.
+
+To run it yourself: the game is `index.html`, plus `shop-scenes.js`, which draws the inside of each location when you visit it. It loads three.js and three Google Fonts from CDNs, so you need an internet connection.
 
 Serve the folder and open it in a browser:
 
