@@ -808,7 +808,7 @@ function buildPark(sc){
   // ducks gliding in a lazy loop
   const duck=(c)=>{const d=new T.Group();bx(d,.5,.24,.3,c,0,.12,0);sp(d,.14,c==='#ffffff'?'#ffffff':'#3f8f4a',.24,.34,0);const bk=bx(d,.14,.05,.1,'#ff9a1a',.38,.32,0);bk.castShadow=false;bx(d,.14,.12,.24,c,-.26,.2,0).rotation.z=.5;return d;};
   const ducks=[0,1,2,3].map(k=>{const d=duck(k%2?'#ffffff':'#c48a3f');room.add(d);d.userData.a=k*Math.PI/2;return d;});
-  tick.push((dt,t,calm)=>ducks.forEach((d,k)=>{if(!calm)d.userData.a+=dt*.12;const a=d.userData.a;d.position.set(.6+Math.cos(a)*2.1,.03,-9.5+Math.sin(a)*1.6);d.rotation.y=-a-Math.PI/2+Math.PI;}));
+  tick.push((dt,t,calm)=>ducks.forEach((d,k)=>{if(!calm)d.userData.a+=dt*.12;const a=d.userData.a;d.position.set(.6+Math.cos(a)*2.1,.03,-9.5+Math.sin(a)*1.6);d.rotation.y=Math.atan2(-1.6*Math.cos(a),-2.1*Math.sin(a));}));
   // Gerald, a goose, staring at you
   const gz=new T.Group();gz.position.set(-1.7,0,-5.6);gz.rotation.y=.3;room.add(gz);const gw=M('#e8ecf2',{roughness:.7});
   for(const s of[-1,1])cy(gz,.025,.025,.3,'#ff9a1a',s*.08,.15,0,6);bx(gz,.34,.3,.56,gw,0,.45,0);cy(gz,.06,.07,.5,'#2c3150',0,.85,.18,10).rotation.x=-.15;sp(gz,.1,'#2c3150',0,1.12,.22);

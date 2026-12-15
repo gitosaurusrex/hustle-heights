@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-15
+
+### Fixed
+
+- The ducks at Willow Park swim head first instead of backwards.
+
 ## [0.3.1] - 2026-12-15
 
 ### Added
@@ -83,7 +89,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 - One to four players on one screen, each a human or a computer player, with a save at the start of every turn.
 - A credit to *Jones in the Fast Lane* as the game's inspiration, in the README and the How to play panel.
 
-[Unreleased]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.1.0...v0.2.0
