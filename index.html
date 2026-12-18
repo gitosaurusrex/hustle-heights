@@ -185,6 +185,88 @@ details li{margin-bottom:5px}
 .ticker .tk i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:18px;border:1.5px solid #fff;vertical-align:1px}
 @keyframes tick{to{transform:translateX(-50%)}}
 @media (max-width:700px){.tver{top:-20px;right:-4px}.ticker{font-size:13px}.ticker b{font-size:13px;padding:8px 10px}}
+/* Heights Daily: the town news app on a phone that slides up from the bottom */
+.nbtn{position:relative;padding:6px 10px}
+.nbtn svg{width:22px;height:26px;display:block}
+.nbtn b{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--sun);border:2px solid var(--ink);font:800 12px/18px Nunito,sans-serif;color:var(--ink);text-align:center}
+.nbtn.new b{background:var(--tomato);color:#fff}
+.nbtn b:empty{min-width:16px;height:16px;padding:0;top:-6px;right:-6px}
+#phone{position:fixed;z-index:7;left:max(24px,env(safe-area-inset-left,0px));bottom:-26px;width:304px;height:min(600px,calc(100% - 140px));background:var(--ink);border-radius:40px;padding:10px 10px 34px;box-shadow:5px 5px 0 rgba(28,31,51,.3);transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .45s cubic-bezier(.3,1.2,.5,1),visibility 0s .45s}
+#phone.up{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
+#phone .scr{position:relative;height:100%;border-radius:30px;overflow:hidden;background:#fffaf0;display:flex;flex-direction:column}
+.hd-stat{flex:none;position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:12px 22px 6px;font:800 13px/1 Nunito,sans-serif}
+.hd-notch{position:absolute;z-index:3;left:50%;top:9px;width:86px;height:22px;transform:translateX(-50%);background:var(--ink);border-radius:12px}
+.hd-ico{display:flex;align-items:center;gap:6px}
+.hd-sig{display:flex;gap:2px;align-items:flex-end;height:11px}
+.hd-sig i{width:3px;background:currentColor;border-radius:1px}
+.hd-bat{width:23px;height:12px;border:2px solid currentColor;border-radius:4px;position:relative}
+.hd-bat::before{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:55%;background:currentColor;border-radius:1px}
+.hd-bat::after{content:"";position:absolute;right:-5px;top:2px;width:2px;height:4px;background:currentColor;border-radius:0 2px 2px 0}
+.hd-view{flex:1;min-height:0;display:flex;flex-direction:column}
+.hd-scroll{flex:1;min-height:0;overflow:auto;scrollbar-width:none;padding:0 16px 14px;overscroll-behavior:contain}
+.hd-scroll::-webkit-scrollbar{display:none}
+.hd-homebar{position:absolute;left:50%;bottom:-24px;width:110px;height:5px;margin-left:-55px;border-radius:3px;background:#fff;opacity:.5}
+.hd-logo{flex:none;width:24px;height:24px;border-radius:7px;background:var(--tomato);border:2px solid var(--ink);color:#fff;display:grid;place-items:center;font:800 15px/1 "Baloo 2",sans-serif;padding-top:2px}
+/* lock screen with the breaking-news alert */
+.hd-lock{position:absolute;inset:0;background:linear-gradient(#8fcdf0 0%,#c4e6f6 52%,#ffe0b0 100%);display:flex;flex-direction:column;align-items:stretch;padding:44px 14px 18px}
+.hd-big{text-align:center;font:800 64px/1 "Baloo 2",Nunito,sans-serif;color:#fff;text-shadow:3px 3px 0 var(--ink);margin-top:8px}
+.hd-date{text-align:center;font-weight:800;font-size:14px;margin:2px 0 18px}
+.hd-sky{position:absolute;z-index:0;left:0;right:0;bottom:0;height:90px;pointer-events:none}
+.hd-sky i{position:absolute;bottom:0;border:2px solid var(--ink);border-bottom:0;border-radius:4px 4px 0 0}
+.hd-sky b{position:absolute;z-index:-1;right:22%;top:-6px;width:34px;height:34px;border-radius:50%;background:var(--sun);border:2px solid var(--ink)}
+.hd-note{position:relative;z-index:1;display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink);padding:10px 12px 11px;cursor:pointer;animation:pop .3s ease-out .35s both}
+.hd-note:hover{background:#fffbea}
+.hd-nt{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px}
+.hd-nt span:last-child{margin-left:auto;color:var(--muted);font-weight:700}
+.hd-kick{display:block;margin:8px 0 2px;font:800 11px/1.2 Nunito,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.hd-kick em{font-style:normal;color:var(--tomato)}
+.hd-note strong{display:block;font:800 18px/1.1 "Baloo 2",Nunito,sans-serif}
+.hd-note small{display:block;color:var(--muted);font-size:13px;font-weight:700;margin-top:3px}
+.hd-note u{display:block;text-decoration:none;margin-top:7px;font-weight:800;font-size:12px;color:var(--teal)}
+.hd-peek{position:relative;z-index:0;height:12px;margin:-4px 12px 0;border:2px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;background:#fff;opacity:.85}
+.hd-later{position:relative;z-index:1;align-self:center;margin-top:14px;min-height:36px;padding:4px 14px;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
+/* app screens */
+.hd-bar{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 10px;border-bottom:2px solid var(--ink)}
+.hd-bar h4{flex:1;margin:0;font:800 20px/1 "Baloo 2",Nunito,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
+.hd-bar .btn{min-height:34px;width:34px;padding:0;border-radius:10px;box-shadow:none;font-size:15px}
+.hd-bar .hd-sp{width:34px;flex:none}
+.hd-art .hd-kick{margin:14px 0 6px}
+.hd-h{font:800 25px/1.02 "Baloo 2",Nunito,sans-serif;margin:0}
+.hd-pic{position:relative;height:96px;margin:12px 0 10px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--c)}
+.hd-pic i{position:absolute;bottom:-2px;border:2px solid var(--ink);border-radius:4px 4px 0 0;background:#fff}
+.hd-pic b{position:absolute;right:18px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--sun);border:2px solid var(--ink)}
+.hd-dek{margin:0 0 12px;font-weight:800;font-size:15px;line-height:1.3}
+.hd-fx{border:2px solid var(--ink);border-radius:14px;background:#fff;padding:10px 12px 4px;box-shadow:2px 2px 0 var(--ink)}
+.hd-fxh{display:flex;justify-content:space-between;align-items:center;gap:6px;font:800 15px/1 "Baloo 2",Nunito,sans-serif;margin-bottom:8px}
+.hd-tone{font:800 11px/1 Nunito,sans-serif;padding:4px 8px;border-radius:20px;border:1.5px solid var(--ink);white-space:nowrap}
+.hd-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px;font-weight:700;font-size:14px;line-height:1.25}
+.hd-chip{display:grid;place-items:center;height:28px;border-radius:9px;border:2px solid var(--ink);font:800 13px/1 Nunito,sans-serif;background:var(--soft)}
+.good{--tc:#e1f6e9}.bad{--tc:#ffe3df}.mixed{--tc:#fff1c9}
+.hd-chip.good,.hd-chip.bad,.hd-tone.good,.hd-tone.bad,.hd-tone.mixed{background:var(--tc)}
+.hd-chip.good{color:var(--good)}.hd-chip.bad{color:var(--bad)}
+.hd-last{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-weight:800;font-size:14px}
+.hd-last i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) 6px 2px/2px 6px no-repeat,linear-gradient(var(--ink),var(--ink)) 6px 6px/5px 2px no-repeat,#fff}
+.hd-lines{margin:12px 0 2px;display:grid;gap:8px}
+.hd-lines i{display:block;height:8px;border-radius:5px;background:#e3e1da}
+.hd-foot{flex:none;padding:10px 16px 12px;border-top:2px solid var(--ink);background:#fffaf0}
+.hd-foot .btn{width:100%}
+.hd-sec{display:flex;justify-content:space-between;align-items:baseline;font:800 16px/1 "Baloo 2",Nunito,sans-serif;margin:14px 0 8px}
+.hd-sec span{font:700 13px Nunito,sans-serif;color:var(--muted)}
+.hd-card{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);border-left:8px solid var(--c);border-radius:12px;box-shadow:2px 2px 0 var(--ink);padding:8px 10px;margin-bottom:8px;cursor:pointer}
+.hd-card:hover,.hd-old:hover{background:#fffbea}
+.hd-ck{display:flex;justify-content:space-between;gap:6px;font:800 11px/1.2 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.hd-ck span:last-child{color:var(--muted);letter-spacing:0;text-transform:none;font-size:12px}
+.hd-card b{display:block;font:800 16px/1.1 "Baloo 2",Nunito,sans-serif}
+.hd-card small{display:block;color:var(--muted);font-weight:700;font-size:13px;margin-top:2px}
+.hd-old{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;width:100%;text-align:left;background:none;border:0;border-top:1.5px dashed #c9cede;padding:8px 2px;font-weight:700;font-size:14px;line-height:1.25;cursor:pointer}
+.hd-old span{color:var(--muted);font-weight:800;font-size:12px;padding-top:1px}
+.hd-empty{margin:6px 0 10px;color:var(--muted);font-weight:700;font-size:14px}
+body.phone-up #log{visibility:hidden}
+@media (max-width:700px){
+  #phone{left:50%;margin-left:calc(min(300px,86vw) / -2);width:min(300px,86vw);height:min(560px,calc(100% - 120px))}
+  .nbtn{padding:6px 8px}
+}
+@media (prefers-reduced-motion:reduce){#phone,#phone.up{transition:none}.hd-note{animation:none}}
 @media (prefers-reduced-motion:reduce){.tbadge,.tlogo .lb,.tver,.tquip,.tbtns,.tfine{animation:none}.ticker .tk>div{animation:none}}
 </style>
 
@@ -195,7 +277,7 @@ details li{margin-bottom:5px}
   <div class="card clock"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="17" fill="#eef1f8" stroke="#1c1f33" stroke-width="2"/><path id="hArc" fill="#ffc63d" stroke="#1c1f33" stroke-width="1.5"/><circle cx="21" cy="21" r="2.5" fill="#1c1f33"/></svg><div><div class="big" id="hHours">60h</div><span class="sub">left this week</span></div></div>
   <div class="card clock" style="padding-left:14px"><div><div class="big" id="hCash">$0</div><span class="sub" id="hBank">Bank $0</span></div></div>
   <div class="card goals" id="hGoals"></div>
-  <div class="tools"><button class="btn primary" id="endBtn">End week</button><button class="btn" id="meBtn">Me</button><button class="btn" id="menuBtn" aria-label="Menu">Menu</button></div>
+  <div class="tools"><button class="btn nbtn" id="newsBtn" aria-label="Heights Daily news" title="Heights Daily"><svg viewBox="0 0 22 26" aria-hidden="true"><rect x="2" y="1" width="18" height="24" rx="4" fill="#fff" stroke="#1c1f33" stroke-width="2"/><rect x="5" y="5" width="12" height="3" rx="1" fill="#ff5b3a"/><rect x="5" y="10" width="12" height="2" rx="1" fill="#1c1f33"/><rect x="5" y="14" width="8" height="2" rx="1" fill="#1c1f33"/><rect x="8" y="20" width="6" height="2" rx="1" fill="#1c1f33"/></svg><b id="newsN" hidden>0</b></button><button class="btn primary" id="endBtn">End week</button><button class="btn" id="meBtn">Me</button><button class="btn" id="menuBtn" aria-label="Menu">Menu</button></div>
 </header>
 
 <aside id="panel" class="card" hidden></aside>
@@ -211,6 +293,7 @@ details li{margin-bottom:5px}
   <p class="tfine">An original fan-made homage to <i>Jones in the Fast Lane</i> (Sierra On-Line, 1990). Not affiliated with Sierra.</p>
   <div class="ticker" aria-hidden="true"><b>Heights Bulletin</b><div class="tk"><div id="tTick"></div></div></div>
 </section>
+<div id="phone" role="dialog" aria-label="Heights Daily on your phone" aria-hidden="true"><div class="scr"><div class="hd-notch" aria-hidden="true"></div><div class="hd-stat"><b id="hdTime">8:00</b><span class="hd-ico" aria-hidden="true"><span class="hd-sig"><i style="height:4px"></i><i style="height:7px"></i><i style="height:11px"></i></span><span class="hd-bat"></span></span></div><div class="hd-view" id="hdView"></div></div><span class="hd-homebar" aria-hidden="true"></span></div>
 <div id="modal"><div class="card" id="mcard"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -227,7 +310,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const rnd=Math.random;
 
 /* ================= GAME DATA ================= */
-const VERSION='0.4.0'; // bump on every release, see README
+const VERSION='0.5.0'; // bump on every release, see README
 const WEEK=60, SHIFT=6, SAVE_KEY='hustle-heights-save-v1';
 const COLORS=['#ff5b3a','#2f7de1','#f2b705','#13a39a'];
 const LOCS=[
@@ -318,10 +401,40 @@ const EVENTS=[
  {w:1,t:'Rooftop party at Parkview. The view was worth it.',joy:4,home:'parkview'},
 ];
 
+/* ================= TOWN NEWS: the Heights Daily ================= */
+// w: how often it runs (3 common, 2 uncommon, 1 rare). dur: weeks in effect, 0 = happens at once,
+// -1 = for good, 'bill' = until the next rent bill. harsh: never the first headline, only from week 10.
+const NEWSCAT={eco:['Economy','#2f9e5b'],home:['Housing','#11a39a'],work:['Jobs','#3c7fd1'],school:['Education','#c48a3f'],life:['Life','#d0508a']};
+const STORIES=[
+ {id:'prices',cat:'eco',w:3,dur:4,tone:'bad',h:'Prices climb across town',t:'Shops blame "the economy." The economy declined to comment.',fx:[['+10%','Everything in shops costs 10% more','bad'],['=','Wages and rent stay the same','']],s:'Shop prices +10%'},
+ {id:'wages',cat:'eco',w:3,dur:4,tone:'good',h:'Paychecks get a boost',t:'Employers raise pay 8%, then spend a week telling everyone how generous that was.',fx:[['+8%','Every job pays 8% more','good']],s:'Wages +8%'},
+ {id:'crash',cat:'eco',w:2,dur:0,harsh:1,tone:'bad',h:'City Index tumbles',t:'Analysts call it a "healthy correction." Their portfolios call it something else.',fx:[['-25%','City Index shares lose a quarter of their value, right now','bad'],['=','Money in the bank is safe','']],s:'Shares -25%'},
+ {id:'boom',cat:'eco',w:2,dur:0,tone:'good',h:'City Index hits a record high',t:'Everyone with shares is a genius this week. Please do not tell them otherwise.',fx:[['+20%','City Index shares jump 20%, right now','good']],s:'Shares +20%'},
+ {id:'savings',cat:'eco',w:2,dur:4,tone:'good',h:'Granite Trust doubles its savings rate',t:'Mr. Pell calls the move "frankly reckless." The new rate is 0.6%.',fx:[['x2','Savings earn 0.6% a week instead of 0.3%','good']],s:'Savings interest x2'},
+ {id:'clearance',cat:'eco',w:2,dur:1,tone:'good',h:'Clearance sale at Voltage',t:'Everything must go. Some of it may even work.',fx:[['-30%','New appliances at Voltage cost 30% less','good']],s:'Voltage appliances -30%'},
+ {id:'rentfreeze',cat:'home',w:2,dur:'bill',tone:'good',h:'Keystone freezes rent',t:'A landlord did something nice. Experts are baffled and checking for a catch.',fx:[['-25%','Your next rent bill is 25% smaller','good']],s:'Next rent bill -25%'},
+ {id:'brickrent',cat:'home',w:1,dur:8,harsh:1,tone:'bad',h:'Rents jump at Brickside',t:'Management cites "improvements." Residents cite the same leaky faucet.',fx:[['+20%','Brickside rent goes up 20%','bad'],['=','Parkview Towers rent stays the same','']],s:'Brickside rent +20%'},
+ {id:'breakins',cat:'home',w:2,dur:3,tone:'bad',h:'Break-ins on the rise at Brickside',t:'Police advise residents to own less stuff, or to discover the bank.',fx:[['x3','Break-ins at Brickside are three times as likely','bad'],['=','Money in the bank is safe','']],s:'Brickside break-ins x3'},
+ {id:'spree',cat:'work',w:2,dur:3,tone:'good',h:'Meridian Tower on a hiring spree',t:'They need bodies in chairs. Lukewarm bodies will do.',fx:[['-25%','Tower jobs need 25% less experience','good'],['+10%','Tower jobs pay 10% more','good']],s:'Tower jobs easier, +10% pay'},
+ {id:'strike',cat:'work',w:2,dur:1,tone:'bad',h:'Ironworks crew walks out',t:'Workers demand fair pay and a chair that is not a bucket.',fx:[['X','No shifts and no hiring at Ironworks','bad']],s:'Ironworks closed'},
+ {id:'freeze',cat:'work',w:1,dur:1,harsh:1,tone:'bad',h:'Hiring freeze hits the Heights',t:'Every boss in town had the same idea at once, and the idea was "no."',fx:[['X','Nobody can take a new job','bad'],['x2','Layoffs are twice as likely','bad']],s:'No hiring, layoffs x2'},
+ {id:'minwage',cat:'work',w:1,dur:-1,tone:'good',h:'Minimum wage goes up',t:'The council votes yes after only eleven hours of speeches.',fx:[['+$1','Level 1 and 2 jobs pay $1 more an hour, for good','good']],s:'Level 1-2 jobs +$1/h'},
+ {id:'grants',cat:'school',w:2,dur:2,tone:'good',h:'Northgate offers tuition grants',t:'Half-price learning. The parking permit is still full price.',fx:[['-50%','Enrolling at Northgate costs half','good']],s:'Tuition -50%'},
+ {id:'cram',cat:'school',w:1,dur:1,tone:'good',h:'Cram week at Northgate',t:'Professors double up the syllabus. Sleep is optional. So is joy.',fx:[['x2','Each class counts as two sessions','good']],s:'Classes count double'},
+ {id:'heat',cat:'life',w:2,dur:1,tone:'bad',h:'Heat wave rolls in',t:"Sizzle Shack's fryers are now cooler than the sidewalk.",fx:[['-4h','Everyone starts the week with 4 fewer hours','bad'],['+20%','Sizzle Shack meals cost 20% more','bad']],s:'-4 hours, meals +20%'},
+ {id:'flu',cat:'life',w:2,dur:1,tone:'bad',h:'Flu going around town',t:'Doctors recommend rest, fluids and blaming your coworkers.',fx:[['-6h','Everyone loses 6 hours this week','bad'],['OK','Unless you ate at Sizzle Shack last week','good']],s:'-6 hours unless you ate out'},
+ {id:'festival',cat:'life',w:2,dur:1,tone:'good',h:'Film festival at Starlight',t:'Subtitles, berets and half-price tickets. Nod as if you get it.',fx:[['-50%','Films and shows at Starlight cost half','good'],['+2','Each one gives 2 extra happiness','good']],s:'Starlight -50%, +2 fun'},
+ {id:'fair',cat:'life',w:2,dur:1,tone:'good',h:'Spring fair in Willow Park',t:'Funnel cakes, a petting zoo and one visibly exhausted clown.',fx:[['+3','Each park visit gives 3 extra happiness','good']],s:'Park visits +3 happiness'},
+ {id:'craze',cat:'life',w:1,dur:4,tone:'mixed',h:'Style craze sweeps the Heights',t:'Everyone is wearing the thing. Next week it will be a different thing.',fx:[['-20%','Threadline clothes cost 20% less','good'],['x2','All clothes wear out twice as fast','bad']],s:'Clothes -20%, wear x2'},
+];
+const SB={};STORIES.forEach(s=>SB[s.id]=s);
+
 /* ================= STATE ================= */
 let S=null, turnToken=0, openNode=null, walking=false, meOpen=false, lastMsg='', visitN=0, sceneVisit=-1;
 const cur=()=>S.players[S.turn];
-const price=n=>Math.round(n*S.eco);
+// shop prices follow the economy and the news (k names the shop); rent has its own rules
+const price=(n,k)=>Math.round(n*S.eco*newsMul(k));
+const rentOf=h=>Math.round(HOMES[h].rent*S.eco*(h==='brick'&&NA('brickrent')?1.2:1));
 function newPlayer(cfg,i){return {name:cfg.name,cpu:cfg.cpu,color:COLORS[i],idx:i,hours:WEEK,loc:0,cash:200,bank:0,shares:0,happy:25,home:'brick',rentOwed:0,late:false,job:null,jobWeeks:0,raise:0,exp:0,degrees:[],enrolled:{},clothes:{1:4,2:0,3:0},items:{},food:0,fed:false,starving:false,fun:0,relaxN:0,classes:0,studiedHome:false,worked:0};}
 const homeNode=p=>LI[p.home].node;
 const clLevel=p=>[3,2,1].find(k=>p.clothes[k]>0)||0;
@@ -332,24 +445,67 @@ function netWorth(p){let v=p.cash+p.bank+p.shares*S.stock.price;for(const k in p
 function career(p){const j=p.job&&JB[p.job];return j?clamp(j.lvl*10+Math.min(20,p.jobWeeks*2),0,100):0;}
 function scores(p){return {wealth:clamp(Math.floor(netWorth(p)/100),0,100),happy:clamp(Math.round(p.happy),0,100),edu:Math.round(p.degrees.length/DEGREES.length*100),career:career(p)};}
 const GOALS=[['wealth','Wealth','#2f9e5b'],['happy','Happiness','#ff5b3a'],['edu','Education','#2f7de1'],['career','Career','#e0a800']];
+const expNeed=j=>j.loc==='tower'&&NA('spree')?Math.ceil(j.exp*.75):j.exp;
 function jobWhy(p,j,skipClothes){
+  if(NA('freeze'))return 'Hiring freeze: nobody in town is hiring this week';
+  if(j.loc==='iron'&&NA('strike'))return 'The crew is on strike. Nobody is hiring';
   const miss=j.deg.filter(d=>!p.degrees.includes(d));
   if(miss.length) return 'Needs '+miss.map(d=>DG[d].name).join(' + ');
-  if(p.exp<j.exp) return `Needs ${j.exp} shifts of experience (you have ${Math.floor(p.exp)})`;
+  if(p.exp<expNeed(j)) return `Needs ${expNeed(j)} shifts of experience (you have ${Math.floor(p.exp)})`;
   if(!skipClothes&&clLevel(p)<j.cl) return `Needs ${CL[j.cl]} clothes`;
   return '';
 }
-const wageOf=(p,j)=>j.wage*S.eco*(p.job===j.id?1+p.raise:1);
+const wageOf=(p,j)=>(j.wage+(j.lvl<=2&&NA('minwage')?1:0))*S.eco*(p.job===j.id?1+p.raise:1)*(NA('wages')?1.08:1)*(j.loc==='tower'&&NA('spree')?1.1:1);
+const bonus=(p,n)=>{p.happy=clamp(p.happy+n,0,100);return n;};
 function joy(p,base){const g=Math.max(1,base-p.fun);p.fun++;p.happy=clamp(p.happy+g,0,100);return g;}
+
+/* news engine. Pacing (Sir's rule): nothing in weeks 1-5 so players find a rhythm, a mild first headline in
+   weeks 6-8, then 20% a week rising to 35% by week 12, never two weeks running, harsh ones from week 10. */
+const NS=()=>S.news||(S.news={hist:[],serial:0,first:false,last:0});
+const liveN=h=>h.dur===-1||(h.dur>0&&S.week<h.week+h.dur);
+const liveNews=()=>S&&S.news?S.news.hist.filter(h=>h.id!=='eco'&&liveN(h)):[];
+const NA=id=>!!(S&&S.news&&S.news.hist.some(h=>h.id===id&&liveN(h)));
+function newsMul(k){let m=NA('prices')?1.1:1;if(k==='diner'&&NA('heat'))m*=1.2;if(k==='cinema'&&NA('festival'))m*=.5;if(k==='voltage'&&NA('clearance'))m*=.7;if(k==='threads'&&NA('craze'))m*=.8;if(k==='college'&&NA('grants'))m*=.5;return m;}
+const nextBill=w=>w+((1-w)%4+4)%4;
+function pushStory(o){const N=NS();o.serial=++N.serial;N.hist.push(o);while(N.hist.length>40){const i=N.hist.findIndex(h=>!liveN(h));if(i<0)break;N.hist.splice(i,1);}return o;}
+function fireStory(s){
+  const N=NS(),wk=S.week,st=S.stock;
+  if(s.id==='crash'||s.id==='boom'){st.price=clamp(Math.round(st.price*(s.id==='crash'?.75:1.2)*100)/100,5,600);st.hist[st.hist.length-1]=st.price;}
+  N.first=true;N.last=wk;sayG('Heights Daily: '+s.h+'.');
+  return pushStory({id:s.id,week:wk,dur:s.dur==='bill'?nextBill(wk)-wk+1:s.dur});
+}
+function rollNews(){
+  const N=NS(),wk=S.week;
+  if(wk<6||N.last===wk-1)return;
+  const chance=!N.first?(wk>=8?1:wk===7?.5:1/3):Math.min(.35,.2+Math.max(0,wk-9)*.05);
+  if(rnd()>=chance)return;
+  const live=liveNews();if(live.filter(h=>h.dur!==-1).length>=3)return;
+  const prev=N.hist.filter(h=>h.id!=='eco').pop();
+  const pool=STORIES.filter(s=>!live.some(h=>h.id===s.id)&&!(prev&&prev.id===s.id)&&!(s.dur===-1&&N.hist.some(h=>h.id===s.id))&&(N.first?(!s.harsh||wk>=10):(s.w>1&&!s.harsh)));
+  if(!pool.length)return;
+  let r=rnd()*pool.reduce((a,s)=>a+s.w,0),pick=pool[0];
+  for(const s of pool){r-=s.w;if(r<=0){pick=s;break;}}
+  fireStory(pick);
+}
+// what one story says, for the phone
+function storyOf(h){
+  if(h.id!=='eco')return SB[h.id];
+  const pct=Math.round(h.eco*100),up=h.eco>h.prev+.001,dn=h.eco<h.prev-.001;
+  return {cat:'eco',tone:'',kick:'Monthly update',h:`Economy ${up?'heats up':dn?'cools off':'holds steady'}: prices and wages at ${pct}%`,
+    t:up?'Everything costs more, but so do you. Congratulations, probably.':dn?'Prices dip, and so do paychecks. Bargains for anyone with money left.':'Nothing much changed. Economists are furious.',
+    fx:[[pct+'%',`Shop prices, wages and rent are now ${pct}% of normal`,up?'bad':dn?'good':''],up?['+','Paychecks grow, and so does every bill','']:dn?['-','Bills shrink, and so do paychecks','']:['=','Your budget looks the same as last month','']],s:`Prices and wages at ${pct}%`};
+}
+function lastsTxt(h){const s=storyOf(h);if(h.id==='eco')return 'Until the next monthly update';if(h.dur===0)return 'Happened right away';if(h.dur===-1)return 'Here to stay';if(s.dur==='bill')return `Until the rent bill in week ${h.week+h.dur-1}`;return `Lasts ${h.dur} week${h.dur>1?'s':''}`;}
+function leftTxt(h){if(h.dur===-1)return 'For good';const n=h.week+h.dur-S.week;return n<=1?'Last week':n+' weeks left';}
 
 /* ================= ACTIONS ================= */
 function A(id,label,detail,hours,cost,run,why,extra){return Object.assign({id,label,detail,hours,cost,run,why:why||''},extra||{});}
 function canDo(p,a){if(a.why)return a.why;if(a.hours>p.hours)return 'Not enough time left this week';if(a.cost>p.cash)return 'Not enough cash on hand';return '';}
 function attendClass(p,c){
-  p.enrolled[c]++;p.classes++;
-  const d=DG[c];
+  const d=DG[c],n=NA('cram')?2:1;
+  p.enrolled[c]=Math.min(d.ses,p.enrolled[c]+n);p.classes++;
   if(p.enrolled[c]>=d.ses){delete p.enrolled[c];p.degrees.push(c);p.happy=clamp(p.happy+5,0,100);return `Graduated in ${d.name}! +5 happiness`;}
-  return `Class done: ${d.name} ${p.enrolled[c]}/${d.ses}`;
+  return `Class done${n>1?' (cram week counts double)':''}: ${d.name} ${p.enrolled[c]}/${d.ses}`;
 }
 function getActions(p,id){
   const L=[],add=(...a)=>{const x=A(...a);L.push(x);return x;};
@@ -360,8 +516,7 @@ function getActions(p,id){
       if(p.items.pc){const c=Object.keys(p.enrolled)[0];add('study_home','Study online',c?'One class session of '+DG[c].name:'Counts as a class session',SHIFT,0,()=>{p.studiedHome=true;return attendClass(p,c);},!c?'Enroll at Northgate College first':p.studiedHome?'Already studied at home this week':'');}
       add('end','Turn in for the week','End your week now',0,0,()=>{endTurnSoon();return '';});
     } else {
-      const r=HOMES[id];
-      add('noop','You don\'t live here',`Lease it at Keystone Realty for ${money(price(r.rent))} a month.`,0,0,()=>'', 'Not your home');
+            add('noop','You don\'t live here',`Lease it at Keystone Realty for ${money(rentOf(id))} a month.`,0,0,()=>'', 'Not your home');
     }
   }
   switch(id){
@@ -369,11 +524,11 @@ function getActions(p,id){
       add('groceries','Week of groceries',`Covers one week of meals. Stocked: ${p.food}/${cap}`,1,price(22),()=>{p.food++;return 'Bought a week of groceries.';},p.food>=cap?(p.items.fridge?'Your fridge is full':'Without a fridge you can only keep one week'):'');
       add('treat','Bakery treat','A little something sweet',1,price(6),()=>`Mmm. +${joy(p,2)} happiness`);break;}
     case 'diner':
-      add('eat_combo','Combo meal','Fills you up for the week',1,price(14),()=>{p.fed=true;return 'You ate a combo meal. Fed for the week.';},p.fed?'Already ate this week':'');
-      add('eat_feast','Sizzle Feast','Big plate, extra fries, fed for the week',1,price(28),()=>{p.fed=true;return `A feast! Fed for the week, +${joy(p,3)} happiness`;},p.fed?'Already ate this week':'');break;
+      add('eat_combo','Combo meal','Fills you up for the week',1,price(14,'diner'),()=>{p.fed=true;p.dinerWk=S.week;return 'You ate a combo meal. Fed for the week.';},p.fed?'Already ate this week':'');
+      add('eat_feast','Sizzle Feast','Big plate, extra fries, fed for the week',1,price(28,'diner'),()=>{p.fed=true;p.dinerWk=S.week;return `A feast! Fed for the week, +${joy(p,3)} happiness`;},p.fed?'Already ate this week':'');break;
     case 'cinema':
-      add('matinee','Matinee film','Two hours of popcorn',3,price(12),()=>`Good movie. +${joy(p,3)} happiness`);
-      add('show','Live show','Music on the big stage',4,price(40),()=>`What a night! +${joy(p,7)} happiness`);break;
+      add('matinee','Matinee film','Two hours of popcorn',3,price(12,'cinema'),()=>`Good movie. +${joy(p,3)+(NA('festival')?bonus(p,2):0)} happiness`);
+      add('show','Live show','Music on the big stage',4,price(40,'cinema'),()=>`What a night! +${joy(p,7)+(NA('festival')?bonus(p,2):0)} happiness`);break;
     case 'tower':
       add('mixer','Networking mixer','Counts as a shift of work experience',2,price(25),()=>{p.exp+=1;p.happy=clamp(p.happy+1,0,100);return 'You swapped cards with people who matter. +1 experience';});break;
     case 'bank':{
@@ -392,21 +547,21 @@ function getActions(p,id){
     case 'realty':{
       const owed=p.rentOwed;
       add('pay_rent','Pay rent',owed>0?`You owe ${money(owed)}${p.late?' and it is late':''}.`:`Nothing owed. Next rent due week ${nextDue()}.`,0,Math.round(owed),()=>{p.rentOwed=0;p.late=false;return 'Rent paid. The landlord nods.';},owed<=0?'Nothing owed right now':'');
-      if(p.home==='brick'){const c=price(HOMES.parkview.rent)+Math.round(owed);add('lease_parkview','Lease Parkview Towers',`First month up front plus any rent you owe. ${money(price(HOMES.parkview.rent))} a month after that.`,1,c,()=>{p.home='parkview';p.rentOwed=0;p.late=false;p.happy=clamp(p.happy+5,0,100);return 'You moved into Parkview Towers! +5 happiness';});}
-      else {const c=price(100)+Math.round(owed);add('lease_brick','Move back to Brickside',`Moving fee plus any rent owed. ${money(price(HOMES.brick.rent))} a month after that.`,1,c,()=>{p.home='brick';p.rentOwed=0;p.late=false;return 'You moved back to Brickside Apartments.';});}
+      if(p.home==='brick'){const c=rentOf('parkview')+Math.round(owed);add('lease_parkview','Lease Parkview Towers',`First month up front plus any rent you owe. ${money(rentOf('parkview'))} a month after that.`,1,c,()=>{p.home='parkview';p.rentOwed=0;p.late=false;p.happy=clamp(p.happy+5,0,100);return 'You moved into Parkview Towers! +5 happiness';});}
+      else {const c=Math.round(100*S.eco)+Math.round(owed);add('lease_brick','Move back to Brickside',`Moving fee plus any rent owed. ${money(rentOf('brick'))} a month after that.`,1,c,()=>{p.home='brick';p.rentOwed=0;p.late=false;return 'You moved back to Brickside Apartments.';});}
       break;}
     case 'voltage':
-      for(const k in ITEMS){const it=ITEMS[k];add('buy:'+k,it.name,it.note,1,price(it.price),()=>{p.items[k]=1;p.happy=clamp(p.happy+it.joy,0,100);return `New ${it.name}! +${it.joy} happiness`;},p.items[k]?'You already own one':'');}
+      for(const k in ITEMS){const it=ITEMS[k];add('buy:'+k,it.name,it.note,1,price(it.price,'voltage'),()=>{p.items[k]=1;p.happy=clamp(p.happy+it.joy,0,100);return `New ${it.name}! +${it.joy} happiness`;},p.items[k]?'You already own one':'');}
       break;
     case 'threads':
-      for(const k of [1,2,3]){const c=CLOTHES[k];add('clothes'+k,c.name,`Lasts ${c.weeks} weeks. You have ${p.clothes[k]} week${p.clothes[k]===1?'':'s'} left.`,1,price(c.price),()=>{const fresh=p.clothes[k]<=0;p.clothes[k]=Math.min(24,p.clothes[k]+c.weeks);if(fresh)p.happy=clamp(p.happy+c.joy,0,100);return `Bought ${c.name.toLowerCase()}.${fresh?` +${c.joy} happiness`:''}`;});}
+      for(const k of [1,2,3]){const c=CLOTHES[k];add('clothes'+k,c.name,`Lasts ${c.weeks} weeks. You have ${p.clothes[k]} week${p.clothes[k]===1?'':'s'} left.`,1,price(c.price,'threads'),()=>{const fresh=p.clothes[k]<=0;p.clothes[k]=Math.min(24,p.clothes[k]+c.weeks);if(fresh)p.happy=clamp(p.happy+c.joy,0,100);return `Bought ${c.name.toLowerCase()}.${fresh?` +${c.joy} happiness`:''}`;});}
       break;
     case 'college':
-      for(const c in p.enrolled){const d=DG[c];add('attend:'+c,'Attend class: '+d.name,`Session ${p.enrolled[c]+1} of ${d.ses}`,SHIFT,0,()=>attendClass(p,c));}
+      for(const c in p.enrolled){const d=DG[c];add('attend:'+c,'Attend class: '+d.name,`Session ${p.enrolled[c]+1} of ${d.ses}${NA('cram')?' · cram week counts double':''}`,SHIFT,0,()=>attendClass(p,c));}
       for(const d of DEGREES){
         if(p.degrees.includes(d.id)||p.enrolled[d.id]!==undefined) continue;
         const miss=d.pre.filter(x=>!p.degrees.includes(x));
-        add('enroll:'+d.id,'Enroll: '+d.name,`${d.ses} class sessions of 6 hours`,1,price(d.cost),()=>{p.enrolled[d.id]=0;return `Enrolled in ${d.name}.`;},miss.length?'Requires '+miss.map(x=>DG[x].name).join(' + '):'',{grp:'enroll'});
+        add('enroll:'+d.id,'Enroll: '+d.name,`${d.ses} class sessions of 6 hours`,1,price(d.cost,'college'),()=>{p.enrolled[d.id]=0;return `Enrolled in ${d.name}.`;},miss.length?'Requires '+miss.map(x=>DG[x].name).join(' + '):'',{grp:'enroll'});
       }
       break;
     case 'pawn':
@@ -415,15 +570,15 @@ function getActions(p,id){
       add('scratch','Scratch card','Top prize $1,000. Odds: not great.',0,5,()=>{const r=rnd();if(r<.002){p.cash+=1000;p.happy=clamp(p.happy+8,0,100);return 'JACKPOT! You won $1,000!';}if(r<.035){p.cash+=40;return 'Winner! $40.';}if(r<.14){p.cash+=8;return 'Small win: $8.';}return 'No luck this time.';});
       break;
     case 'park':
-      add('stroll','Stroll under the willows','Free, and it clears your head',3,0,()=>`A peaceful walk. +${joy(p,2)} happiness`);
-      add('ducks','Feed the ducks','A bag of seed from the cart',1,2,()=>`The ducks approve. +${joy(p,1)} happiness`);
+      add('stroll','Stroll under the willows','Free, and it clears your head',3,0,()=>`A peaceful walk. +${joy(p,2)+(NA('fair')?bonus(p,3):0)} happiness`);
+      add('ducks','Feed the ducks','A bag of seed from the cart',1,2,()=>`The ducks approve. +${joy(p,1)+(NA('fair')?bonus(p,3):0)} happiness`);
       break;
   }
   for(const j of JOBS.filter(j=>j.loc===id)){
     const w=wageOf(p,j);
     if(p.job===j.id){
-      add('work','Work a shift: '+j.title,`6 hours at ${money(w)}/h${p.late&&p.rentOwed>0?'. Half goes to back rent.':''}`,SHIFT,0,()=>doWork(p,j,SHIFT),clLevel(p)<j.cl?`You need ${CL[j.cl]} clothes to work`:'',{grp:'job',job:j,mine:true});
-      if(p.hours<SHIFT&&p.hours>0) add('work_rest',`Work ${p.hours} more hour${p.hours>1?'s':''}`,'Use up the rest of your week',p.hours,0,()=>doWork(p,j,p.hours),clLevel(p)<j.cl?`You need ${CL[j.cl]} clothes to work`:'',{grp:'job',job:j,mine:true});
+      add('work','Work a shift: '+j.title,`6 hours at ${money(w)}/h${p.late&&p.rentOwed>0?'. Half goes to back rent.':''}`,SHIFT,0,()=>doWork(p,j,SHIFT),j.loc==='iron'&&NA('strike')?'The crew is on strike this week. No shifts':clLevel(p)<j.cl?`You need ${CL[j.cl]} clothes to work`:'',{grp:'job',job:j,mine:true});
+      if(p.hours<SHIFT&&p.hours>0) add('work_rest',`Work ${p.hours} more hour${p.hours>1?'s':''}`,'Use up the rest of your week',p.hours,0,()=>doWork(p,j,p.hours),j.loc==='iron'&&NA('strike')?'The crew is on strike this week. No shifts':clLevel(p)<j.cl?`You need ${CL[j.cl]} clothes to work`:'',{grp:'job',job:j,mine:true});
     } else {
       add('apply:'+j.id,'Apply: '+j.title,`${money(w)}/h · level ${j.lvl}`,1,0,()=>{const old=p.job&&JB[p.job];p.job=j.id;p.jobWeeks=0;p.raise=0;let m=`Hired as ${j.title} at ${LOCS[LI[j.loc].node].name}!`;if(!old||j.lvl>old.lvl){p.happy=clamp(p.happy+3,0,100);m+=' +3 happiness';}return m;},jobWhy(p,j),{grp:'job',job:j});
     }
@@ -454,19 +609,21 @@ function weekStart(p){
   p.hours=WEEK;
   if(p.starving){p.hours-=10;p.happy=clamp(p.happy-6,0,100);E('You went hungry last week. You start weak: -10 hours, -6 happiness.','bad');p.starving=false;}
   if(S.week>1&&(S.week-1)%4===0){
-    const rent=price(HOMES[p.home].rent);
+    const cut=NA('rentfreeze'),rent=Math.round(rentOf(p.home)*(cut?.75:1));
     if(p.rentOwed>0){p.late=true;p.happy=clamp(p.happy-5,0,100);E(`You missed last month's rent. Half your wages now go to the landlord until it's paid. -5 happiness`,'bad');}
-    p.rentOwed+=rent;E(`Rent of ${money(rent)} is due at Keystone Realty.`);
+    p.rentOwed+=rent;E(`Rent of ${money(rent)} is due at Keystone Realty.${cut?' The rent freeze took 25% off. Do not get used to it.':''}`,cut?'good':'');
   }
-  if(p.home==='brick'&&p.cash>250&&rnd()<.18){const l=Math.round(p.cash*(.3+rnd()*.25));p.cash-=l;p.happy=clamp(p.happy-5,0,100);E(`Someone broke into your apartment and took ${money(l)} in cash. Banks exist for a reason. -5 happiness`,'bad');}
+  if(p.home==='brick'&&p.cash>250&&rnd()<.18*(NA('breakins')?3:1)){const l=Math.round(p.cash*(.3+rnd()*.25));p.cash-=l;p.happy=clamp(p.happy-5,0,100);E(`Someone broke into your apartment and took ${money(l)} in cash. Banks exist for a reason. -5 happiness`,'bad');}
   for(const k in p.items){
     if(!p.items[k])continue;
     const r=rnd();
     if(r<(p.items[k]===2?.08:.025)){delete p.items[k];p.happy=clamp(p.happy-3,0,100);E(`Your ${ITEMS[k].name} broke down for good. -3 happiness`,'bad');if(k==='fridge')p.food=Math.min(p.food,1);}
-    else if(p.home==='brick'&&r>.97){delete p.items[k];p.happy=clamp(p.happy-4,0,100);E(`Your ${ITEMS[k].name} was stolen from your apartment. -4 happiness`,'bad');if(k==='fridge')p.food=Math.min(p.food,1);}
+    else if(p.home==='brick'&&r>(NA('breakins')?.91:.97)){delete p.items[k];p.happy=clamp(p.happy-4,0,100);E(`Your ${ITEMS[k].name} was stolen from your apartment. -4 happiness`,'bad');if(k==='fridge')p.food=Math.min(p.food,1);}
   }
-  if(p.job&&rnd()<.03){const j=JB[p.job];p.job=null;p.jobWeeks=0;p.raise=0;p.happy=clamp(p.happy-5,0,100);E(`Layoffs! You lost your job as ${j.title}. -5 happiness`,'bad');}
-  if(p.bank>0){const i=Math.round(p.bank*.003);if(i>0){p.bank+=i;}}
+  if(p.job&&rnd()<.03*(NA('freeze')?2:1)){const j=JB[p.job];p.job=null;p.jobWeeks=0;p.raise=0;p.happy=clamp(p.happy-5,0,100);E(`Layoffs! You lost your job as ${j.title}. -5 happiness`,'bad');}
+  if(p.bank>0){const i=Math.round(p.bank*(NA('savings')?.006:.003));if(i>0){p.bank+=i;}}
+  if(NA('heat')){p.hours-=4;E('Heat wave: you start the week 4 hours short. Even the shade is sweating.','bad');}
+  if(NA('flu')){if(p.dinerWk===S.week-1)E("The flu is going around, but last week's Sizzle Shack meal kept you on your feet.",'good');else{p.hours-=6;E('The flu got you: -6 hours. Should have eaten at Sizzle Shack.','bad');}}
   if(S.week>1){
     const pool=EVENTS.filter(e=>(!e.need||p.items[e.need])&&(!e.min||p.cash>=e.min)&&(!e.home||p.home===e.home));
     let r=rnd()*pool.reduce((a,e)=>a+e.w,0),ev=pool[0];
@@ -482,7 +639,7 @@ function weekEnd(p){
   const out=[];
   if(p.hours>=8){const g=Math.min(3,Math.floor(p.hours/8));p.happy=clamp(p.happy+g,0,100);out.push(`Spent ${p.hours} spare hours resting. +${g} happiness`);}
   if(!p.fed){if(p.food>0){p.food--;p.fed=true;}else{p.starving=true;out.push('You did not eat this week!');}}
-  for(const k of [1,2,3])if(p.clothes[k]>0)p.clothes[k]--;
+  const wear=NA('craze')?2:1;for(const k of [1,2,3])if(p.clothes[k]>0)p.clothes[k]=Math.max(0,p.clothes[k]-wear);
   p.happy-=2;
   if(p.home==='parkview')p.happy+=2;
   if(p.items.tv)p.happy+=1;
@@ -496,13 +653,15 @@ function roundStart(){
   st.prev=st.price;st.price=clamp(Math.round(st.price*(1+ch)*100)/100,5,600);
   st.hist.push(st.price);if(st.hist.length>24)st.hist.shift();
   if((S.week-1)%4===0&&S.week>1){
-    S.eco=clamp(Math.round((S.eco+(rnd()-.5)*.14)*100)/100,.85,1.2);
+    const prev=S.eco;S.eco=clamp(Math.round((S.eco+(rnd()-.5)*.14)*100)/100,.85,1.2);
     sayG(`Economy update: prices and wages are now at ${Math.round(S.eco*100)}% (${S.eco>1.05?'booming':S.eco<.95?'slumping':'steady'}).`);
+    if(NS().first)pushStory({id:'eco',week:S.week,dur:0,eco:S.eco,prev});
   }
+  rollNews();
 }
 function beginTurn(){
   turnToken++;const tok=turnToken;
-  S.ending=false;walking=false;closePanel();
+  S.ending=false;walking=false;closePanel();phoneClose();
   const p=cur(),msgs=weekStart(p);
   placeTokens();refresh();save();
   if(p.cpu){
@@ -516,7 +675,7 @@ function beginTurn(){
 function resumeTurn(){
   turnToken++;const tok=turnToken;S.ending=false;walking=false;
   placeTokens();refresh();
-  if(cur().cpu)cpuTurn(cur(),tok);
+  if(cur().cpu)cpuTurn(cur(),tok);else newsAlert(cur());
 }
 function endTurnSoon(){if(S.ending||S.over)return;S.ending=true;const tok=turnToken;setTimeout(()=>{if(tok===turnToken)endTurn();},350);}
 function endTurn(){
@@ -546,7 +705,7 @@ function aiPlan(p){
   const better=JOBS.filter(j=>!jobWhy(p,j,true)&&j.id!==p.job&&(!job||j.wage>job.wage*(1+p.raise)*1.05)).sort((a,b)=>b.wage-a.wage||b.lvl-a.lvl);
   for(const j of better){
     if(clLevel(p)>=j.cl){add(j.loc,'apply:'+j.id);break;}
-    if(p.cash>=price(CLOTHES[j.cl].price)+30){add('threads','clothes'+j.cl);break;}
+    if(p.cash>=price(CLOTHES[j.cl].price,'threads')+30){add('threads','clothes'+j.cl);break;}
   }
   const enr=Object.keys(p.enrolled);
   const wantEdu=sc.edu<G.edu||(sc.career<G.career&&p.degrees.length<6);
@@ -554,20 +713,20 @@ function aiPlan(p){
     const opts=DEGREES.filter(d=>!p.degrees.includes(d.id)&&d.pre.every(x=>p.degrees.includes(x)));
     const pref=['gen','biz','acct','mgmt','cs','trade','eng','research'];
     opts.sort((a,b)=>pref.indexOf(a.id)-pref.indexOf(b.id));
-    if(opts[0]&&p.cash>=price(opts[0].cost)+80) add('college','enroll:'+opts[0].id);
+    if(opts[0]&&p.cash>=price(opts[0].cost,'college')+80) add('college','enroll:'+opts[0].id);
   }
   if(enr.length&&p.items.pc&&!p.studiedHome) add(p.home,'study_home');
   if(enr.length&&p.classes<2) add('college','attend:'+enr[0]);
   if(job) c.push({node:LI[job.loc].node,loc:job.loc,act:'work',reserve:sc.happy<G.happy?5:2});
-  if(sc.happy<G.happy-10&&p.fun<2&&p.cash>price(40)+150) add('cinema','show');
-  if(sc.happy<G.happy&&p.fun<2&&p.cash>price(12)+60) add('cinema','matinee');
+  if(sc.happy<G.happy-10&&p.fun<2&&p.cash>price(40,'cinema')+150) add('cinema','show');
+  if(sc.happy<G.happy&&p.fun<2&&p.cash>price(12,'cinema')+60) add('cinema','matinee');
   if(sc.happy<G.happy&&p.fun<3) add('park','stroll');
   if(p.items.fridge&&p.food<2&&p.cash>price(22)+40) add('grocer','groceries');
-  if(!p.items.fridge&&p.cash>price(550)+700) add('voltage','buy:fridge');
-  if(!p.items.tv&&p.cash>price(450)+700&&sc.happy<G.happy) add('voltage','buy:tv');
-  if(!p.items.pc&&wantEdu&&p.cash>price(900)+900) add('voltage','buy:pc');
-  if(!p.items.scooter&&p.cash>price(1400)+1200) add('voltage','buy:scooter');
-  if(p.home==='brick'&&job&&job.lvl>=4&&p.cash>price(750)+1200) add('realty','lease_parkview');
+  if(!p.items.fridge&&p.cash>price(550,'voltage')+700) add('voltage','buy:fridge');
+  if(!p.items.tv&&p.cash>price(450,'voltage')+700&&sc.happy<G.happy) add('voltage','buy:tv');
+  if(!p.items.pc&&wantEdu&&p.cash>price(900,'voltage')+900) add('voltage','buy:pc');
+  if(!p.items.scooter&&p.cash>price(1400,'voltage')+1200) add('voltage','buy:scooter');
+  if(p.home==='brick'&&job&&job.lvl>=4&&p.cash>rentOf('parkview')+1200) add('realty','lease_parkview');
   if(p.cash>450) add('bank','dep_keep');
   if(job) add(job.loc,'work_rest');
   for(const x of c){
@@ -926,6 +1085,10 @@ function renderHUD(){
   const s=scores(p);
   $('#hGoals').innerHTML=GOALS.map(([k,n,c])=>{const v=s[k],g=S.goals[k],done=v>=g;return `<div class="g" title="${n}: ${v} of ${g}"><div>${n}<span>${v}/${g}${done?' ✓':''}</span></div><div class="bar"><i style="width:${clamp(v/g*100,0,100)}%;background:${done?'var(--good)':c}"></i></div></div>`;}).join('');
   $('#endBtn').disabled=p.cpu||S.over;$('#meBtn').disabled=false;
+  // the badge counts stories in effect; unread news turns it red, or shows a red dot when nothing is in effect
+  const nn=liveNews().length,nb=$('#newsBtn'),un=!p.cpu&&!!S.news&&S.news.serial>(p.newsSeen||0);
+  $('#newsN').textContent=nn||'';$('#newsN').hidden=!nn&&!un;nb.classList.toggle('new',un);
+  nb.setAttribute('aria-label',`Heights Daily news${nn?`, ${nn} in effect`:''}${un?', unread':''}`);
   $('#log').hidden=false;
 }
 function openPanel(n,watch){openNode=n;visitN++;$('#panel').classList.remove('pmin');renderPanel(watch);}
@@ -959,12 +1122,12 @@ function renderPanel(watch){
     if(locked)h+=`<div class="note">${esc(p.name)} is here, deciding what to do.</div>`;
     if(l.id==='bank'){
       const st=S.stock,ch=st.prev?((st.price-st.prev)/st.prev*100):0;
-      h+=`<div class="sec">Your accounts</div><dl><dt>Cash on hand</dt><dd>${money(p.cash)}</dd><dt>Savings (0.3% a week)</dt><dd>${money(p.bank)}</dd><dt>City Index</dt><dd>${money(st.price)} <span style="color:${ch>=0?'var(--good)':'var(--bad)'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(1)}%</span></dd><dt>Your shares</dt><dd>${p.shares} = ${money(p.shares*st.price)}</dd></dl>${spark(st.hist)}`;
+      h+=`<div class="sec">Your accounts</div><dl><dt>Cash on hand</dt><dd>${money(p.cash)}</dd><dt>Savings (${NA('savings')?'0.6':'0.3'}% a week)</dt><dd>${money(p.bank)}</dd><dt>City Index</dt><dd>${money(st.price)} <span style="color:${ch>=0?'var(--good)':'var(--bad)'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(1)}%</span></dd><dt>Your shares</dt><dd>${p.shares} = ${money(p.shares*st.price)}</dd></dl>${spark(st.hist)}`;
       for(const [g,t] of [['dep','Deposit'],['wd','Withdraw'],['stk','City Index fund']])h+=`<div class="sec">${t}</div><div class="row2">${acts.filter(a=>a.grp===g).map(a=>actBtn(a,p,locked)).join('')}</div>`;
     } else if(main.length)h+=`<div class="sec">Things to do</div>`+main.map(a=>actBtn(a,p,locked)).join('');
     if(enr.length)h+=`<div class="sec">Programs<span>${p.degrees.length} of ${DEGREES.length} earned</span></div>`+enr.map(a=>actBtn(a,p,locked)).join('');
     if(jobs.length){h+=`<div class="sec">Jobs here<span>${p.job?'You: '+esc(JB[p.job].title):'You are unemployed'}</span></div>`;
-      h+=jobs.map(a=>{const j=a.job;let b=actBtn(a,p,locked);const req=[`${CL[j.cl]} clothes`];if(j.exp)req.push(`${j.exp} shifts`);j.deg.forEach(d=>req.push(DG[d].name));return b.replace('</button>',`<span class="d">Needs: ${esc(req.join(', '))}</span></button>`);}).join('');}
+      h+=jobs.map(a=>{const j=a.job;let b=actBtn(a,p,locked);const req=[`${CL[j.cl]} clothes`];if(j.exp)req.push(`${expNeed(j)} shifts`);j.deg.forEach(d=>req.push(DG[d].name));return b.replace('</button>',`<span class="d">Needs: ${esc(req.join(', '))}</span></button>`);}).join('');}
     pn.innerHTML=h;
     syncScene(locked||S.fast?null:l.id,p);
   } else {
@@ -983,7 +1146,7 @@ function statusHTML(p){
   if(!j)warn.push(['No job yet. Every building with a job list will hire if you qualify.','']);
   else if(clLevel(p)<j.cl)warn.push([`Your ${CL[j.cl]} clothes wore out. Threadline Outfitters can fix that.`,'bad']);
   h+=warn.map(([t,k])=>`<div class="note ${k}">${esc(t)}</div>`).join('');
-  h+=`<div class="sec">Money<span>net worth ${money(netWorth(p))}</span></div><dl><dt>Cash</dt><dd>${money(p.cash)}</dd><dt>Savings</dt><dd>${money(p.bank)}</dd><dt>City Index shares</dt><dd>${p.shares} × ${money(S.stock.price)}</dd><dt>Rent</dt><dd>${money(price(HOMES[p.home].rent))}/mo · due wk ${nextDue()}</dd></dl>`;
+  h+=`<div class="sec">Money<span>net worth ${money(netWorth(p))}</span></div><dl><dt>Cash</dt><dd>${money(p.cash)}</dd><dt>Savings</dt><dd>${money(p.bank)}</dd><dt>City Index shares</dt><dd>${p.shares} × ${money(S.stock.price)}</dd><dt>Rent</dt><dd>${money(rentOf(p.home))}/mo · due wk ${nextDue()}</dd></dl>`;
   h+=`<div class="sec">Work</div><dl><dt>Job</dt><dd>${j?esc(j.title):'None'}</dd>${j?`<dt>Pay</dt><dd>${money(wageOf(p,j))}/h at ${esc(LI[j.loc].name)}</dd><dt>Weeks on the job</dt><dd>${p.jobWeeks}</dd>`:''}<dt>Experience</dt><dd>${Math.floor(p.exp)} shifts</dd><dt>Clothes</dt><dd>${[1,2,3].filter(k=>p.clothes[k]>0).map(k=>`${CL[k]} ${p.clothes[k]}w`).join(', ')||'none'}</dd></dl>`;
   h+=`<div class="sec">Life</div><dl><dt>Fed this week</dt><dd>${p.fed?'Yes':p.food>0?'Groceries at home':'Not yet'}</dd><dt>Groceries stored</dt><dd>${p.food} wk</dd><dt>Owned</dt><dd>${Object.keys(p.items).filter(k=>p.items[k]).map(k=>ITEMS[k].name+(p.items[k]===2?' (used)':'')).join(', ')||'Nothing yet'}</dd></dl>`;
   h+=`<div class="sec">Education<span>${p.degrees.length} of ${DEGREES.length} degrees</span></div>`;
@@ -1004,7 +1167,71 @@ $('#endBtn').onclick=()=>{const p=cur();if(p.cpu||S.over||walking)return;endTurn
 $('#meBtn').onclick=()=>{openNode=null;meOpen=true;renderPanel();};
 $('#menuBtn').onclick=()=>showMenu();
 $('#fastBtn').onclick=()=>{S.fast=true;};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').hidden)closePanel();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').hidden){if(phoneUp())phoneClose();else closePanel();}});
+
+/* ================= HEIGHTS DAILY: the phone ================= */
+// game info is text; everything else on the phone (status bar, photos, article body) is plain shapes
+let phoneQ=[];
+const townTime=p=>{const t=8+(WEEK-clamp(p.hours,0,WEEK))*16/WEEK,h=Math.floor(t)%24,m=Math.floor((t%1)*12)*5;return h+':'+String(m).padStart(2,'0');};
+const catOf=s=>NEWSCAT[s.cat];
+const kickHTML=(h,s,wk)=>`<span class="hd-kick"><em>${esc(s.kick||'Breaking')}</em> · <span style="color:${catOf(s)[1]}">${catOf(s)[0]}</span>${wk?' · Week '+h.week:''}</span>`;
+const storyBySerial=n=>S.news&&S.news.hist.find(h=>h.serial===n);
+const sky=(c,seed)=>{const w=[[6,30,52],[24,22,74],[40,18,40],[56,24,62],[74,20,46]];return w.map(([x,ww,hh],i)=>`<i style="left:${x}%;width:${ww}%;height:${hh-((seed*7+i*13)%17)}%;background:${i%2?'#fff':c}"></i>`).join('')+'<b></b>';};
+function phoneOpen(html){
+  const ph=$('#phone');$('#hdView').innerHTML=html;$('#hdTime').textContent=townTime(cur());
+  ph.classList.add('up');ph.setAttribute('aria-hidden','false');document.body.classList.add('phone-up');
+  const f=ph.querySelector('[data-focus]');if(f)f.focus({preventScroll:true});
+}
+function phoneClose(){const ph=$('#phone');ph.classList.remove('up');document.body.classList.remove('phone-up');ph.setAttribute('aria-hidden','true');phoneQ=[];}
+const phoneUp=()=>$('#phone').classList.contains('up');
+function phoneLock(){
+  const h=storyBySerial(phoneQ[0]);if(!h){phoneClose();return;}
+  const s=storyOf(h),p=cur();
+  phoneOpen(`<div class="hd-lock" style="color:var(--ink)"><div class="hd-big">${townTime(p)}</div><div class="hd-date">Week ${S.week}</div>
+    <button class="hd-note" data-hd="read" data-focus><span class="hd-nt"><span class="hd-logo">H</span><span>Heights Daily</span><span>now</span></span>
+    ${kickHTML(h,s)}<strong>${esc(s.h)}</strong><small>${esc(s.t)}</small><u>Tap to read</u></button>
+    ${phoneQ.length>1?`<div class="hd-peek" aria-hidden="true"></div>`:''}
+    <button class="btn hd-later" data-hd="later">${phoneQ.length>1?'Later ('+phoneQ.length+' stories)':'Later'}</button>
+    <div class="hd-sky" aria-hidden="true">${sky('#ffc9b8',h.serial)}</div></div>`);
+}
+function phoneArticle(n,from){
+  const h=storyBySerial(n);if(!h)return;const s=storyOf(h),c=catOf(s)[1];
+  const tone=s.tone?`<span class="hd-tone ${s.tone}">${s.tone==='good'?'Good news':s.tone==='bad'?'Bad news':'Mixed news'}</span>`:'';
+  const lines=[96,88,92,60,0,94,81,70].map(w=>w?`<i style="width:${w}%"></i>`:'<i style="height:0"></i>').join('');
+  phoneOpen(`<div class="hd-bar">${from==='feed'?'<button class="btn" data-hd="feed" aria-label="Back to the feed">‹</button>':'<span class="hd-sp"></span>'}<h4><span class="hd-logo">H</span>Heights Daily</h4><button class="btn" data-hd="close" aria-label="Close the phone">✕</button></div>
+    <div class="hd-scroll hd-art">${kickHTML(h,s,1)}<h3 class="hd-h">${esc(s.h)}</h3>
+    <div class="hd-pic" style="--c:${c}" aria-hidden="true">${sky('#ffffff',h.serial)}</div>
+    <p class="hd-dek">${esc(s.t)}</p>
+    <div class="hd-fx"><div class="hd-fxh">What it means for you${tone}</div>${s.fx.map(([k,t,cl])=>`<div class="hd-row"><span class="hd-chip ${cl}">${esc(k)}</span><span>${esc(t)}</span></div>`).join('')}</div>
+    <div class="hd-last"><i aria-hidden="true"></i>${esc(lastsTxt(h))}</div>
+    <div class="hd-lines" aria-hidden="true">${lines}</div></div>
+    <div class="hd-foot"><button class="btn primary" data-hd="${from==='feed'?'feed':'got'}" data-focus>${from==='feed'?'Back to the news':'Got it'}</button></div>`);
+}
+function phoneFeed(){
+  const N=S.news,live=liveNews().slice().reverse(),cnt=live.filter(h=>h.dur!==-1).length;
+  const old=N?N.hist.filter(h=>!live.includes(h)).sort((a,b)=>b.week-a.week||b.serial-a.serial).slice(0,14):[];
+  const card=h=>{const s=storyOf(h),[cn,c]=catOf(s);return `<button class="hd-card" style="--c:${c}" data-hd="art" data-n="${h.serial}"><span class="hd-ck"><span style="color:${c}">${cn}</span><span>${leftTxt(h)}</span></span><b>${esc(s.h)}</b><small>${esc(s.s)}</small></button>`;};
+  let b=`<div class="hd-sec">In effect now<span>${cnt} of 3</span></div>`;
+  b+=live.length?live.map(card).join(''):`<p class="hd-empty">${N&&N.first?'Nothing in effect. Enjoy the calm while it lasts.':'No news yet. The Heights Daily is still looking for a story.'}</p>`;
+  if(old.length)b+=`<div class="hd-sec">Earlier</div>`+old.map(h=>`<button class="hd-old" data-hd="art" data-n="${h.serial}"><span>Wk ${h.week}</span>${esc(storyOf(h).h)}</button>`).join('');
+  phoneOpen(`<div class="hd-bar"><span class="hd-sp"></span><h4><span class="hd-logo">H</span>Heights Daily</h4><button class="btn" data-hd="close" aria-label="Close the phone" data-focus>✕</button></div><div class="hd-scroll">${b}</div>`);
+}
+function newsAlert(p){
+  if(!p||p.cpu||!S.news)return;
+  const q=S.news.hist.filter(h=>h.serial>(p.newsSeen||0));
+  p.newsSeen=S.news.serial;renderHUD();save(); // still the start of the turn, so saving here is safe
+  if(!q.length)return;
+  phoneQ=q.map(h=>h.serial);phoneLock();
+}
+$('#phone').addEventListener('click',e=>{
+  const b=e.target.closest('[data-hd]');if(!b)return;const k=b.dataset.hd;
+  if(k==='read')phoneArticle(phoneQ[0],'alert');
+  else if(k==='got'){phoneQ.shift();if(phoneQ.length)phoneLock();else phoneClose();}
+  else if(k==='later'||k==='close')phoneClose();
+  else if(k==='feed')phoneFeed();
+  else if(k==='art')phoneArticle(+b.dataset.n,'feed');
+});
+$('#newsBtn').onclick=()=>{if(!S||!S.players)return;if(phoneUp()&&!phoneQ.length)phoneClose();else{phoneQ=[];const p=cur();if(!p.cpu&&S.news)p.newsSeen=S.news.serial;phoneFeed();renderHUD();}};
 
 function say(p,m,quiet){S.log.push({c:p.color,t:p.name+': '+m});if(S.log.length>40)S.log.shift();renderLog();if(!quiet)toast(m,'',p.color);}
 function sayG(m){S.log.push({c:'#ffffff',t:m});renderLog();}
@@ -1032,7 +1259,8 @@ function rulesHTML(){return `<details><summary>How to play</summary><ul>
   <li><b>Jobs</b> need the right clothes, experience (shifts worked) and sometimes degrees. Apply where you want to work, then work shifts there.</li>
   <li><b>Education</b>: enroll at Northgate College and attend classes. Each degree is worth ${Math.round(100/DEGREES.length)} education points.</li>
   <li><b>Wealth</b> counts cash, savings, shares and what your stuff would sell for: one point per $100. <b>Career</b> grows with job level and weeks on the job.</li>
-  <li>Cash at Brickside can get stolen. Keep it in the bank.</li></ul>
+  <li>Cash at Brickside can get stolen. Keep it in the bank.</li>
+  <li>Once you have settled in, the <b>Heights Daily</b> starts landing on your phone. Town news can change prices, pay, rent and more for a few weeks. The phone button in the top bar shows what is in effect.</li></ul>
   <p class="sub" style="white-space:normal;margin:12px 0 0">Inspired by <i>Jones in the Fast Lane</i> (Sierra On-Line, 1990). Hustle Heights is an original fan-made homage, not affiliated with or endorsed by Sierra or the game's owners.</p></details>`;}
 function wireSetup(){
   const upd=()=>{const v=k=>+$('#gl'+k).value;$('#ghwealth').textContent=`${money(v('wealth')*100)} net worth`;$('#ghhappy').textContent=`${v('happy')} happiness`;$('#ghedu').textContent=`${Math.ceil(v('edu')/100*DEGREES.length-.01)} of ${DEGREES.length} degrees`;
@@ -1058,7 +1286,7 @@ function showWeek(p,msgs){
   modal(`<span class="dot" style="background:${p.color};display:inline-block;vertical-align:middle;margin-right:8px"></span><span class="sub">Week ${S.week}${S.players.length>1?' · '+esc(p.name)+'\'s turn':''}</span><h2 style="margin-top:6px">${esc(p.name)}, you have ${p.hours} hours.</h2>
   <ul class="events">${all.map(m=>`<li class="${m.k}">${esc(m.t)}</li>`).join('')||'<li>A quiet weekend. Time to get going.</li>'}</ul>
   <div class="mrow"><button class="btn primary" id="goBtn">Start the week</button></div>`);
-  $('#goBtn').onclick=()=>{hideModal();renderPanel();};$('#goBtn').focus();
+  $('#goBtn').onclick=()=>{hideModal();renderPanel();newsAlert(p);};$('#goBtn').focus();
 }
 function showWin(p){
   setBanner(null);const s=scores(p);
@@ -1103,7 +1331,7 @@ function nextQuip(){
 function flickerWindow(){const w=$('#tbWin').children,k=Math.floor(rnd()*w.length);w[k].setAttribute('fill',w[k].getAttribute('fill')==='#ffe7b0'?'#2d3a66':'#ffe7b0');}
 function showTitle(){
   turnToken++;if(S)S.over=true;
-  hideModal();setBanner(null);$('#hud').hidden=true;$('#log').hidden=true;renderPanel();
+  hideModal();setBanner(null);phoneClose();$('#hud').hidden=true;$('#log').hidden=true;renderPanel();
   buildLogo();startAttract();
   const saved=loadSave(),c=$('#tCont');c.hidden=!saved;if(saved)c.textContent=`Continue week ${saved.week}`;
   $('#title').hidden=false;nextQuip();

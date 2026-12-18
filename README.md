@@ -32,6 +32,7 @@ Then visit http://localhost:8000. Opening `index.html` directly from disk also w
 - **Education:** 8 degrees at Northgate College, with prerequisites. Enroll, then attend classes.
 - **Money:** savings earn interest, the City Index fund moves every week, and the economy shifts every month.
 - **Luck:** random weekend events, break-ins at the cheap apartment, appliances that break, scratch cards at the pawn shop.
+- **Town news:** from week 6, headlines in the Heights Daily phone app shake up prices, pay, rent, jobs and classes for a few weeks at a time.
 - **Goals:** wealth, happiness, education and career. You set their targets before the game starts.
 
 ## Players
