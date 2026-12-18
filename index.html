@@ -190,6 +190,7 @@ details li{margin-bottom:5px}
 .nbtn svg{width:22px;height:26px;display:block}
 .nbtn b{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--sun);border:2px solid var(--ink);font:800 12px/18px Nunito,sans-serif;color:var(--ink);text-align:center}
 .nbtn.new b{background:var(--tomato);color:#fff}
+.nbtn b:empty{min-width:16px;height:16px;padding:0;top:-6px;right:-6px}
 #phone{position:fixed;z-index:7;left:max(24px,env(safe-area-inset-left,0px));bottom:-26px;width:304px;height:min(600px,calc(100% - 140px));background:var(--ink);border-radius:40px;padding:10px 10px 34px;box-shadow:5px 5px 0 rgba(28,31,51,.3);transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .45s cubic-bezier(.3,1.2,.5,1),visibility 0s .45s}
 #phone.up{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
 #phone .scr{position:relative;height:100%;border-radius:30px;overflow:hidden;background:#fffaf0;display:flex;flex-direction:column}
@@ -674,7 +675,7 @@ function beginTurn(){
 function resumeTurn(){
   turnToken++;const tok=turnToken;S.ending=false;walking=false;
   placeTokens();refresh();
-  if(cur().cpu)cpuTurn(cur(),tok);
+  if(cur().cpu)cpuTurn(cur(),tok);else newsAlert(cur());
 }
 function endTurnSoon(){if(S.ending||S.over)return;S.ending=true;const tok=turnToken;setTimeout(()=>{if(tok===turnToken)endTurn();},350);}
 function endTurn(){
@@ -1084,8 +1085,10 @@ function renderHUD(){
   const s=scores(p);
   $('#hGoals').innerHTML=GOALS.map(([k,n,c])=>{const v=s[k],g=S.goals[k],done=v>=g;return `<div class="g" title="${n}: ${v} of ${g}"><div>${n}<span>${v}/${g}${done?' ✓':''}</span></div><div class="bar"><i style="width:${clamp(v/g*100,0,100)}%;background:${done?'var(--good)':c}"></i></div></div>`;}).join('');
   $('#endBtn').disabled=p.cpu||S.over;$('#meBtn').disabled=false;
-  const nn=liveNews().length,nb=$('#newsBtn');$('#newsN').textContent=nn;$('#newsN').hidden=!nn;
-  nb.classList.toggle('new',!p.cpu&&!!S.news&&S.news.serial>(p.newsSeen||0));
+  // the badge counts stories in effect; unread news turns it red, or shows a red dot when nothing is in effect
+  const nn=liveNews().length,nb=$('#newsBtn'),un=!p.cpu&&!!S.news&&S.news.serial>(p.newsSeen||0);
+  $('#newsN').textContent=nn||'';$('#newsN').hidden=!nn&&!un;nb.classList.toggle('new',un);
+  nb.setAttribute('aria-label',`Heights Daily news${nn?`, ${nn} in effect`:''}${un?', unread':''}`);
   $('#log').hidden=false;
 }
 function openPanel(n,watch){openNode=n;visitN++;$('#panel').classList.remove('pmin');renderPanel(watch);}
@@ -1216,7 +1219,7 @@ function phoneFeed(){
 function newsAlert(p){
   if(!p||p.cpu||!S.news)return;
   const q=S.news.hist.filter(h=>h.serial>(p.newsSeen||0));
-  p.newsSeen=S.news.serial;renderHUD();
+  p.newsSeen=S.news.serial;renderHUD();save(); // still the start of the turn, so saving here is safe
   if(!q.length)return;
   phoneQ=q.map(h=>h.serial);phoneLock();
 }

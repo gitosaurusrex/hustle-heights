@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 - A phone button in the top bar that counts the stories in effect and opens the news feed, with earlier stories below.
 - News waits until players have settled in. Weeks 1 to 5 are quiet, a mild first headline lands in week 6, 7 or 8, and after that a headline is possible most weeks, with at least one quiet week between headlines. The harshest stories wait until week 10. At most three run at once.
 - After the first headline, the monthly economy update arrives as news too.
+- Unread news shows on the phone button as a red badge, or as a red dot when no story is in effect. Continuing a saved game opens any story you haven't read yet.
 
 ## [0.4.0] - 2026-12-15
 
