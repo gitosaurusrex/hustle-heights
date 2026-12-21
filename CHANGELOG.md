@@ -16,6 +16,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 - News waits until players have settled in. Weeks 1 to 5 are quiet, a mild first headline lands in week 6, 7 or 8, and after that a headline is possible most weeks, with at least one quiet week between headlines. The harshest stories wait until week 10. At most three run at once.
 - After the first headline, the monthly economy update arrives as news too.
 - Unread news shows on the phone button as a red badge, or as a red dot when no story is in effect. Continuing a saved game opens any story you haven't read yet.
+- A family safety net. If you have nothing to wear and no money to fix it for a week, Aunt Marjorie wires you just enough for casual clothes and a meal. Each bailout costs 3 happiness in guilt, and she gets less patient every time.
+
+### Changed
+
+- Clerks no longer repeat themselves. Clicking the same thing again (another shift, another deposit) gets no new line, and walking back in picks a different greeting when there is one.
+
+### Fixed
+
+- Computer players could get stuck for the rest of the game when their work clothes wore out and they couldn't afford new ones. They now set money aside for clothes before spending on fun and classes, fetch savings when they need to, and take a job their current clothes allow when they're short.
 
 ## [0.4.0] - 2026-12-15
 

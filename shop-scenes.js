@@ -1031,6 +1031,8 @@ const SHOPS={
 /* ---------- runtime: one renderer, one scene at a time ---------- */
 let renderer=null,scene=null,camera=null,world=null,builtId=null,curId=null,typing=null,talkUntil=0,last=0,clk=0,running=false;
 let root,host,lineEl,whoEl;
+// the last line each clerk said: a clerk never says the same line twice in a row (Sir's rule)
+const lastKey={};
 function dom(){
   if(root)return;
   root=document.createElement('section');root.id='scene';root.className='card';root.hidden=true;root.setAttribute('aria-label','Shop scene');
@@ -1064,6 +1066,7 @@ function build(id){
 }
 function say(key){
   const L=SHOPS[curId],ln=L&&L.lines[key];if(!ln)return;const [txt,ex]=ln;
+  lastKey[curId]=key;
   clearInterval(typing);if(world)world.npc.setExpr(ex);
   if(reduce.matches){lineEl.textContent='“'+txt+'”';talkUntil=performance.now()+1200;return;}
   let i=0;lineEl.textContent='“';
@@ -1086,7 +1089,11 @@ window.ShopScenes={
     whoEl.innerHTML=L.who;host.setAttribute('aria-label',L.alt);
     root.hidden=false;
     try{if(!renderer)setupGL();if(builtId!==id)build(id);else size();}catch(e){hide();return false;}
-    say(L.enter(p,G));
+    // walking in starts a new conversation: pick a different line from last time when there is one to pick
+    let k=L.enter(p,G);for(let i=0;i<8&&k===lastKey[id];i++)k=L.enter(p,G);
+    // no other line fits (say, you already ate): the last line stays up, but the clerk doesn't say it again
+    if(k===lastKey[id]&&L.lines[k]){clearInterval(typing);lineEl.textContent='“'+L.lines[k][0]+'”';if(world)world.npc.setExpr(L.lines[k][1]);}
+    else say(k);
     if(!running){running=true;last=performance.now();requestAnimationFrame(frame);}
     return true;
   },
@@ -1097,7 +1104,8 @@ window.ShopScenes={
     if(!k&&/^apply:/.test(aid))k='hired';
     if(!k&&/^work/.test(aid))k='worked';
     if(k&&L.after)k=L.after(k,msg||'');
-    if(k)say(k);
+    // repeat clicks (a second shift, another deposit) get no new line: the clerk already said it
+    if(k&&k!==lastKey[id])say(k);
   },
   hide,
   showing:()=>!!root&&!root.hidden

@@ -604,6 +604,22 @@ function perform(p,a){
 }
 
 /* ================= TURN FLOW ================= */
+// nobody stays stuck: with nothing to wear and no money to fix it, a relative wires just enough for casual
+// clothes and a meal, one week after the trouble starts. The money comes with a guilt trip (-3 happiness).
+const BAILOUT=[
+ n=>`Aunt Marjorie wired you ${n} "for clothes, not scratch cards." She will bring it up at every holiday for the rest of your life.`,
+ n=>`Aunt Marjorie wired another ${n}. The memo line just says "Again?"`,
+ n=>`Aunt Marjorie wired ${n} and copied the entire family on the receipt.`,
+ n=>`Aunt Marjorie wired ${n}, plus a printout titled "Budgeting for Beginners." It's laminated.`,
+];
+function bailout(p,E){
+  const need=price(CLOTHES[1].price,'threads')+price(14,'diner');
+  if(clLevel(p)>0||p.cash+p.bank>=need){p.skint=0;return;}
+  if(!p.skint){p.skint=1;E("You have nothing to wear and no money to fix it. Somewhere, Aunt Marjorie senses weakness.",'bad');return;}
+  const n=Math.ceil((need-p.cash)/5)*5,k=p.bailouts||0;
+  p.cash+=n;p.bailouts=k+1;p.skint=0;p.bailedWk=S.week;p.happy=clamp(p.happy-3,0,100);
+  E(BAILOUT[Math.min(k,BAILOUT.length-1)](money(n))+' -3 happiness');
+}
 function weekStart(p){
   const out=[],E=(t,k)=>out.push({t,k:k||''});
   p.hours=WEEK;
@@ -624,8 +640,9 @@ function weekStart(p){
   if(p.bank>0){const i=Math.round(p.bank*(NA('savings')?.006:.003));if(i>0){p.bank+=i;}}
   if(NA('heat')){p.hours-=4;E('Heat wave: you start the week 4 hours short. Even the shade is sweating.','bad');}
   if(NA('flu')){if(p.dinerWk===S.week-1)E("The flu is going around, but last week's Sizzle Shack meal kept you on your feet.",'good');else{p.hours-=6;E('The flu got you: -6 hours. Should have eaten at Sizzle Shack.','bad');}}
+  bailout(p,E);
   if(S.week>1){
-    const pool=EVENTS.filter(e=>(!e.need||p.items[e.need])&&(!e.min||p.cash>=e.min)&&(!e.home||p.home===e.home));
+    const pool=EVENTS.filter(e=>!(e.cash<0&&p.bailedWk===S.week)&&(!e.need||p.items[e.need])&&(!e.min||p.cash>=e.min)&&(!e.home||p.home===e.home));
     let r=rnd()*pool.reduce((a,e)=>a+e.w,0),ev=pool[0];
     for(const e of pool){r-=e.w;if(r<=0){ev=e;break;}}
     if(ev.cash)p.cash+=ev.cash;if(ev.joy)p.happy=clamp(p.happy+ev.joy,0,100);if(ev.hours)p.hours+=ev.hours;
@@ -700,9 +717,16 @@ function aiPlan(p){
   const job=p.job&&JB[p.job],sc=scores(p),G=S.goals;
   if(!p.fed&&p.food===0) add('diner','eat_combo');
   if(p.rentOwed>0) add('realty','pay_rent');
-  const need=job?job.cl:1,haveWk=Math.max(...[1,2,3].filter(k=>k>=need).map(k=>p.clothes[k]));
+  const need=job?job.cl:1,haveWk=Math.max(...[1,2,3].filter(k=>k>=need).map(k=>p.clothes[k])),clCost=price(CLOTHES[need].price,'threads');
+  // replace work clothes before they run out, fetching savings if the wallet is short
+  if(haveWk<=1&&p.cash<clCost&&p.bank>0) add('bank',p.bank>=500&&clCost-p.cash>100?'wd500':'wd100');
   if(haveWk<=1) add('threads','clothes'+need);
-  const better=JOBS.filter(j=>!jobWhy(p,j,true)&&j.id!==p.job&&(!job||j.wage>job.wage*(1+p.raise)*1.05)).sort((a,b)=>b.wage-a.wage||b.lvl-a.lvl);
+  // money set aside for the next set of work clothes; fun, classes and gadgets only get what's left
+  const spare=p.cash-(haveWk<=3?clCost:0);
+  // can't work the current job and can't afford its clothes: take any job the clothes on hand allow
+  const stuck=job&&clLevel(p)<job.cl&&p.cash<clCost;
+  if(stuck&&clLevel(p)===0&&p.cash>=price(CLOTHES[1].price,'threads')) add('threads','clothes1');
+  const better=JOBS.filter(j=>!jobWhy(p,j,true)&&j.id!==p.job&&(stuck?clLevel(p)>=j.cl:!job||j.wage>job.wage*(1+p.raise)*1.05)).sort((a,b)=>b.wage-a.wage||b.lvl-a.lvl);
   for(const j of better){
     if(clLevel(p)>=j.cl){add(j.loc,'apply:'+j.id);break;}
     if(p.cash>=price(CLOTHES[j.cl].price,'threads')+30){add('threads','clothes'+j.cl);break;}
@@ -713,21 +737,21 @@ function aiPlan(p){
     const opts=DEGREES.filter(d=>!p.degrees.includes(d.id)&&d.pre.every(x=>p.degrees.includes(x)));
     const pref=['gen','biz','acct','mgmt','cs','trade','eng','research'];
     opts.sort((a,b)=>pref.indexOf(a.id)-pref.indexOf(b.id));
-    if(opts[0]&&p.cash>=price(opts[0].cost,'college')+80) add('college','enroll:'+opts[0].id);
+    if(opts[0]&&spare>=price(opts[0].cost,'college')+80) add('college','enroll:'+opts[0].id);
   }
   if(enr.length&&p.items.pc&&!p.studiedHome) add(p.home,'study_home');
   if(enr.length&&p.classes<2) add('college','attend:'+enr[0]);
   if(job) c.push({node:LI[job.loc].node,loc:job.loc,act:'work',reserve:sc.happy<G.happy?5:2});
-  if(sc.happy<G.happy-10&&p.fun<2&&p.cash>price(40,'cinema')+150) add('cinema','show');
-  if(sc.happy<G.happy&&p.fun<2&&p.cash>price(12,'cinema')+60) add('cinema','matinee');
+  if(sc.happy<G.happy-10&&p.fun<2&&spare>price(40,'cinema')+150) add('cinema','show');
+  if(sc.happy<G.happy&&p.fun<2&&spare>price(12,'cinema')+60) add('cinema','matinee');
   if(sc.happy<G.happy&&p.fun<3) add('park','stroll');
   if(p.items.fridge&&p.food<2&&p.cash>price(22)+40) add('grocer','groceries');
-  if(!p.items.fridge&&p.cash>price(550,'voltage')+700) add('voltage','buy:fridge');
-  if(!p.items.tv&&p.cash>price(450,'voltage')+700&&sc.happy<G.happy) add('voltage','buy:tv');
-  if(!p.items.pc&&wantEdu&&p.cash>price(900,'voltage')+900) add('voltage','buy:pc');
-  if(!p.items.scooter&&p.cash>price(1400,'voltage')+1200) add('voltage','buy:scooter');
-  if(p.home==='brick'&&job&&job.lvl>=4&&p.cash>rentOf('parkview')+1200) add('realty','lease_parkview');
-  if(p.cash>450) add('bank','dep_keep');
+  if(!p.items.fridge&&spare>price(550,'voltage')+700) add('voltage','buy:fridge');
+  if(!p.items.tv&&spare>price(450,'voltage')+700&&sc.happy<G.happy) add('voltage','buy:tv');
+  if(!p.items.pc&&wantEdu&&spare>price(900,'voltage')+900) add('voltage','buy:pc');
+  if(!p.items.scooter&&spare>price(1400,'voltage')+1200) add('voltage','buy:scooter');
+  if(p.home==='brick'&&job&&job.lvl>=4&&spare>rentOf('parkview')+1200) add('realty','lease_parkview');
+  if(spare>450) add('bank','dep_keep');
   if(job) add(job.loc,'work_rest');
   for(const x of c){
     const t=travel(p,p.loc,x.node),left=p.hours-t;
