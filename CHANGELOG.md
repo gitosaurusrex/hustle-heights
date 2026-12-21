@@ -6,6 +6,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-17
+
+### Added
+
+- Town news. Twenty headlines can hit the Heights, across the economy, housing, jobs, education and everyday life. Each one changes the game for a while: prices climb, paychecks grow, the City Index tumbles, Ironworks goes on strike, a heat wave eats your hours, Starlight runs a half-price film festival, and more. The minimum wage rise lasts for good.
+- The Heights Daily, a news app on a phone that slides up when a headline breaks. Tap the alert to read the story and see what it means for you, with how long it lasts.
+- A phone button in the top bar that counts the stories in effect and opens the news feed, with earlier stories below.
+- News waits until players have settled in. Weeks 1 to 5 are quiet, a mild first headline lands in week 6, 7 or 8, and after that a headline is possible most weeks, with at least one quiet week between headlines. The harshest stories wait until week 10. At most three run at once.
+- After the first headline, the monthly economy update arrives as news too.
+- Unread news shows on the phone button as a red badge, or as a red dot when no story is in effect. Continuing a saved game opens any story you haven't read yet.
+- A family safety net. If you have nothing to wear and no money to fix it for a week, Aunt Marjorie wires you just enough for casual clothes and a meal. Each bailout costs 3 happiness in guilt, and she gets less patient every time.
+
+### Changed
+
+- Clerks no longer repeat themselves. Clicking the same thing again (another shift, another deposit) gets no new line, and walking back in picks a different greeting when there is one.
+
+### Fixed
+
+- Computer players could get stuck for the rest of the game when their work clothes wore out and they couldn't afford new ones. They now set money aside for clothes before spending on fun and classes, fetch savings when they need to, and take a job their current clothes allow when they're short.
+
 ## [0.4.0] - 2026-12-15
 
 ### Added
@@ -110,7 +130,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 - One to four players on one screen, each a human or a computer player, with a save at the start of every turn.
 - A credit to *Jones in the Fast Lane* as the game's inspiration, in the README and the How to play panel.
 
-[Unreleased]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.3...v0.4.0
 [0.3.3]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.1...v0.3.2
