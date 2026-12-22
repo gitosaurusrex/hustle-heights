@@ -260,6 +260,8 @@ details li{margin-bottom:5px}
 .hd-card small{display:block;color:var(--muted);font-weight:700;font-size:13px;margin-top:2px}
 .hd-old{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;width:100%;text-align:left;background:none;border:0;border-top:1.5px dashed #c9cede;padding:8px 2px;font-weight:700;font-size:14px;line-height:1.25;cursor:pointer}
 .hd-old span{color:var(--muted);font-weight:800;font-size:12px;padding-top:1px}
+.hd-new{font:800 10px/1 Nunito,sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--tomato);border-radius:10px;padding:3px 6px;margin-left:6px;vertical-align:1px}
+.hd-old .hd-ot{color:var(--ink);font-weight:700;font-size:14px;padding:0}
 .hd-empty{margin:6px 0 10px;color:var(--muted);font-weight:700;font-size:14px}
 body.phone-up #log{visibility:hidden}
 @media (max-width:700px){
@@ -310,7 +312,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const rnd=Math.random;
 
 /* ================= GAME DATA ================= */
-const VERSION='0.5.0'; // bump on every release, see README
+const VERSION='0.5.1'; // bump on every release, see README
 const WEEK=60, SHIFT=6, SAVE_KEY='hustle-heights-save-v1';
 const COLORS=['#ff5b3a','#2f7de1','#f2b705','#13a39a'];
 const LOCS=[
@@ -1110,7 +1112,7 @@ function renderHUD(){
   $('#hGoals').innerHTML=GOALS.map(([k,n,c])=>{const v=s[k],g=S.goals[k],done=v>=g;return `<div class="g" title="${n}: ${v} of ${g}"><div>${n}<span>${v}/${g}${done?' ✓':''}</span></div><div class="bar"><i style="width:${clamp(v/g*100,0,100)}%;background:${done?'var(--good)':c}"></i></div></div>`;}).join('');
   $('#endBtn').disabled=p.cpu||S.over;$('#meBtn').disabled=false;
   // the badge counts stories in effect; unread news turns it red, or shows a red dot when nothing is in effect
-  const nn=liveNews().length,nb=$('#newsBtn'),un=!p.cpu&&!!S.news&&S.news.serial>(p.newsSeen||0);
+  const nn=liveNews().length,nb=$('#newsBtn'),un=unreadNews(p).length>0;
   $('#newsN').textContent=nn||'';$('#newsN').hidden=!nn&&!un;nb.classList.toggle('new',un);
   nb.setAttribute('aria-label',`Heights Daily news${nn?`, ${nn} in effect`:''}${un?', unread':''}`);
   $('#log').hidden=false;
@@ -1219,7 +1221,7 @@ function phoneLock(){
     <div class="hd-sky" aria-hidden="true">${sky('#ffc9b8',h.serial)}</div></div>`);
 }
 function phoneArticle(n,from){
-  const h=storyBySerial(n);if(!h)return;const s=storyOf(h),c=catOf(s)[1];
+  const h=storyBySerial(n);if(!h)return;const s=storyOf(h),c=catOf(s)[1];markRead(cur(),n);
   const tone=s.tone?`<span class="hd-tone ${s.tone}">${s.tone==='good'?'Good news':s.tone==='bad'?'Bad news':'Mixed news'}</span>`:'';
   const lines=[96,88,92,60,0,94,81,70].map(w=>w?`<i style="width:${w}%"></i>`:'<i style="height:0"></i>').join('');
   phoneOpen(`<div class="hd-bar">${from==='feed'?'<button class="btn" data-hd="feed" aria-label="Back to the feed">‹</button>':'<span class="hd-sp"></span>'}<h4><span class="hd-logo">H</span>Heights Daily</h4><button class="btn" data-hd="close" aria-label="Close the phone">✕</button></div>
@@ -1234,16 +1236,31 @@ function phoneArticle(n,from){
 function phoneFeed(){
   const N=S.news,live=liveNews().slice().reverse(),cnt=live.filter(h=>h.dur!==-1).length;
   const old=N?N.hist.filter(h=>!live.includes(h)).sort((a,b)=>b.week-a.week||b.serial-a.serial).slice(0,14):[];
-  const card=h=>{const s=storyOf(h),[cn,c]=catOf(s);return `<button class="hd-card" style="--c:${c}" data-hd="art" data-n="${h.serial}"><span class="hd-ck"><span style="color:${c}">${cn}</span><span>${leftTxt(h)}</span></span><b>${esc(s.h)}</b><small>${esc(s.s)}</small></button>`;};
+  const un=new Set(unreadNews(cur()).map(h=>h.serial)),nw=h=>un.has(h.serial)?'<i class="hd-new">New</i>':'';
+  const card=h=>{const s=storyOf(h),[cn,c]=catOf(s);return `<button class="hd-card" style="--c:${c}" data-hd="art" data-n="${h.serial}"><span class="hd-ck"><span style="color:${c}">${cn}${nw(h)}</span><span>${leftTxt(h)}</span></span><b>${esc(s.h)}</b><small>${esc(s.s)}</small></button>`;};
   let b=`<div class="hd-sec">In effect now<span>${cnt} of 3</span></div>`;
   b+=live.length?live.map(card).join(''):`<p class="hd-empty">${N&&N.first?'Nothing in effect. Enjoy the calm while it lasts.':'No news yet. The Heights Daily is still looking for a story.'}</p>`;
-  if(old.length)b+=`<div class="hd-sec">Earlier</div>`+old.map(h=>`<button class="hd-old" data-hd="art" data-n="${h.serial}"><span>Wk ${h.week}</span>${esc(storyOf(h).h)}</button>`).join('');
+  if(old.length)b+=`<div class="hd-sec">Earlier</div>`+old.map(h=>`<button class="hd-old" data-hd="art" data-n="${h.serial}"><span>Wk ${h.week}</span><span class="hd-ot">${esc(storyOf(h).h)}${nw(h)}</span></button>`).join('');
   phoneOpen(`<div class="hd-bar"><span class="hd-sp"></span><h4><span class="hd-logo">H</span>Heights Daily</h4><button class="btn" data-hd="close" aria-label="Close the phone" data-focus>✕</button></div><div class="hd-scroll">${b}</div>`);
 }
+// a story stays unread until its article is opened. Read marks go straight into the start-of-turn save,
+// so a reload keeps them without saving the hours already spent this turn.
+const unreadNews=p=>!p||p.cpu||!S||!S.news?[]:S.news.hist.filter(h=>h.serial>(p.newsSeen||0)&&!(p.newsRead||[]).includes(h.serial));
+function markRead(p,n){
+  if(!p||p.cpu||!S.news||n<=(p.newsSeen||0))return;
+  const r=p.newsRead=(p.newsRead||[]).concat((p.newsRead||[]).includes(n)?[]:[n]);
+  while(r.includes((p.newsSeen||0)+1))p.newsSeen=(p.newsSeen||0)+1;
+  p.newsRead=r.filter(x=>x>p.newsSeen);
+  try{const sv=JSON.parse(localStorage.getItem(SAVE_KEY)||'null'),q=sv&&sv.players&&sv.players[p.idx];if(q&&sv.week===S.week&&sv.turn===S.turn){q.newsSeen=p.newsSeen;q.newsRead=p.newsRead;localStorage.setItem(SAVE_KEY,JSON.stringify(sv));}}catch(e){}
+  renderHUD();
+}
+// alerts already shown in this sitting: a reload starts a new sitting, so unread stories alert again
+const alerted=new WeakMap();
 function newsAlert(p){
   if(!p||p.cpu||!S.news)return;
-  const q=S.news.hist.filter(h=>h.serial>(p.newsSeen||0));
-  p.newsSeen=S.news.serial;renderHUD();save(); // still the start of the turn, so saving here is safe
+  const seen=alerted.get(S)||new Set();alerted.set(S,seen);
+  const q=unreadNews(p).filter(h=>!seen.has(p.idx+':'+h.serial));
+  q.forEach(h=>seen.add(p.idx+':'+h.serial));
   if(!q.length)return;
   phoneQ=q.map(h=>h.serial);phoneLock();
 }
@@ -1255,7 +1272,7 @@ $('#phone').addEventListener('click',e=>{
   else if(k==='feed')phoneFeed();
   else if(k==='art')phoneArticle(+b.dataset.n,'feed');
 });
-$('#newsBtn').onclick=()=>{if(!S||!S.players)return;if(phoneUp()&&!phoneQ.length)phoneClose();else{phoneQ=[];const p=cur();if(!p.cpu&&S.news)p.newsSeen=S.news.serial;phoneFeed();renderHUD();}};
+$('#newsBtn').onclick=()=>{if(!S||!S.players)return;if(phoneUp()&&!phoneQ.length)phoneClose();else{phoneQ=[];phoneFeed();}};
 
 function say(p,m,quiet){S.log.push({c:p.color,t:p.name+': '+m});if(S.log.length>40)S.log.shift();renderLog();if(!quiet)toast(m,'',p.color);}
 function sayG(m){S.log.push({c:'#ffffff',t:m});renderLog();}

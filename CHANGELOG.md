@@ -6,7 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 
 ## [Unreleased]
 
-## [0.5.0] - 2026-12-17
+## [0.5.1] - 2026-12-21
+
+### Fixed
+
+- A news story now stays unread until you open its article. Reloading while a breaking-news alert was on screen used to mark the story as read, so Continue showed no alert and no unread dot. Unread stories now alert again after a reload, tapping Later keeps them unread, and the feed tags them as New.
+
+## [0.5.0] - 2026-12-21
 
 ### Added
 
@@ -130,7 +136,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 - One to four players on one screen, each a human or a computer player, with a save at the start of every turn.
 - A credit to *Jones in the Fast Lane* as the game's inspiration, in the README and the How to play panel.
 
-[Unreleased]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.3...v0.4.0
 [0.3.3]: https://github.com/gitosaurusrex/hustle-heights/compare/v0.3.2...v0.3.3
