@@ -14,7 +14,7 @@ Hustle Heights is directly inspired by *Jones in the Fast Lane*, the 1990 life-s
 
 Play the live build at **https://gitosaurusrex.github.io/hustle-heights/**. No install needed.
 
-To run it yourself: the game is `index.html`, plus `shop-scenes.js`, which draws the inside of each location when you visit it. It loads three.js and three Google Fonts from CDNs, so you need an internet connection.
+To run it yourself: the game is `index.html`, plus `shop-scenes.js` (which draws the inside of each location when you visit it) and `audio.js` (the zero-dependency Web Audio soundtrack and sound effects). It loads three.js and three Google Fonts from CDNs, so you need an internet connection.
 
 Serve the folder and open it in a browser:
 

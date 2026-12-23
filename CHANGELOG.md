@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Zero-dependency Web Audio soundtrack and sound effects in `audio.js`: a procedural mellow lo-fi town loop that softens as the week's sun sets and gently ducks inside shops, paired with tactile SFX for footsteps, scooter rides, shop doors, shifts, purchases, classes, graduations, scratch cards, Heights Daily alerts, weekly updates, and victory.
+- Mute toggle buttons on the title screen and top bar, plus separate Music and Sound effects volume sliders in the pause menu (saved in `localStorage`).
+
 ## [0.5.1] - 2026-12-21
 
 ### Fixed
