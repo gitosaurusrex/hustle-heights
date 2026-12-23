@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 
 ### Added
 
+- Zero-dependency Web Audio soundtrack and sound effects in `audio.js`: a procedural mellow lo-fi town loop that softens as the week's sun sets and gently ducks inside shops, paired with tactile SFX for footsteps, scooter rides, shop doors, shifts, purchases, classes, graduations, scratch cards, Heights Daily alerts, weekly updates, and victory.
+- Mute toggle buttons on the title screen and top bar, plus separate Music and Sound effects volume sliders in the pause menu (saved in `localStorage`).
 - Bundler-free ES modules (`constants.js` and `sim.js`) separating pure simulation, pricing, news rules, save validation and computer player logic from the DOM/3-D layers.
 - Headless Node.js test suite (`tests/sim.test.js`, run via `npm test`) and GitHub Actions CI workflow (`.github/workflows/test.yml`) covering pricing, `shop-scenes.js` pricing hooks, AI banking and multi-week play, weekly turn lifecycle, news pacing and save validation.
 - Keyboard town navigation: a **Places** stop picker in the top bar (arrow keys, Home/End, Enter, Escape), direct arrow-key ring-road map navigation, and location panel focus management that moves focus into opened buildings and restores it on close.

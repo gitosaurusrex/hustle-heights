@@ -208,6 +208,12 @@ details li{margin-bottom:5px}
 .nbtn b{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--sun);border:2px solid var(--ink);font:800 12px/18px Nunito,sans-serif;color:var(--ink);text-align:center}
 .nbtn.new b{background:var(--tomato);color:#fff}
 .nbtn b:empty{min-width:16px;height:16px;padding:0;top:-6px;right:-6px}
+.abtn{padding:6px 10px;display:grid;place-items:center}
+.abtn svg{width:22px;height:22px;display:block}
+.abtn .snd-off,.abtn.muted .snd-on{display:none}
+.abtn.muted .snd-off{display:block}
+.abtn.muted{background:var(--soft);color:var(--muted)}
+.tAudio{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));min-width:44px}
 #phone{position:fixed;z-index:7;left:max(24px,env(safe-area-inset-left,0px));bottom:-26px;width:304px;height:min(600px,calc(100% - 140px));background:var(--ink);border-radius:40px;padding:10px 10px 34px;box-shadow:5px 5px 0 rgba(28,31,51,.3);transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .45s cubic-bezier(.3,1.2,.5,1),visibility 0s .45s}
 #phone.up{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
 #phone .scr{position:relative;height:100%;border-radius:30px;overflow:hidden;background:#fffaf0;display:flex;flex-direction:column}
@@ -298,7 +304,7 @@ body.phone-up #log{visibility:hidden}
   <div class="card clock"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="17" fill="#eef1f8" stroke="#1c1f33" stroke-width="2"/><path id="hArc" fill="#ffc63d" stroke="#1c1f33" stroke-width="1.5"/><circle cx="21" cy="21" r="2.5" fill="#1c1f33"/></svg><div><div class="big" id="hHours">60h</div><span class="sub">left this week</span></div></div>
   <div class="card clock" style="padding-left:14px"><div><div class="big" id="hCash">$0</div><span class="sub" id="hBank">Bank $0</span></div></div>
   <div class="card goals" id="hGoals"></div>
-  <div class="tools"><button type="button" class="btn nbtn" id="newsBtn" aria-label="Heights Daily news" title="Heights Daily"><svg viewBox="0 0 22 26" aria-hidden="true"><rect x="2" y="1" width="18" height="24" rx="4" fill="#fff" stroke="#1c1f33" stroke-width="2"/><rect x="5" y="5" width="12" height="3" rx="1" fill="#ff5b3a"/><rect x="5" y="10" width="12" height="2" rx="1" fill="#1c1f33"/><rect x="5" y="14" width="8" height="2" rx="1" fill="#1c1f33"/><rect x="8" y="20" width="6" height="2" rx="1" fill="#1c1f33"/></svg><b id="newsN" hidden>0</b></button><button type="button" class="btn" id="placesBtn" aria-expanded="false" aria-controls="locNav">Places</button><button type="button" class="btn primary" id="endBtn">End week</button><button type="button" class="btn" id="meBtn">Me</button><button type="button" class="btn" id="menuBtn">Menu</button></div>
+  <div class="tools"><button type="button" class="btn abtn" id="audioBtn" aria-label="Mute sound" aria-pressed="false" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z" fill="#ffc63d"/><g class="snd-on"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/></g><g class="snd-off"><path d="M16 9l5 6"/><path d="M21 9l-5 6"/></g></svg></button><button type="button" class="btn nbtn" id="newsBtn" aria-label="Heights Daily news" title="Heights Daily"><svg viewBox="0 0 22 26" aria-hidden="true"><rect x="2" y="1" width="18" height="24" rx="4" fill="#fff" stroke="#1c1f33" stroke-width="2"/><rect x="5" y="5" width="12" height="3" rx="1" fill="#ff5b3a"/><rect x="5" y="10" width="12" height="2" rx="1" fill="#1c1f33"/><rect x="5" y="14" width="8" height="2" rx="1" fill="#1c1f33"/><rect x="8" y="20" width="6" height="2" rx="1" fill="#1c1f33"/></svg><b id="newsN" hidden>0</b></button><button type="button" class="btn" id="placesBtn" aria-expanded="false" aria-controls="locNav">Places</button><button type="button" class="btn primary" id="endBtn">End week</button><button type="button" class="btn" id="meBtn">Me</button><button type="button" class="btn" id="menuBtn">Menu</button></div>
 </header>
 
 <nav id="locNav" class="card" aria-label="Town locations" hidden>
@@ -313,6 +319,7 @@ body.phone-up #log{visibility:hidden}
 <div id="tip" class="card" hidden aria-hidden="true"></div>
 <div id="banner" class="card" hidden><span id="bannerText">Rival is taking their turn</span><button type="button" class="btn" id="fastBtn">Skip ahead</button></div>
 <section id="title" hidden aria-label="Title screen">
+  <button type="button" class="btn abtn tAudio" id="tAudio" aria-label="Mute sound" aria-pressed="false" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z" fill="#ffc63d"/><g class="snd-on"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/></g><g class="snd-off"><path d="M16 9l5 6"/><path d="M21 9l-5 6"/></g></svg></button>
   <svg class="tbadge" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="tb-tile"><rect x="1" y="1" width="30" height="30" rx="7"/></clipPath></defs><rect x="1" y="1" width="30" height="30" rx="7" fill="#9fd3f0"/><g clip-path="url(#tb-tile)"><circle cx="24" cy="10" r="5" fill="#ffc63d"/><path d="M3 18.5h9V32H3z" fill="#ff5b3a" stroke="#1c1f33" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.5 7.5h9V32h-9z" fill="#11a39a" stroke="#1c1f33" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 14.5h9V32h-9z" fill="#3c7fd1" stroke="#1c1f33" stroke-width="1.6" stroke-linejoin="round"/><g id="tbWin" fill="#ffe7b0"><rect x="5.5" y="21" width="4" height="2.5"/><rect x="5.5" y="26" width="4" height="2.5"/><rect x="14" y="10.5" width="4" height="2.5"/><rect x="14" y="15.5" width="4" height="2.5"/><rect x="14" y="20.5" width="4" height="2.5"/><rect x="14" y="25.5" width="4" height="2.5"/><rect x="22.5" y="17.5" width="4" height="2.5"/><rect x="22.5" y="22.5" width="4" height="2.5"/><rect x="22.5" y="27.5" width="4" height="2.5"/></g></g><rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="#ffffff" stroke-width="2"/></svg>
   <h1 class="tlogo" id="tLogo" aria-label="Hustle Heights"></h1>
   <button type="button" class="tquip" id="tQuip" title="Another one"><span></span></button>
@@ -325,6 +332,7 @@ body.phone-up #log{visibility:hidden}
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="audio.js"></script>
 <script type="module">
 import {
   VERSION, WEEK, SHIFT, SAVE_KEY, COLORS, LOCS, LI, NODES, NODE_S, PER, N,
@@ -339,6 +347,8 @@ import {
 import { ShopScenes } from './shop-scenes.js';
 
 const $ = s => document.querySelector(s);
+const GA = window.GameAudio;
+const sfx = (name, p) => { if (!GA || (S && S.fast)) return; if (p && p.cpu) return; GA.sfx(name); };
 const wait = ms => new Promise(r => setTimeout(r, S && S.fast ? 0 : ms));
 const rnd = Math.random;
 
@@ -1069,7 +1079,7 @@ function walkTo(p, node) {
     return Promise.resolve();
   }
   return new Promise(res => {
-    walkers.push({ tok, pts, i: 0, d: 0, res });
+    walkers.push({ tok, pts, i: 0, d: 0, res, cpu: p.cpu, scooter: !!p.items.scooter, stepT: 0.14 });
     syncTownLoop();
   });
 }
@@ -1204,6 +1214,7 @@ async function clickNode(n, opts = {}) {
   const t = travel(p, p.loc, n);
   if (t > p.hours) {
     toast(`That walk takes ${t}h and you only have ${p.hours}h. End the week?`, 'bad');
+    sfx('bad', p);
     if (opts.returnTo && opts.returnTo.isConnected && !opts.returnTo.hidden && !opts.returnTo.disabled) opts.returnTo.focus({ preventScroll: true });
     return;
   }
@@ -1281,6 +1292,7 @@ function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; clock += dt;
   const target = attract ? 0.04 + 0.86 * (0.5 - 0.5 * Math.cos((clock * Math.PI * 2) / 56)) : S && !S.over && S.players ? 1 - clamp(cur().hours / WEEK, 0, 1) : 0.18;
   dayT += (target - dayT) * Math.min(1, dt * 2);
+  if (GA) GA.setContext({ dayT, eco: S ? S.eco : 1 });
   const ang = 0.35 + dayT * 2.2;
   sun.position.set(Math.cos(ang) * 60, Math.max(8, Math.sin(ang * 0.92) * 70 + 10), 30 - dayT * 30);
   const nf = clamp((dayT - 0.6) / 0.3, 0, 1), ef = clamp((dayT - 0.4) / 0.35, 0, 1);
@@ -1350,6 +1362,11 @@ function loop(now) {
     w.tok.position.lerpVectors(a, b, w.d / seg); w.tok.userData.walk = true;
     w.tok.position.y = 0.1 + Math.abs(Math.sin(clock * 11)) * 0.08;
     w.tok.rotation.y = Math.atan2(b.x - a.x, b.z - a.z);
+    if (!w.cpu && !(S && S.fast)) {
+      w.stepT += dt;
+      const cad = w.scooter ? 0.24 : 0.29;
+      if (w.stepT >= cad) { w.stepT -= cad; sfx(w.scooter ? 'scooter' : 'step'); }
+    }
   }
   if (S && S.players) tokens.forEach((t, i) => {
     const u = t.userData, pin = u.pin, on = i === S.turn && !S.over, k = on ? 1.35 : 1.05;
@@ -1391,14 +1408,27 @@ function loop(now) {
 }
 
 /* ================= TURN FLOW ================= */
+function actionSfx(p, a, m) {
+  const id = a.id;
+  if (id === 'work' || id === 'work_rest' || id === 'sellall' || id.startsWith('sell:') || id.startsWith('wd')) sfx('cash', p);
+  else if (id === 'scratch') sfx(m.startsWith('JACKPOT') ? 'scratch_jackpot' : m.startsWith('No luck') ? 'scratch_lose' : 'scratch_win', p);
+  else if (id.startsWith('attend:') || id === 'study_home') sfx(m.startsWith('Graduated') ? 'graduate' : 'study', p);
+  else if (id.startsWith('apply:') || id === 'lease_parkview') sfx('graduate', p);
+  else if (id === 'eat_combo' || id === 'eat_feast' || id === 'treat') sfx('eat', p);
+  else if (id === 'relax' || id === 'matinee' || id === 'show' || id === 'stroll' || id === 'ducks' || id === 'mixer') sfx('joy', p);
+  else if (id === 'end') sfx('click', p);
+  else sfx('spend', p);
+}
+
 function perform(p, a) {
   const w = canDo(p, a);
-  if (w) { if (!p.cpu) toast(w, 'bad'); return false; }
+  if (w) { if (!p.cpu) { toast(w, 'bad'); sfx('bad', p); } return false; }
   p.hours -= a.hours;
   p.cash -= a.cost;
   const m = a.run();
   lastMsg = m || '';
   if (m) say(p, m);
+  actionSfx(p, a, m || '');
   refresh();
   if (checkWin(p)) return true;
   if (p.hours <= 0 && !p.cpu) endTurnSoon();
@@ -1426,6 +1456,7 @@ function resumeTurn() {
   turnToken++;
   const tok = turnToken;
   S.ending = false; walking = false;
+  if (GA) GA.setContext({ mode: 'play', eco: S.eco, inShop: false });
   placeTokens(); refresh();
   if (cur().cpu) cpuTurn(cur(), tok); else newsAlert(cur());
 }
@@ -1456,7 +1487,9 @@ function endTurn() {
   clearTimeout(endTimer); endTimer = 0;
   if (S.over) return;
   const p = cur();
+  const prevRaise = p.raise;
   weekEnd(S, p).forEach(m => say(p, m));
+  if (p.raise > prevRaise) sfx('graduate', p);
   if (checkWin(p)) return;
   S.turn++;
   if (S.turn >= S.players.length) {
@@ -1568,10 +1601,11 @@ function focusLocOption(idx) {
 }
 
 $('#placesBtn').addEventListener('click', () => {
+  sfx('click');
   if (locNavOpen) closeLocNav(false);
   else openLocNav();
 });
-$('#locClose').addEventListener('click', () => closeLocNav(true));
+$('#locClose').addEventListener('click', () => { sfx('click'); closeLocNav(true); });
 $('#locList').addEventListener('click', e => {
   const b = e.target.closest('.loc-item');
   if (!b) return;
@@ -1680,11 +1714,16 @@ function renderHUD() {
 }
 
 function openPanel(n, opts = {}) {
+  const fresh = openNode !== n;
   openNode = n;
   visitN++;
   if (opts.returnTo !== undefined) panelReturnFocus = opts.returnTo;
   $('#panel').classList.remove('pmin');
   renderPanel();
+  if (cur() && !cur().cpu) {
+    if (fresh) sfx('door');
+    if (GA) GA.setContext({ inShop: true });
+  }
   if (opts.focus) {
     const heading = $('#panelHeading');
     if (heading) heading.focus({ preventScroll: true });
@@ -1696,6 +1735,7 @@ function closePanel(restoreFocus = false) {
   openNode = null;
   panelReturnFocus = null;
   meOpen = innerWidth > 700;
+  if (GA) GA.setContext({ inShop: false });
   if (S && S.players) renderPanel();
   if (restoreFocus && wasOpen && ret && ret.isConnected && !ret.hidden && !ret.disabled && !$('#hud').hidden && !isModalOpen()) {
     ret.focus({ preventScroll: true });
@@ -1842,8 +1882,8 @@ function statusHTML(p) {
 }
 
 $('#panel').addEventListener('click', e => {
-  if (e.target.closest('#pClose')) { closePanel(true); return; }
-  if (e.target.closest('#pMin')) { meOpen = !meOpen; renderPanel(); return; }
+  if (e.target.closest('#pClose')) { sfx('click'); closePanel(true); return; }
+  if (e.target.closest('#pMin')) { sfx('click'); meOpen = !meOpen; renderPanel(); return; }
   const b = e.target.closest('.act');
   if (!b || b.disabled) return;
   const p = cur();
@@ -1855,10 +1895,39 @@ $('#panel').addEventListener('click', e => {
     if (S.ending && speakMs > 0) extendEndTurn(speakMs);
   }
 });
-$('#endBtn').onclick = () => { const p = cur(); if (p.cpu || S.over || walking || S.ending) return; endTurnSoon(); };
-$('#meBtn').onclick = () => { openNode = null; panelReturnFocus = null; meOpen = true; renderPanel(); };
-$('#menuBtn').onclick = () => showMenu();
-$('#fastBtn').onclick = () => { S.fast = true; };
+$('#endBtn').onclick = () => { const p = cur(); if (p.cpu || S.over || walking || S.ending) return; sfx('click'); endTurnSoon(); };
+$('#meBtn').onclick = () => { sfx('click'); openNode = null; panelReturnFocus = null; meOpen = true; if (GA) GA.setContext({ inShop: false }); renderPanel(); };
+$('#menuBtn').onclick = () => { sfx('click'); showMenu(); };
+$('#fastBtn').onclick = () => { sfx('click'); S.fast = true; };
+function syncAudioUI() {
+  if (!GA) return;
+  const st = GA.getState(), silent = st.muted || (st.musicVol <= 0 && st.sfxVol <= 0);
+  for (const b of [$('#audioBtn'), $('#tAudio')]) {
+    if (!b) continue;
+    b.classList.toggle('muted', silent);
+    b.setAttribute('aria-pressed', silent ? 'true' : 'false');
+    b.title = silent ? 'Sound muted' : 'Sound on';
+  }
+  const m = $('#audMusic'), f = $('#audSfx');
+  if (m) {
+    const v = Math.round(st.musicVol * 100);
+    m.value = v;
+    m.setAttribute('aria-valuetext', st.muted ? 'Muted' : v + '%');
+    $('#audMusicV').textContent = st.muted ? 'Muted' : v + '%';
+  }
+  if (f) {
+    const v = Math.round(st.sfxVol * 100);
+    f.value = v;
+    f.setAttribute('aria-valuetext', st.muted ? 'Muted' : v + '%');
+    $('#audSfxV').textContent = st.muted ? 'Muted' : v + '%';
+  }
+}
+if (GA) {
+  $('#audioBtn').onclick = () => GA.toggleMute();
+  $('#tAudio').onclick = () => GA.toggleMute();
+  GA.onChange(syncAudioUI);
+  syncAudioUI();
+}
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && !isModalOpen()) {
     if (locNavOpen) closeLocNav(true);
@@ -1968,10 +2037,12 @@ function newsAlert(p) {
   if (!q.length) return;
   phoneQ = q.map(h => h.serial);
   phoneLock();
+  sfx('phone');
 }
 $('#phone').addEventListener('click', e => {
   const b = e.target.closest('[data-hd]'); if (!b) return;
   const k = b.dataset.hd;
+  sfx('phone_tap');
   if (k === 'read') phoneArticle(phoneQ[0], 'alert');
   else if (k === 'got') { phoneQ.shift(); if (phoneQ.length) phoneLock(); else phoneClose(true); }
   else if (k === 'later' || k === 'close') phoneClose(true);
@@ -1980,6 +2051,7 @@ $('#phone').addEventListener('click', e => {
 });
 $('#newsBtn').onclick = () => {
   if (!S || !S.players) return;
+  sfx('phone_tap');
   if (phoneUp() && !phoneQ.length) phoneClose(true);
   else { phoneQ = []; phoneFeed(); }
 };
@@ -2055,15 +2127,17 @@ function wireSetup() {
       const k = $('#pk' + i).value;
       if (k !== 'off') cfgs.push({ name: ($('#pn' + i).value.trim() || 'Player ' + (i + 1)).slice(0, 14), cpu: k === 'cpu', slot: i });
     }
-    if (!cfgs.length) { toast('Turn on at least one player.', 'bad'); return; }
+    if (!cfgs.length) { toast('Turn on at least one player.', 'bad'); sfx('bad'); return; }
     const goals = {};
     GOALS.forEach(([k]) => { goals[k] = +$('#gl' + k).value; });
+    sfx('click');
     newGame(cfgs, goals);
   };
-  $('#backBtn').onclick = showTitle;
+  $('#backBtn').onclick = () => { sfx('click'); showTitle(); };
 }
 function newGame(cfgs, goals) {
   S = createGameState(cfgs, goals);
+  if (GA) GA.setContext({ mode: 'play', eco: 1, inShop: false });
   stopAttract();
   hideModal();
   beginTurn();
@@ -2073,37 +2147,51 @@ function showWeek(p, msgs) {
   if (S.week === 1) extra.push({ t: 'Tip: find a job first. Sizzle Shack, Corner Grocer, Starlight Cinema and Ironworks all hire beginners in casual clothes.', k: '' });
   if (p.rentOwed > 0) extra.push({ t: `Rent owed: ${money(p.rentOwed)} at Keystone Realty.`, k: p.late ? 'bad' : '' });
   const all = msgs.concat(extra);
-  const startWeek = () => { hideModal(); renderPanel(); newsAlert(p); };
+  const startWeek = () => { sfx('click'); hideModal(); renderPanel(); newsAlert(p); };
   modal(
     `<span class="dot" style="background:${p.color};display:inline-block;vertical-align:middle;margin-right:8px"></span><span class="sub">Week ${S.week}${S.players.length > 1 ? ' · ' + esc(p.name) + "'s turn" : ''}</span><h1 id="modalTitle" style="margin-top:6px">${esc(p.name)}, you have ${p.hours} hours.</h1>
     <ul class="events">${all.map(m => `<li class="${m.k}">${esc(m.t)}</li>`).join('') || '<li>A quiet weekend. Time to get going.</li>'}</ul>
     <div class="mrow"><button type="button" class="btn primary" id="goBtn" autofocus>Start the week</button></div>`,
     { onCancel: startWeek },
   );
+  sfx(msgs.some(m => m.k === 'bad') ? 'bad' : 'week');
   $('#goBtn').onclick = startWeek;
 }
 function showWin(p) {
   setBanner(null);
   const s = scores(S, p);
+  if (GA) { GA.setContext({ mode: 'win', inShop: false }); GA.sfx('win'); }
   modal(
     `<span class="sub">Week ${S.week}</span><h1 id="modalTitle" class="win-h">${esc(p.name)} made it!</h1><p class="lede">Every goal reached: a full wallet, a good job, a diploma on the wall and a smile to match.</p>
     <div class="scores">${GOALS.map(([k, n]) => `<div>${n}<b>${s[k]}</b><span class="sub">goal ${S.goals[k]}</span></div>`).join('')}</div>
     <div class="mrow"><button type="button" class="btn primary" id="againBtn" autofocus>Play again</button></div>`,
     { onCancel: showTitle },
   );
-  $('#againBtn').onclick = showTitle;
+  $('#againBtn').onclick = () => { sfx('click'); showTitle(); };
 }
 function showMenu() {
+  const st = GA ? GA.getState() : { muted: false, musicVol: 0.55, sfxVol: 0.75 };
+  const mv = Math.round(st.musicVol * 100), sv = Math.round(st.sfxVol * 100);
+  const soundHTML = GA ? `<h3>Sound</h3>
+  <div class="slider"><label for="audMusic">Music</label><input type="range" id="audMusic" min="0" max="100" step="5" value="${mv}" aria-valuetext="${st.muted ? 'Muted' : mv + '%'}"><small id="audMusicV">${st.muted ? 'Muted' : mv + '%'}</small></div>
+  <div class="slider"><label for="audSfx">Sound effects</label><input type="range" id="audSfx" min="0" max="100" step="5" value="${sv}" aria-valuetext="${st.muted ? 'Muted' : sv + '%'}"><small id="audSfxV">${st.muted ? 'Muted' : sv + '%'}</small></div>` : '';
   modal(
-    `<h1 id="modalTitle">Paused</h1><p class="lede">Week ${S.week}. The game saves itself at the start of every turn.</p>${rulesHTML()}
+    `<h1 id="modalTitle">Paused</h1><p class="lede">Week ${S.week}. The game saves itself at the start of every turn.</p>${soundHTML}${rulesHTML()}
     <div class="mrow"><button type="button" class="btn primary" id="resBtn" autofocus>Resume</button><button type="button" class="btn" id="newBtn">New game</button></div><div id="confirmNew"></div>`,
     { lightDismiss: true, onCancel: hideModal },
   );
-  $('#resBtn').onclick = hideModal;
+  if (GA) {
+    $('#audMusic').oninput = e => GA.setMusicVol(+e.target.value / 100);
+    $('#audSfx').oninput = e => GA.setSfxVol(+e.target.value / 100);
+    $('#audSfx').onchange = () => { if (GA.getState().sfxVol > 0) GA.sfx('click'); };
+  }
+  $('#resBtn').onclick = () => { sfx('click'); hideModal(); };
   $('#newBtn').onclick = () => {
+    sfx('click');
     $('#confirmNew').innerHTML = `<div class="note bad">Quit this game and start over? <button type="button" class="btn" id="yesNew" style="margin-left:8px">Yes, start over</button></div>`;
     $('#yesNew').focus({ preventScroll: true });
     $('#yesNew').onclick = () => {
+      sfx('click');
       turnToken++;
       clearTimeout(endTimer); endTimer = 0;
       S.over = true;
@@ -2168,7 +2256,9 @@ function buildLogo() {
   }).join('')}</span>`).join('') + `<span class="tver">v${VERSION}</span>`;
   el.addEventListener('click', e => {
     const b = e.target.closest('.lb');
-    if (!b || reducedMotion) return;
+    if (!b) return;
+    sfx('hop');
+    if (reducedMotion) return;
     b.classList.remove('hop');
     void b.offsetWidth;
     b.classList.add('hop');
@@ -2198,6 +2288,7 @@ function showTitle() {
   turnToken++;
   clearTimeout(endTimer); endTimer = 0;
   if (S) S.over = true;
+  if (GA) GA.setContext({ mode: 'title', inShop: false });
   hideModal(); setBanner(null); closeLocNav(false); phoneClose();
   $('#hud').hidden = true; $('#log').hidden = true; townKbd.hidden = true; renderPanel();
   buildLogo(); startAttract();
@@ -2215,16 +2306,18 @@ function leaveTitle() {
 addEventListener('keydown', e => {
   if (e.key === 'Enter' && !$('#title').hidden && !isModalOpen() && !e.target.closest('button')) $('#tPlay').click();
 });
-$('#tQuip').onclick = () => { nextQuip(); syncTitleTimers(); };
-$('#tPlay').onclick = () => { leaveTitle(); modal(setupHTML(), { onCancel: showTitle }); wireSetup(); };
+$('#tQuip').onclick = () => { sfx('hop'); nextQuip(); syncTitleTimers(); };
+$('#tPlay').onclick = () => { sfx('click'); leaveTitle(); modal(setupHTML(), { onCancel: showTitle }); wireSetup(); };
 $('#tHow').onclick = () => {
+  sfx('click');
   leaveTitle();
   modal(`<h1 id="modalTitle">How to play</h1>${rulesHTML().replace('<details>', '<details open>')}<div class="mrow"><button type="button" class="btn primary" id="howBack" autofocus>Back</button></div>`, { onCancel: showTitle });
-  $('#howBack').onclick = showTitle;
+  $('#howBack').onclick = () => { sfx('click'); showTitle(); };
 };
 $('#tCont').onclick = () => {
   const s = loadSave();
   if (!s) { showTitle(); return; }
+  sfx('click');
   leaveTitle(); stopAttract(); S = s; hideModal(); S.fast = false; resumeTurn();
 };
 

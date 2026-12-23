@@ -14,7 +14,7 @@ Hustle Heights is directly inspired by *Jones in the Fast Lane*, the 1990 life-s
 
 Play the live build at **https://gitosaurusrex.github.io/hustle-heights/**. No install needed.
 
-To run it yourself: the game uses native ES modules with no build step—`index.html` (3-D town, HUD and game loop), `constants.js` (town layout, jobs, degrees, items and news catalog), `sim.js` (pure simulation, pricing, save validation and computer player logic) and `shop-scenes.js` (3-D shop interiors and clerks). It loads three.js (with Subresource Integrity) and three Google Fonts from CDNs, so you need an internet connection.
+To run it yourself: the game uses native ES modules with no build step—`index.html` (3-D town, HUD and game loop), `constants.js` (town layout, jobs, degrees, items and news catalog), `sim.js` (pure simulation, pricing, save validation and computer player logic), `shop-scenes.js` (3-D shop interiors and clerks), and `audio.js` (the zero-dependency Web Audio soundtrack and sound effects). It loads three.js (with Subresource Integrity) and three Google Fonts from CDNs, so you need an internet connection.
 
 Because browsers block ES module imports over `file://`, serve the folder over local HTTP and open it in a browser:
 
