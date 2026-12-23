@@ -1,21 +1,25 @@
 /* Hustle Heights shop scenes.
    Each location gets a small three.js interior in the town's toy style, with a blocky clerk who says
-   a dry, context-picked line when you walk in and after you act. The game calls window.ShopScenes. */
-(function(){
-'use strict';
-const T=window.THREE;if(!T)return;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let hoursFn=()=>60;
+   a dry, context-picked line when you walk in and after you act. */
+import { WEEK, CLOTHES, DEGREES } from './constants.js';
+
+let T = globalThis.THREE || null;
+const reduce = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+let hoursFn = () => WEEK;
 // town time: a week starts at 8:00 and its 60 hours run out around midnight, as the town's sun sets
-const townTime=()=>8+(60-hoursFn())*16/60;
-const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.82},o||{}));
-function add(g,geo,mat,x,y,z){const m=new T.Mesh(geo,typeof mat==='string'?M(mat):mat);m.position.set(x||0,y||0,z||0);m.castShadow=true;m.receiveShadow=true;g.add(m);return m;}
-const bx=(g,w,h,d,c,x,y,z)=>add(g,new T.BoxGeometry(w,h,d),c,x,y,z);
-const cy=(g,rt,rb,h,c,x,y,z,seg)=>add(g,new T.CylinderGeometry(rt,rb,h,seg||18),c,x,y,z);
-const sp=(g,r,c,x,y,z)=>add(g,new T.SphereGeometry(r,20,14),c,x,y,z);
-const texs=[];
-function tex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.anisotropy=4;if(rep){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep[0],rep[1]);}t.userData={c,draw};texs.push(t);return t;}
-function redrawTexs(){for(const t of texs){const {c,draw}=t.userData;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);draw(x,c.width,c.height);t.needsUpdate=true;}}
+const townTime = () => 8 + (WEEK - hoursFn()) * 16 / WEEK;
+const shopPrice = (G, n, k) => (G && typeof G.price === 'function'
+  ? G.price(n, k)
+  : Math.round(n * (G ? G.eco : 1) * (G && typeof G.newsMul === 'function' ? G.newsMul(k) : 1)));
+const shopMul = (G, k) => (G ? G.eco : 1) * (G && typeof G.newsMul === 'function' ? G.newsMul(k) : 1);
+const M = (c, o) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: .82 }, o || {}));
+function add(g, geo, mat, x, y, z) { const m = new T.Mesh(geo, typeof mat === 'string' ? M(mat) : mat); m.position.set(x || 0, y || 0, z || 0); m.castShadow = true; m.receiveShadow = true; g.add(m); return m; }
+const bx = (g, w, h, d, c, x, y, z) => add(g, new T.BoxGeometry(w, h, d), c, x, y, z);
+const cy = (g, rt, rb, h, c, x, y, z, seg) => add(g, new T.CylinderGeometry(rt, rb, h, seg || 18), c, x, y, z);
+const sp = (g, r, c, x, y, z) => add(g, new T.SphereGeometry(r, 20, 14), c, x, y, z);
+const texs = [];
+function tex(w, h, draw, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.anisotropy = 4; if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep[0], rep[1]); } t.userData = { c, draw }; texs.push(t); return t; }
+function redrawTexs() { for (const t of texs) { const { c, draw } = t.userData; const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); draw(x, c.width, c.height); t.needsUpdate = true; } }
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
 const F='"Baloo 2", Nunito, sans-serif',HAND='Caveat, "Comic Sans MS", cursive';
 function plane(g,w,h,t,x,y,z,o){const m=add(g,new T.PlaneGeometry(w,h),new T.MeshStandardMaterial(Object.assign({map:t,roughness:.6},o||{})),x,y,z);m.castShadow=false;return m;}
@@ -154,7 +158,7 @@ function buildDiner(sc){
   bx(kw,1.6,.025,.04,steel,0,1.2,.1);
   ['#fff','#fff6dc','#fff'].forEach((c,k)=>{const tk=plane(kw,.16,.24,tex(64,96,(x,W,H)=>{x.fillStyle=c;x.fillRect(0,0,W,H);x.fillStyle='#9aa0b8';for(let r=0;r<4;r++)x.fillRect(8,14+r*18,W-16-((r*13)%20),5);}),.45+k*.2,1.07,.13);tk.rotation.z=(k-1)*.07;});
   const steamMat=new T.SpriteMaterial({map:tex(64,64,(x)=>{const gr=x.createRadialGradient(32,32,2,32,32,30);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);}),transparent:true,depthWrite:false});
-  const puffs=[];for(let k=0;k<10;k++){const s=new T.Sprite(steamMat.clone());s.userData.t=k/10;kw.add(s);puffs.push(s);}
+  const puffs=[];for(let k=0;k<10;k++){const s=new T.Sprite(k===0?steamMat:steamMat.clone());s.userData.t=k/10;kw.add(s);puffs.push(s);}
   tick.push((dt,t,calm)=>puffs.forEach((p,i)=>{p.userData.t=(p.userData.t+dt*.35)%1;const u=p.userData.t;p.position.set(.15+Math.sin(u*7+i)*.12,1.0+u*.9,.55);const s=.18+u*.35;p.scale.set(s,s,s);p.material.opacity=calm?0:Math.sin(u*Math.PI)*.55;}));
   // front counter
   const ctr=new T.Group();ctr.position.set(0,0,.25);room.add(ctr);
@@ -743,7 +747,7 @@ function buildIron(sc){
 /* ---------- Second Chance Pawn: Vinnie, owner and appraiser ---------- */
 function buildPawn(sc){
   const {room,ctr,tick,TOP}=shop(sc,{bg:'#e9dfc4',wall:tex(128,64,(c,W,H)=>{c.fillStyle='#a39a6a';c.fillRect(0,0,W,H);c.fillStyle='#8f8658';c.fillRect(0,0,W,3);c.fillRect(0,H/2,W,3);c.fillRect(0,0,3,H/2);c.fillRect(W/2,H/2,3,H/2);},[18,14]),floor:tex(128,128,(c,W)=>{c.fillStyle='#6b5a3a';c.fillRect(0,0,W,W);c.fillStyle='#5a4a2e';c.fillRect(0,0,64,64);c.fillRect(64,64,64,64);},[14,10]),
-    front:tex(512,256,(c,W,H)=>{c.fillStyle='#3f2a17';c.fillRect(0,0,W,H);c.fillStyle='#5a1f2b';c.fillRect(18,22,W-36,H-60);const r2=rng(6);for(let k=0;k<9;k++){const x=50+k*52,y=60+(k%3)*42;if(k%2){c.strokeStyle='#e8c766';c.lineWidth=5;c.beginPath();c.arc(x,y,12,0,7);c.stroke();c.fillStyle='#9fe0ff';c.beginPath();c.arc(x,y-14,6,0,7);c.fill();}else{c.fillStyle='#c4c9d8';c.beginPath();c.arc(x,y,14,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x,y,10,0,7);c.fill();c.fillStyle='#1c1f33';c.fillRect(x-1,y-8,2,8);c.fillRect(x,y-1,6,2);c.fillStyle='#8a6a3a';c.fillRect(x-5,y+13,10,14);}}c.fillStyle='rgba(255,255,255,.15)';c.beginPath();c.moveTo(60,22);c.lineTo(110,22);c.lineTo(50,H-38);c.lineTo(18,H-38);c.fill();},[3,1]),
+    front:tex(512,256,(c,W,H)=>{c.fillStyle='#3f2a17';c.fillRect(0,0,W,H);c.fillStyle='#5a1f2b';c.fillRect(18,22,W-36,H-60);for(let k=0;k<9;k++){const x=50+k*52,y=60+(k%3)*42;if(k%2){c.strokeStyle='#e8c766';c.lineWidth=5;c.beginPath();c.arc(x,y,12,0,7);c.stroke();c.fillStyle='#9fe0ff';c.beginPath();c.arc(x,y-14,6,0,7);c.fill();}else{c.fillStyle='#c4c9d8';c.beginPath();c.arc(x,y,14,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x,y,10,0,7);c.fill();c.fillStyle='#1c1f33';c.fillRect(x-1,y-8,2,8);c.fillRect(x,y-1,6,2);c.fillStyle='#8a6a3a';c.fillRect(x-5,y+13,10,14);}}c.fillStyle='rgba(255,255,255,.15)';c.beginPath();c.moveTo(60,22);c.lineTo(110,22);c.lineTo(50,H-38);c.lineTo(18,H-38);c.fill();},[3,1]),
     top:new T.MeshStandardMaterial({color:'#d8f1ff',transparent:true,opacity:.55,roughness:.05}),light:{hemi:.58}});
   // neon that can't spell
   const nT=[0,1].map(i=>tex(512,140,(c,W,H)=>{c.fillStyle='#22263d';c.fillRect(0,0,W,H);c.textAlign='center';c.textBaseline='middle';c.font=`800 ${Math.round(H*.6)}px ${F}`;const L=['P','A','W','N'],xs=[.2,.4,.6,.8];L.forEach((l,j)=>{const on=!(i&&j===2);c.shadowColor=on?'#ff5b9a':'transparent';c.shadowBlur=on?24:0;c.fillStyle=on?'#ffb3cf':'#4a3a50';c.fillText(l,W*xs[j],H*.48);});c.shadowBlur=0;}));
@@ -853,7 +857,7 @@ function buildPark(sc){
    apply:* says 'hired', a work shift says 'worked'. */
 const any=(...k)=>k[Math.floor(Math.random()*k.length)];
 const SHOPS={
-  diner:{who:'Rhonda <span>· shift lead, 14 years at the fryer</span>',alt:'Inside Sizzle Shack: Rhonda leans on the counter with a spatula, under a glowing menu board',build:buildDiner,
+  diner:{who:['Rhonda','shift lead, 14 years at the fryer'],alt:'Inside Sizzle Shack: Rhonda leans on the counter with a spatula, under a glowing menu board',build:buildDiner,
     lines:{walkin:["Welcome to Sizzle Shack. The grease is fresh, even when the lettuce isn't.",'unimpressed'],
       menu:["Combo or Feast? My manager says I have to smile at you. This is me smiling.",'ironic'],
       combo:["One Combo. It comes with a drink, a side, and a mild sense of regret.",'dry'],
@@ -864,9 +868,9 @@ const SHOPS={
       shift:["Back for your shift? The mop missed you. Nobody else did.",'pleased'],
       hired:["You're hired. Hairnet's in the back. Your dreams go in the locker next to it.",'ironic'],
       worked:["Shift's over. You smell like fries now. Forever. Welcome to the family.",'weary']},
-    enter:(p,G)=>p.fed?'fed':p.cash<Math.round(14*G.eco)?'broke':G.jobLoc==='diner'&&Math.random()<.6?'shift':G.eco>1.07&&Math.random()<.5?'prices':any('walkin','menu'),
+    enter:(p,G)=>p.fed?'fed':p.cash<shopPrice(G,14,'diner')?'broke':G.jobLoc==='diner'&&Math.random()<.6?'shift':shopMul(G,'diner')>1.07&&Math.random()<.5?'prices':any('walkin','menu'),
     on:{eat_combo:'combo',eat_feast:'feast'}},
-  bank:{who:'Mr. Pell <span>· senior teller, very senior</span>',alt:'Inside Granite Trust Bank: Mr. Pell stands at the teller window in front of a round vault door, hands folded',build:buildBank,
+  bank:{who:['Mr. Pell','senior teller, very senior'],alt:'Inside Granite Trust Bank: Mr. Pell stands at the teller window in front of a round vault door, hands folded',build:buildBank,
     lines:{walkin:["Welcome to Granite Trust. Please keep your voice down. The money is sleeping.",'disdain'],
       deposit:["A deposit! We'll keep it very safe, and pay you almost nothing for the privilege.",'ironic'],
       withdraw:["Of course. I'll just pretend this doesn't hurt me personally.",'weary'],
@@ -881,7 +885,7 @@ const SHOPS={
       worked:["Shift complete. You counted other people's money all day. How did it feel? Don't answer.",'disdain']},
     enter:(p,G)=>G.stockCh<-.04?'crash':p.bank>3000?'rich':G.jobLoc==='bank'&&Math.random()<.6?'shift':p.bank<50&&Math.random()<.5?'tiny':any('walkin','pen'),
     on:{dep100:'deposit',dep500:'deposit',dep_keep:'deposit',wd100:'withdraw',wd500:'withdraw',wdall:'withdraw',buy1:'shares',buy10:'shares',sellall:'sold'}},
-  brick:{who:'Sal <span>· building super, fixes things eventually</span>',alt:'The Brickside lobby: Sal leans on a scuffed desk beside a plunger, with a bucket catching a ceiling drip and an elevator marked out of order',build:buildBrick,
+  brick:{who:['Sal','building super, fixes things eventually'],alt:'The Brickside lobby: Sal leans on a scuffed desk beside a plunger, with a bucket catching a ceiling drip and an elevator marked out of order',build:buildBrick,
     lines:{walkin:["Welcome home. Mind the bucket. The ceiling's been crying since March.",'unimpressed'],
       rest:["Relax all you want. The walls are thin, so your neighbor's relaxing too. Loudly.",'dry'],
       study:["Studying? Good for you. The Wi-Fi is shared. So is your browser history.",'ironic'],
@@ -891,7 +895,7 @@ const SHOPS={
       visitor:["You don't live here. Which, honestly, is the smart move.",'pleased']},
     enter:(p,G)=>p.home!=='brick'?'visitor':p.rentOwed>0?'rent':any('walkin','leak'),
     on:{relax:'rest',study_home:'study',end:'sleep'}},
-  grocer:{who:'Tyler <span>· cashier, third energy drink</span>',alt:'Inside Corner Grocer: Tyler slouches at the register in a green apron, between stocked shelves and a crate of apples',build:buildGrocer,
+  grocer:{who:['Tyler','cashier, third energy drink'],alt:'Inside Corner Grocer: Tyler slouches at the register in a green apron, between stocked shelves and a crate of apples',build:buildGrocer,
     lines:{walkin:["Welcome to Corner Grocer. If you need help, that's rough.",'unimpressed'],
       groceries:["Twenty-two dollars of food. It'll last a week, or until the fridge breaks. Whichever comes first.",'dry'],
       treat:["A bakery treat. Baked fresh this morning. Or some morning. It was definitely a morning.",'ironic'],
@@ -902,9 +906,9 @@ const SHOPS={
       shift:["You're on shelves. Face the cans forward. Yes, all of them. Yes, again.",'pleased'],
       hired:["Congrats, you work here now. The apron's itchy. The pay is also itchy.",'ironic'],
       worked:["Shift done. You stared at cans for six hours. The cans stared back. Respect.",'weary']},
-    enter:(p,G)=>p.cash<Math.round(6*G.eco)?'broke':G.jobLoc==='grocer'&&Math.random()<.6?'shift':G.eco>1.07&&Math.random()<.5?'prices':p.items.fridge?any('walkin','fridge'):any('walkin','nofridge'),
+    enter:(p,G)=>p.cash<shopPrice(G,6,'grocer')?'broke':G.jobLoc==='grocer'&&Math.random()<.6?'shift':shopMul(G,'grocer')>1.07&&Math.random()<.5?'prices':p.items.fridge?any('walkin','fridge'):any('walkin','nofridge'),
     on:{groceries:'groceries',treat:'treat'}},
-  cinema:{who:'Desmond <span>· concessions, aspiring film critic</span>',alt:'Inside Starlight Cinema: Desmond in a bow tie and paper hat stands at the concession stand, under a marquee of chasing bulbs, beside a popping popcorn machine',build:buildCinema,
+  cinema:{who:['Desmond','concessions, aspiring film critic'],alt:'Inside Starlight Cinema: Desmond in a bow tie and paper hat stands at the concession stand, under a marquee of chasing bulbs, beside a popping popcorn machine',build:buildCinema,
     lines:{walkin:["Welcome to Starlight. Every seat has a great view of someone's tall head.",'dry'],
       matinee:["One matinee. It's the sequel nobody asked for. The third one, actually. Nobody asked three times.",'unimpressed'],
       show:["Live show tickets. Real actors, real singing, real people coughing behind you.",'ironic'],
@@ -915,9 +919,9 @@ const SHOPS={
       shift:["Your shift. Sweep row F. Don't look under the seats. Just sweep. Don't look.",'unimpressed'],
       hired:["Welcome to the team. You get free popcorn. You'll never want popcorn again.",'ironic'],
       worked:["Shift's done. You've now seen the same trailer forty times. It doesn't get better. I checked.",'weary']},
-    enter:(p,G)=>p.cash<Math.round(12*G.eco)?'broke':G.jobLoc==='cinema'&&Math.random()<.6?'shift':p.fun>=2?'again':any('walkin','popcorn','critic'),
+    enter:(p,G)=>p.cash<shopPrice(G,12,'cinema')?'broke':G.jobLoc==='cinema'&&Math.random()<.6?'shift':p.fun>=2?'again':any('walkin','popcorn','critic'),
     on:{matinee:'matinee',show:'show'}},
-  tower:{who:'Skyler <span>· reception, sees you in a calendar</span>',alt:'The Meridian Tower lobby: Skyler stands at a white reception desk in a headset, beside an elevator whose floor counter never arrives',build:buildTower,
+  tower:{who:['Skyler','reception, sees you in a calendar'],alt:'The Meridian Tower lobby: Skyler stands at a white reception desk in a headset, beside an elevator whose floor counter never arrives',build:buildTower,
     lines:{walkin:["Welcome to Meridian Tower. Do you have an appointment? No. I could tell.",'disdain'],
       mixer:["The networking mixer is on twelve. Name tags are mandatory. Personalities are optional.",'dry'],
       hired:["Congratulations, you're one of us now. Your soul goes in the lanyard.",'pleased'],
@@ -928,7 +932,7 @@ const SHOPS={
       worked:["Another productive day of meetings about meetings. Leadership is thrilled. Probably.",'annoyed']},
     enter:(p,G)=>G.jobLoc==='tower'&&Math.random()<.6?'shift':G.cl<2?'suit':!p.degrees.length&&Math.random()<.5?'degree':any('walkin','elevator'),
     on:{mixer:'mixer'}},
-  realty:{who:'Trent <span>· leasing agent, top agent 2019</span>',alt:'Inside Keystone Realty: Trent in a teal blazer grins over his desk, under a board of listings and a framed Top Agent photo',build:buildRealty,
+  realty:{who:['Trent','leasing agent, top agent 2019'],alt:'Inside Keystone Realty: Trent in a teal blazer grins over his desk, under a board of listings and a framed Top Agent photo',build:buildRealty,
     lines:{walkin:["Welcome to Keystone Realty, where every closet is a cozy bonus room.",'ironic'],
       rent:["Rent received! You're paid up for four weeks. Feels great, right? It'll pass.",'pleased'],
       lease:["Parkview Towers! A doorman, a balcony, and a rent that'll make your bank weep. Sign here, here, and here.",'ironic'],
@@ -941,7 +945,7 @@ const SHOPS={
       worked:["Six hours of saying 'cozy' with a straight face. You're a natural. That's not a compliment.",'weary']},
     enter:(p,G)=>p.late?'late':G.jobLoc==='realty'&&Math.random()<.6?'shift':p.rentOwed>0?any('walkin','deposit'):any('walkin','view'),
     on:{pay_rent:'rent',lease_parkview:'lease',lease_brick:'brick'}},
-  parkview:{who:'Bernard <span>· doorman, judges your shoes</span>',alt:'The Parkview Towers lobby: Bernard the doorman in a maroon coat and peaked cap stands at a mahogany desk, between brass sconces and a brass elevator',build:buildParkview,
+  parkview:{who:['Bernard','doorman, judges your shoes'],alt:'The Parkview Towers lobby: Bernard the doorman in a maroon coat and peaked cap stands at a mahogany desk, between brass sconces and a brass elevator',build:buildParkview,
     lines:{walkin:["Good evening. Wipe your feet. Then wipe them again. These floors are Italian.",'disdain'],
       rest:["Feet up? Certainly. On your own furniture, preferably.",'dry'],
       study:["Studying at home. How industrious. The Wi-Fi here is private, unlike some buildings.",'ironic'],
@@ -951,7 +955,7 @@ const SHOPS={
       lift:["The elevator plays jazz. The residents requested it. I did not.",'annoyed']},
     enter:(p,G)=>p.home!=='parkview'?'visitor':p.rentOwed>0?'rent':any('walkin','lift'),
     on:{relax:'rest',study_home:'study',end:'sleep'}},
-  voltage:{who:'Dev <span>· floor clerk, has opinions about cables</span>',alt:'Inside Voltage Electronics: Dev in a yellow polo leans on the counter in front of a wall of TVs, a scooter on a turntable and a fridge',build:buildVoltage,
+  voltage:{who:['Dev','floor clerk, has opinions about cables'],alt:'Inside Voltage Electronics: Dev in a yellow polo leans on the counter in front of a wall of TVs, a scooter on a turntable and a fridge',build:buildVoltage,
     lines:{walkin:["Welcome to Voltage. Everything here is the latest model until about Thursday.",'dry'],
       tv:["A widescreen TV. Now you can watch other people live exciting lives in high definition.",'ironic'],
       pc:["A home computer! It does homework, and two hundred things that aren't homework.",'pleased'],
@@ -962,9 +966,9 @@ const SHOPS={
       shift:["You're on the floor today. If anyone asks, every cable is gold-plated. Spiritually.",'ironic'],
       hired:["You're hired. Here's your lanyard. You are now legally required to say 'great question.'",'pleased'],
       worked:["Shift's over. You sold three warranties and one dream. Good numbers.",'dry']},
-    enter:(p,G)=>p.cash<Math.round(450*G.eco)&&Math.random()<.6?'broke':G.jobLoc==='voltage'&&Math.random()<.6?'shift':any('walkin','warranty'),
+    enter:(p,G)=>p.cash<shopPrice(G,450,'voltage')&&Math.random()<.6?'broke':G.jobLoc==='voltage'&&Math.random()<.6?'shift':any('walkin','warranty'),
     on:{'buy:tv':'tv','buy:pc':'pc','buy:fridge':'fridge','buy:scooter':'scooter'}},
-  threads:{who:'Margaux <span>· stylist, has seen your outfit</span>',alt:'Inside Threadline Outfitters: Margaux, with a measuring tape round her neck, stands between a clothes rack and a faceless mannequin in a suit',build:buildThreads,
+  threads:{who:['Margaux','stylist, has seen your outfit'],alt:'Inside Threadline Outfitters: Margaux, with a measuring tape round her neck, stands between a clothes rack and a faceless mannequin in a suit',build:buildThreads,
     lines:{walkin:["Welcome to Threadline. I see you dressed yourself today. Bold.",'disdain'],
       casual:["Casual wear. For when you want to look like you tried, but not too hard. You'll nail the second part.",'ironic'],
       suit:["A business suit. Instantly forty percent more trustworthy. Fifty if you stop slouching.",'dry'],
@@ -975,9 +979,9 @@ const SHOPS={
       shift:["Sales floor today. Fold everything. Compliment everyone. Mean about half of it.",'ironic'],
       hired:["You're hired. Our dress code is 'better than that.' You'll get there.",'disdain'],
       worked:["Shift's over. You folded the same sweater nine times. It's still not right. That's fashion.",'weary']},
-    enter:(p,G)=>p.cash<Math.round(60*G.eco)?'broke':G.cl===0?'worn':G.jobLoc==='threads'&&Math.random()<.6?'shift':any('walkin','mirror'),
+    enter:(p,G)=>p.cash<shopPrice(G,CLOTHES[1].price,'threads')?'broke':G.cl===0?'worn':G.jobLoc==='threads'&&Math.random()<.6?'shift':any('walkin','mirror'),
     on:{clothes1:'casual',clothes2:'suit',clothes3:'formal'}},
-  college:{who:'Dr. Halloway <span>· admissions, tenured since forever</span>',alt:'Inside Northgate College: Dr. Halloway in a tweed jacket and bow tie leans on a desk with a spinning globe, between a bookshelf and a chalkboard',build:buildCollege,
+  college:{who:['Dr. Halloway','admissions, tenured since forever'],alt:'Inside Northgate College: Dr. Halloway in a tweed jacket and bow tie leans on a desk with a spinning globe, between a bookshelf and a chalkboard',build:buildCollege,
     lines:{walkin:["Welcome to Northgate. Knowledge is priceless. Tuition, however, is not.",'dry'],
       enroll:["Enrolled! Your future is bright. Your bank balance, less so.",'ironic'],
       cs:["Computer Science. Excellent. You'll be fixing your family's printer for the rest of your life.",'disdain'],
@@ -989,10 +993,10 @@ const SHOPS={
       shift:["On duty today? Do mind the lecture halls. Some of the professors haven't moved since 1987.",'dry'],
       hired:["Welcome to the faculty, broadly speaking. The coffee is free. The coffee is also a crime.",'pleased'],
       worked:["Another day in academia. You've aged visibly. That's how we know it's working.",'weary']},
-    enter:(p,G)=>G.jobLoc==='college'&&Math.random()<.5?'shift':Object.keys(p.enrolled).length&&p.classes===0&&Math.random()<.6?'skip':p.cash<Math.round(250*G.eco)&&!Object.keys(p.enrolled).length?'broke':'walkin',
+    enter:(p,G)=>G.jobLoc==='college'&&Math.random()<.5?'shift':Object.keys(p.enrolled).length&&p.classes===0&&Math.random()<.6?'skip':p.cash<shopPrice(G,DEGREES[0].cost,'college')&&!Object.keys(p.enrolled).length?'broke':'walkin',
     on:{'enroll:cs':'cs','enroll:trade':'trade',enroll:'enroll',attend:'cls'},
     after:(k,msg)=>/Graduated/.test(msg)?'grad':k},
-  iron:{who:'Gus <span>· foreman, thirty years on the line</span>',alt:'Inside Ironworks Plant: Gus in a hard hat and hi-vis vest leans on a steel workbench under a safety board, a nervous pressure gauge and a turning gear',build:buildIron,
+  iron:{who:['Gus','foreman, thirty years on the line'],alt:'Inside Ironworks Plant: Gus in a hard hat and hi-vis vest leans on a steel workbench under a safety board, a nervous pressure gauge and a turning gear',build:buildIron,
     lines:{walkin:["Ironworks. Hard hats on. Feelings off.",'unimpressed'],
       apply:["You want a job? Can you lift things? Can you put them down again? You're overqualified.",'ironic'],
       shift:["Clock in. Card goes in the slot, the slot goes ka-chunk, your weekend goes away.",'dry'],
@@ -1002,7 +1006,7 @@ const SHOPS={
       worked:["Six hours of honest work. Your back will remember every one of them.",'weary']},
     enter:(p,G)=>G.jobLoc==='iron'?any('shift','safety','lunch'):any('walkin','apply'),
     on:{}},
-  pawn:{who:'Vinnie <span>· owner, appraises everything at four bucks</span>',alt:'Inside Second Chance Pawn: Vinnie, a loupe on his forehead, stands behind a glass case of watches, under a neon sign with a flickering W',build:buildPawn,
+  pawn:{who:['Vinnie','owner, appraises everything at four bucks'],alt:'Inside Second Chance Pawn: Vinnie, a loupe on his forehead, stands behind a glass case of watches, under a neon sign with a flickering W',build:buildPawn,
     lines:{walkin:["Welcome to Second Chance. Everything here had a first chance. It didn't go great.",'dry'],
       sell:["I'll give you a fair price. Fair for me. That's the business model.",'pleased'],
       used:["Used, not abused. Mostly. I didn't ask, and neither should you.",'ironic'],
@@ -1016,7 +1020,7 @@ const SHOPS={
     enter:(p,G)=>G.jobLoc==='pawn'&&Math.random()<.6?'shift':any('walkin','haggle'),
     on:{sell:'sell',used:'used',scratch:'scratch'},
     after:(k,msg)=>k==='scratch'?(/win|Winner|JACKPOT/i.test(msg)?'win':'lose'):k},
-  park:{who:'Fern <span>· park ranger, duck liaison</span>',alt:'Willow Park from the ranger station: Fern in a ranger hat leans on the counter, with willows, a duck pond and a staring goose behind her',build:buildPark,
+  park:{who:['Fern','park ranger, duck liaison'],alt:'Willow Park from the ranger station: Fern in a ranger hat leans on the counter, with willows, a duck pond and a staring goose behind her',build:buildPark,
     lines:{walkin:["Welcome to Willow Park. Entry is free, which makes it the only thing in this town that is.",'pleased'],
       stroll:["Enjoy your stroll. Stay on the path. The path is the only thing here with a plan.",'dry'],
       ducks:["Duck food is two dollars. The ducks know the price. The ducks have always known.",'ironic'],
@@ -1029,17 +1033,40 @@ const SHOPS={
 };
 
 /* ---------- runtime: one renderer, one scene at a time ---------- */
-let renderer=null,scene=null,camera=null,world=null,builtId=null,curId=null,typing=null,talkUntil=0,last=0,clk=0,running=false;
+let renderer=null,scene=null,camera=null,world=null,builtId=null,curId=null,typeTxt='',typeIdx=0,typeAcc=0,talkLeft=0,last=0,clk=0,running=false,rafId=0;
 let root,host,lineEl,whoEl;
 // the last line each clerk said: a clerk never says the same line twice in a row (Sir's rule)
 const lastKey={};
+function setWho(el,who){
+  el.replaceChildren();
+  if(Array.isArray(who)){
+    el.append(document.createTextNode(who[0]+' '));
+    const sp=document.createElement('span');
+    sp.textContent='· '+who[1];
+    el.append(sp);
+    return;
+  }
+  const m=String(who||'').match(/^([\s\S]*?)<span>([\s\S]*?)<\/span>$/);
+  if(m){
+    el.append(document.createTextNode(m[1]));
+    const sp=document.createElement('span');
+    sp.textContent=m[2];
+    el.append(sp);
+  }else{
+    el.textContent=String(who||'');
+  }
+}
 function dom(){
   if(root)return;
   root=document.createElement('section');root.id='scene';root.className='card';root.hidden=true;root.setAttribute('aria-label','Shop scene');
-  root.innerHTML='<div class="sv" role="img"><button class="btn x sx" type="button" aria-label="Hide the scene">✕</button><div class="swho"></div></div><div class="sline" aria-live="polite"></div>';
+  host=document.createElement('div');host.className='sv';host.setAttribute('role','img');
+  const xBtn=document.createElement('button');xBtn.className='btn x sx';xBtn.type='button';xBtn.setAttribute('aria-label','Hide the scene');xBtn.textContent='✕';
+  whoEl=document.createElement('div');whoEl.className='swho';
+  host.append(xBtn,whoEl);
+  lineEl=document.createElement('div');lineEl.className='sline';lineEl.setAttribute('aria-live','polite');
+  root.append(host,lineEl);
   const pn=document.getElementById('panel');pn.parentNode.insertBefore(root,pn);
-  host=root.querySelector('.sv');lineEl=root.querySelector('.sline');whoEl=root.querySelector('.swho');
-  root.querySelector('.sx').addEventListener('click',()=>{hide();root.dispatchEvent(new CustomEvent('scenehide',{bubbles:true}));});
+  xBtn.addEventListener('click',()=>{hide();root.dispatchEvent(new CustomEvent('scenehide',{bubbles:true}));});
 }
 function setupGL(){
   renderer=new T.WebGLRenderer({antialias:true});
@@ -1057,57 +1084,111 @@ function size(){
   const base=c.fov*Math.PI/180,ref=1.75;camera.fov=a<ref?2*Math.atan(Math.tan(base/2)*ref/a)*180/Math.PI:c.fov;
   camera.updateProjectionMatrix();
 }
-function dispose(sc){sc.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(mm=>{for(const k in mm){const v=mm[k];if(v&&v.isTexture)v.dispose();}mm.dispose();});});}
+function dispose(sc){
+  const geos=new Set(),mats=new Set(),seenTexs=new Set(texs);
+  if(sc){
+    sc.traverse(o=>{
+      if(o.geometry)geos.add(o.geometry);
+      const m=o.material;
+      if(m)(Array.isArray(m)?m:[m]).forEach(mm=>{
+        if(!mm)return;
+        mats.add(mm);
+        for(const k in mm){const v=mm[k];if(v&&v.isTexture)seenTexs.add(v);}
+        if(mm.userData&&mm.userData.t&&mm.userData.t.isTexture)seenTexs.add(mm.userData.t);
+      });
+    });
+  }
+  geos.forEach(g=>g.dispose());
+  seenTexs.forEach(t=>t.dispose());
+  mats.forEach(m=>m.dispose());
+  texs.length=0;
+}
 function build(id){
   if(scene){dispose(scene);}
-  texs.length=0;scene=new T.Scene();
+  else if(texs.length){texs.forEach(t=>t.dispose());texs.length=0;}
+  scene=new T.Scene();
   world=SHOPS[id].build(scene);builtId=id;
   const c=world.cam;camera.position.set(...c.pos);camera.lookAt(...c.look);size();
 }
+function stopTyping(){typeTxt='';typeIdx=0;typeAcc=0;talkLeft=0;}
 function say(key){
-  const L=SHOPS[curId],ln=L&&L.lines[key];if(!ln)return;const [txt,ex]=ln;
+  const L=SHOPS[curId],ln=L&&L.lines[key];if(!ln)return 0;const [txt,ex]=ln;
   lastKey[curId]=key;
-  clearInterval(typing);if(world)world.npc.setExpr(ex);
-  if(reduce.matches){lineEl.textContent='“'+txt+'”';talkUntil=performance.now()+1200;return;}
-  let i=0;lineEl.textContent='“';
-  typing=setInterval(()=>{i+=2;lineEl.textContent='“'+txt.slice(0,i)+(i>=txt.length?'”':'');if(i>=txt.length)clearInterval(typing);},28);
-  talkUntil=performance.now()+txt.length*14+250;
+  stopTyping();if(world)world.npc.setExpr(ex);
+  if(reduce.matches){lineEl.textContent='“'+txt+'”';talkLeft=1.2;return 1200;}
+  typeTxt=txt;typeIdx=0;typeAcc=0;lineEl.textContent='“';
+  const dur=txt.length*14+250;
+  talkLeft=dur/1000;
+  return dur+550;
+}
+function scheduleFrame(){
+  if(!running||rafId||typeof document==='undefined'||document.hidden)return;
+  last=performance.now();
+  rafId=requestAnimationFrame(frame);
 }
 function frame(now){
-  if(!running)return;
+  rafId=0;
+  if(!running||document.hidden)return;
   const dt=Math.min(.05,(now-last)/1000);last=now;clk+=dt;
-  if(world&&!root.hidden){const calm=reduce.matches,talking=!calm&&performance.now()<talkUntil;world.npc.update(dt,clk,talking);world.tick.forEach(f=>f(dt,clk,calm));renderer.render(scene,camera);}
-  requestAnimationFrame(frame);
+  if(talkLeft>0)talkLeft=Math.max(0,talkLeft-dt);
+  if(typeTxt){
+    typeAcc+=dt*1000;
+    const step=Math.floor(typeAcc/28);
+    if(step>0){
+      typeAcc-=step*28;
+      typeIdx=Math.min(typeTxt.length,typeIdx+step*2);
+      lineEl.textContent='“'+typeTxt.slice(0,typeIdx)+(typeIdx>=typeTxt.length?'”':'');
+      if(typeIdx>=typeTxt.length)typeTxt='';
+    }
+  }
+  if(world&&!root.hidden){const calm=reduce.matches,talking=!calm&&talkLeft>0;world.npc.update(dt,clk,talking);world.tick.forEach(f=>f(dt,clk,calm));renderer.render(scene,camera);}
+  rafId=requestAnimationFrame(frame);
 }
-function hide(){if(!root)return;root.hidden=true;running=false;clearInterval(typing);curId=null;}
+function hide(){
+  if(!root)return;
+  root.hidden=true;running=false;
+  if(rafId){cancelAnimationFrame(rafId);rafId=0;}
+  stopTyping();curId=null;
+}
+if(typeof document!=='undefined'){
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){if(rafId){cancelAnimationFrame(rafId);rafId=0;}}
+    else if(running&&root&&!root.hidden){scheduleFrame();}
+  });
+}
 function fits(){return innerWidth>700?innerWidth-444>=300:innerHeight*.56-(document.getElementById('hud').getBoundingClientRect().bottom||140)>=140;}
-window.ShopScenes={
+
+export const ShopScenes={
   // show the scene for a location and say its walk-in line; returns whether the scene is showing
   enter(id,p,G){
+    T=globalThis.THREE||T;if(!T)return false;
     dom();const L=SHOPS[id];if(!L||!fits()){hide();return false;}
     hoursFn=G.hours;curId=id;
-    whoEl.innerHTML=L.who;host.setAttribute('aria-label',L.alt);
+    setWho(whoEl,L.who);host.setAttribute('aria-label',L.alt);
     root.hidden=false;
     try{if(!renderer)setupGL();if(builtId!==id)build(id);else size();}catch(e){hide();return false;}
     // walking in starts a new conversation: pick a different line from last time when there is one to pick
     let k=L.enter(p,G);for(let i=0;i<8&&k===lastKey[id];i++)k=L.enter(p,G);
     // no other line fits (say, you already ate): the last line stays up, but the clerk doesn't say it again
-    if(k===lastKey[id]&&L.lines[k]){clearInterval(typing);lineEl.textContent='“'+L.lines[k][0]+'”';if(world)world.npc.setExpr(L.lines[k][1]);}
+    if(k===lastKey[id]&&L.lines[k]){stopTyping();lineEl.textContent='“'+L.lines[k][0]+'”';if(world)world.npc.setExpr(L.lines[k][1]);}
     else say(k);
-    if(!running){running=true;last=performance.now();requestAnimationFrame(frame);}
+    if(!running){running=true;scheduleFrame();}
     return true;
   },
-  // react to an action the player just took here
+  // react to an action the player just took here; returns speaking duration in ms (0 if silent)
   react(id,aid,p,G,msg){
-    if(curId!==id||root.hidden)return;const L=SHOPS[id];hoursFn=G.hours;
+    if(curId!==id||!root||root.hidden)return 0;const L=SHOPS[id];hoursFn=G.hours;
     let k=L.on[aid]||L.on[aid.split(':')[0]];
     if(!k&&/^apply:/.test(aid))k='hired';
     if(!k&&/^work/.test(aid))k='worked';
     if(k&&L.after)k=L.after(k,msg||'');
     // repeat clicks (a second shift, another deposit) get no new line: the clerk already said it
-    if(k&&k!==lastKey[id])say(k);
+    if(k&&k!==lastKey[id])return say(k);
+    return 0;
   },
   hide,
   showing:()=>!!root&&!root.hidden
 };
-})();
+export { SHOPS, shopPrice, shopMul };
+if(typeof window!=='undefined')window.ShopScenes=ShopScenes;
+

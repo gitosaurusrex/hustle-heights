@@ -14,15 +14,23 @@ Hustle Heights is directly inspired by *Jones in the Fast Lane*, the 1990 life-s
 
 Play the live build at **https://gitosaurusrex.github.io/hustle-heights/**. No install needed.
 
-To run it yourself: the game is `index.html`, plus `shop-scenes.js` (which draws the inside of each location when you visit it) and `audio.js` (the zero-dependency Web Audio soundtrack and sound effects). It loads three.js and three Google Fonts from CDNs, so you need an internet connection.
+To run it yourself: the game uses native ES modules with no build step—`index.html` (3-D town, HUD and game loop), `constants.js` (town layout, jobs, degrees, items and news catalog), `sim.js` (pure simulation, pricing, save validation and computer player logic), `shop-scenes.js` (3-D shop interiors and clerks), and `audio.js` (the zero-dependency Web Audio soundtrack and sound effects). It loads three.js (with Subresource Integrity) and three Google Fonts from CDNs, so you need an internet connection.
 
-Serve the folder and open it in a browser:
+Because browsers block ES module imports over `file://`, serve the folder over local HTTP and open it in a browser:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000. Opening `index.html` directly from disk also works in most browsers.
+Then visit http://localhost:8000.
+
+## Testing
+
+Simulation, pricing, news, save-validation and headless AI tests run on Node.js (20+) with zero dependencies:
+
+```bash
+npm test
+```
 
 ## How it works
 
@@ -42,6 +50,7 @@ Then visit http://localhost:8000. Opening `index.html` directly from disk also w
 ## Controls
 
 - Click or tap a building to walk there.
+- Keyboard navigation: use **Places** in the top bar (arrow keys / Home / End / Enter) or focus the ring-road map control and browse stops with arrow keys and Enter. Press **Escape** to close open dialogs, menus or location panels.
 - Drag to orbit the camera; scroll or pinch to zoom.
 - **End week** ends your turn early. **Me** shows your stats. **Skip ahead** speeds through computer turns.
 
@@ -53,7 +62,7 @@ To release a new version:
 
 1. As you make changes, add them under `## [Unreleased]` in `CHANGELOG.md`, grouped as Added, Changed, Fixed or Removed.
 2. Pick the new version number, then rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, add a fresh empty `## [Unreleased]` above it, and update the compare links at the bottom of the file.
-3. Set `const VERSION='X.Y.Z'` near the top of the script in `index.html`.
+3. Update `VERSION` in `constants.js` (and `"version"` in `package.json`).
 4. Commit to `main`, then tag and publish the release:
 
 ```bash
