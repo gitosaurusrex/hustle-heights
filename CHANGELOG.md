@@ -6,6 +6,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Bundler-free ES modules (`constants.js` and `sim.js`) separating pure simulation, pricing, news rules, save validation and computer player logic from the DOM/3-D layers.
+- Headless Node.js test suite (`tests/sim.test.js`, run via `npm test`) and GitHub Actions CI workflow (`.github/workflows/test.yml`) covering pricing, `shop-scenes.js` pricing hooks, AI banking and multi-week play, weekly turn lifecycle, news pacing and save validation.
+- Keyboard town navigation: a **Places** stop picker in the top bar (arrow keys, Home/End, Enter, Escape), direct arrow-key ring-road map navigation, and location panel focus management that moves focus into opened buildings and restores it on close.
+- Three.js CDN and WebGL initialization failure recovery dialog, plus SHA-384 Subresource Integrity (`integrity`), `crossorigin="anonymous"`, and strict referrer policy metadata on third-party scripts.
+- Save-data schema versioning and defensive normalization (`validateSave`) so corrupted or older `localStorage` saves recover cleanly instead of crashing **Continue**.
+
+### Changed
+
+- Migrated the modal overlay to native `<dialog>` with `showModal()`, `aria-labelledby`, `closedby` (with Safari fallback) and `inert` on the closed Heights Daily phone overlay.
+- Batched town trees, flower bushes, road dashes and streetlights with `THREE.InstancedMesh` and shared repeated geometries/materials (cars, clouds, hills, cinema bulbs, lamp halos/pools) to cut draw calls and GPU memory.
+- Replaced `shop-scenes.js` clerk nameplate `innerHTML` with DOM node construction and structured clerk metadata, and synced typewriter dialogue to `requestAnimationFrame` instead of `setInterval`.
+
+### Fixed
+
+- Fixed WebGL/GPU leaks and rendering overhead: player tokens are reused/repositioned instead of rebuilt on every turn, attract-mode tokens are disposed on stop, `shop-scenes.js` disposes all textures (including unattached canvas textures and steam materials), smokestack puffs use a pooled geometry, town and shop render loops plus title-screen timers/ticker pause when obscured or hidden, and mouse hover raycasts are rAF-throttled with cached bounds and transform-only tooltip positioning.
+- Fixed computer player banking so AI players withdraw from savings (including `wdall`) for rent, clothes, degrees, appliances and Parkview Towers, and keep near-term cash reserves instead of immediately sweeping cash back into the bank.
+- Passed shared `price()` and `newsMul()` helpers into `shop-scenes.js` so clerk reactions reflect active news discounts and surcharges.
+- Delayed week-end transition while a clerk is speaking so **Turn in for the week** and last-hour actions no longer cut off clerk goodbye lines.
+
+### Removed
+
+- Dead code and leftover `window.claude.hot` hooks from `index.html`.
+
 ## [0.5.1] - 2026-12-21
 
 ### Fixed
