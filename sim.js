@@ -61,6 +61,19 @@ export function createGameState(cfgs, goals) {
 const finiteNum = (v, fb) => (typeof v === 'number' && Number.isFinite(v) ? v : fb);
 const finiteInt = (v, fb) => Math.trunc(finiteNum(v, fb));
 
+function validateFinal(raw, n) {
+  if (!raw || !Array.isArray(raw.reached)) return null;
+  const reached = [];
+  for (const r of raw.reached) {
+    if (!r || !Number.isInteger(r.idx) || r.idx < 0 || r.idx >= n || reached.some(o => o.idx === r.idx)) continue;
+    const sc = r.scores && typeof r.scores === 'object' ? r.scores : {};
+    const scores = {};
+    for (const k of ['wealth', 'happy', 'edu', 'career']) scores[k] = clamp(finiteInt(sc[k], 0), 0, 100);
+    reached.push({ idx: r.idx, scores, worth: finiteNum(r.worth, 0) });
+  }
+  return reached.length ? { reached } : null;
+}
+
 export function validateSave(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   if (raw.over) return null;
@@ -180,6 +193,9 @@ export function validateSave(raw) {
     players,
   };
 
+  const final = validateFinal(raw.final, players.length);
+  if (final) state.final = final;
+
   if (raw.news && typeof raw.news === 'object' && !Array.isArray(raw.news)) {
     let maxSerial = Math.max(0, finiteInt(raw.news.serial, 0));
     const hist = Array.isArray(raw.news.hist)
@@ -187,7 +203,7 @@ export function validateSave(raw) {
         .filter(h => h && typeof h === 'object' && (h.id === 'eco' || SB[h.id]))
         .slice(-40)
         .map(h => {
-          const serial = Math.max(1, finiteInt(h.serial, ++maxSerial));
+          const serial = Math.max(1, finiteInt(h.serial, maxSerial + 1));
           if (serial > maxSerial) maxSerial = serial;
           const entry = {
             id: h.id,
@@ -380,6 +396,39 @@ export const hasWon = (S, p) => {
   const g = S.goals;
   return s.wealth >= g.wealth && s.happy >= g.happy && s.edu >= g.edu && s.career >= g.career;
 };
+
+/* ================= FINAL ROUND =================
+   Reaching all four goals starts a final round instead of ending the game: everyone still to play
+   this week gets their turn, then the best total score wins. Only players who reached all four goals
+   can win, and each is held to their best moment, so playing on never costs them anything.
+   Ties go to the higher net worth, then to whoever got there first.
+   S.final = { reached: [{ idx, scores, worth }] }, in the order players got there. */
+export const totalScore = s => s.wealth + s.happy + s.edu + s.career;
+
+const beats = (a, b) => totalScore(a.scores) - totalScore(b.scores) || a.worth - b.worth;
+
+// Records a player who meets every goal right now. True the first time they do.
+export function recordGoals(S, p) {
+  if (!hasWon(S, p)) return false;
+  const now = { idx: p.idx, scores: scores(S, p), worth: netWorth(S, p) };
+  const reached = (S.final || (S.final = { reached: [] })).reached;
+  const i = reached.findIndex(r => r.idx === p.idx);
+  if (i < 0) {
+    reached.push(now);
+    return true;
+  }
+  if (beats(now, reached[i]) > 0) reached[i] = now;
+  return false;
+}
+
+export const finalLeader = S => (S.final ? S.final.reached.reduce((a, b) => (beats(b, a) > 0 ? b : a)) : null);
+
+// The winner's entry once nobody left to play can change it, otherwise null.
+export function finalWinner(S, turnDone = false) {
+  const lead = finalLeader(S);
+  if (!lead || S.turn < S.players.length - 1) return null;
+  return turnDone || lead.idx === S.turn ? lead : null;
+}
 
 export const expNeed = (S, j) => (j.loc === 'tower' && NA(S, 'spree') ? Math.ceil(j.exp * 0.75) : j.exp);
 

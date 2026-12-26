@@ -8,7 +8,7 @@ import {
   SAVE_SCHEMA, createGameState, validateSave, clLevel, travel, netWorth, scores,
   fireStory, rollNews, newsMul, price, rentOf, liveNews, unreadNews, NA,
   doWork, getActions, canDo, weekStart, weekEnd, roundStart, hasWon,
-  pickWithdraw, aiPlan,
+  pickWithdraw, aiPlan, totalScore, recordGoals, finalLeader, finalWinner,
 } from '../sim.js';
 import { SHOPS, shopPrice, shopMul, ShopScenes } from '../shop-scenes.js';
 
@@ -481,3 +481,147 @@ test('validateSave migrates legacy saves, rejects broken saves, and normalizes i
   assert.equal(unreadNews(migrated, p).length, 0);
 });
 
+
+const GOALS_DEFAULT = { wealth: 40, happy: 60, edu: 40, career: 50 };
+const seats = n => Array.from({ length: n }, (_, i) => ({ name: 'P' + i, cpu: true, slot: i }));
+
+// Puts a player exactly where we want them on the four goals (career 50 needs a level 3+ job).
+function setGoals(p, { wealth = 40, happy = 60, degrees = 4, weeks = 10 } = {}) {
+  p.items = {};
+  p.shares = 0;
+  p.bank = 0;
+  p.cash = wealth * 100;
+  p.happy = happy;
+  p.degrees = DEGREES.slice(0, degrees).map(d => d.id);
+  p.job = JOBS.find(j => j.lvl === 4).id;
+  p.jobWeeks = weeks;
+}
+
+// Same order of play as beginTurn / perform / endTurn in index.html.
+function playGame(seed, n, onStep) {
+  const rng = makeRng(seed);
+  let S = createGameState(seats(n), GOALS_DEFAULT);
+  for (let guard = 0; guard < 200 * n; guard++) {
+    let p = S.players[S.turn];
+    weekStart(S, p, rng);
+    for (let step = 0; step < 45 && p.hours > 0; step++) {
+      const plan = aiPlan(S, p);
+      if (!plan) break;
+      p.hours -= travel(p, p.loc, plan.node);
+      p.loc = plan.node;
+      const act = getActions(S, p, plan.loc, { rng }).find(x => x.id === plan.act);
+      if (!act || canDo(p, act)) break; // like cpuTurn, a plan that turns out impossible ends the week
+      p.hours -= act.hours;
+      p.cash -= act.cost;
+      act.run();
+      recordGoals(S, p);
+      const w = finalWinner(S);
+      if (w) return { S, w };
+      if (onStep) {
+        S = onStep(S);
+        p = S.players[S.turn];
+      }
+    }
+    weekEnd(S, p);
+    recordGoals(S, p);
+    const w = finalWinner(S, true);
+    if (w) return { S, w };
+    if (++S.turn >= n) {
+      S.turn = 0;
+      S.week++;
+      roundStart(S, rng);
+    }
+  }
+  return { S, w: null };
+}
+
+test('reaching all four goals starts a final round, and the best total score wins it', () => {
+  const S = createGameState(seats(3), GOALS_DEFAULT);
+  const [a, b, c] = S.players;
+  assert.equal(recordGoals(S, a), false);
+  assert.equal(S.final, undefined);
+
+  setGoals(a);
+  assert.equal(recordGoals(S, a), true);
+  assert.equal(recordGoals(S, a), false, 'only the first time counts as reaching the goals');
+  assert.equal(finalWinner(S, true), null, 'two players still have a turn to come');
+
+  // Playing on never costs a player their place: spending below a goal keeps their best moment
+  const best = totalScore(finalLeader(S).scores);
+  a.cash = 0;
+  recordGoals(S, a);
+  assert.equal(totalScore(finalLeader(S).scores), best);
+
+  // A bigger total that misses a goal is not eligible
+  S.turn = 1;
+  setGoals(b, { wealth: 100, happy: 100, degrees: 8 });
+  b.job = null;
+  assert.equal(recordGoals(S, b), false);
+  assert.equal(finalLeader(S).idx, 0);
+
+  // The last seat overtakes and wins on the spot
+  S.turn = 2;
+  assert.equal(finalWinner(S), null, 'the last player still has time to catch up');
+  setGoals(c, { happy: 70 });
+  recordGoals(S, c);
+  assert.equal(finalWinner(S).idx, 2);
+});
+
+test('the final round goes to the leader when the last player falls short, and ties go to net worth, then first there', () => {
+  const S = createGameState(seats(2), GOALS_DEFAULT);
+  const [a, b] = S.players;
+  setGoals(a);
+  recordGoals(S, a);
+  S.turn = 1;
+  assert.equal(finalWinner(S), null);
+  assert.equal(finalWinner(S, true).idx, 0);
+
+  setGoals(b);
+  recordGoals(S, b);
+  assert.equal(finalLeader(S).idx, 0, 'a dead heat goes to whoever got there first');
+  b.cash += 50;
+  recordGoals(S, b);
+  assert.equal(totalScore(S.final.reached[0].scores), totalScore(S.final.reached[1].scores));
+  assert.equal(finalLeader(S).idx, 1, 'the higher net worth breaks the tie');
+});
+
+test('a solo player wins the moment they reach all four goals', () => {
+  const S = createGameState(seats(1), GOALS_DEFAULT);
+  setGoals(S.players[0]);
+  recordGoals(S, S.players[0]);
+  assert.equal(finalWinner(S).idx, 0);
+});
+
+test('no seat is favored among identical computer players', () => {
+  const wins = [0, 0, 0, 0], games = 240;
+  for (let g = 1; g <= games; g++) wins[playGame(g * 7919, 4).w.idx]++;
+  for (const w of wins) assert.ok(w / games > 0.15 && w / games < 0.35, `wins by seat: ${wins}`);
+});
+
+test('saving and reloading after every action changes nothing, final round included', () => {
+  let sawFinal = 0;
+  const reload = S => {
+    const back = validateSave(JSON.parse(JSON.stringify(S)));
+    assert.deepEqual(back, JSON.parse(JSON.stringify(S)));
+    if (S.final) sawFinal++;
+    return back;
+  };
+  for (let g = 1; g <= 12; g++) {
+    const plain = playGame(g * 104729, 4), reloaded = playGame(g * 104729, 4, reload);
+    assert.equal(reloaded.w.idx, plain.w.idx);
+    assert.equal(reloaded.S.week, plain.S.week);
+  }
+  assert.ok(sawFinal > 0, 'some reloads should land in a final round');
+});
+
+test('validateSave loads saves without a final round and drops a broken one', () => {
+  const S = createGameState(seats(2), GOALS_DEFAULT);
+  assert.equal('final' in validateSave(S), false);
+  for (const bad of [true, {}, { reached: [] }, { reached: [{ idx: 7 }, null, { idx: '0' }] }]) {
+    assert.equal('final' in validateSave({ ...S, final: bad }), false);
+  }
+  const entry = { idx: 1, scores: { wealth: 999, happy: 60, edu: 'x' }, worth: 4000 };
+  assert.deepEqual(validateSave({ ...S, final: { reached: [entry, entry] } }).final, {
+    reached: [{ idx: 1, scores: { wealth: 100, happy: 60, edu: 0, career: 0 }, worth: 4000 }],
+  });
+});
