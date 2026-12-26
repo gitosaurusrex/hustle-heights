@@ -20,6 +20,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 
 - Migrated the modal overlay to native `<dialog>` with `showModal()`, `aria-labelledby`, `closedby` (with Safari fallback) and `inert` on the closed Heights Daily phone overlay.
 - Batched town trees, flower bushes, road dashes and streetlights with `THREE.InstancedMesh` and shared repeated geometries/materials (cars, clouds, hills, cinema bulbs, lamp halos/pools) to cut draw calls and GPU memory.
+- Merged the town's plain-colored parts (buildings, roads, benches, hills, cars, clouds and player figures) and gave each building's window walls one shared texture, cutting a title-screen frame from 874 draw calls to 234 with the same look.
+- Streetlights now drop out of the lighting calculation until dusk, and their night shaders are built at load so dusk doesn't stutter.
+- The town draws at about 30 frames a second when nothing but background life is moving, to save battery. Walking, camera moves, time-of-day changes and the title screen keep the full frame rate.
 - Replaced `shop-scenes.js` clerk nameplate `innerHTML` with DOM node construction and structured clerk metadata, and synced typewriter dialogue to `requestAnimationFrame` instead of `setInterval`.
 
 ### Fixed
