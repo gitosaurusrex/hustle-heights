@@ -30,7 +30,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 - Fixed computer player banking so AI players withdraw from savings (including `wdall`) for rent, clothes, degrees, appliances and Parkview Towers, and keep near-term cash reserves instead of immediately sweeping cash back into the bank.
 - Passed shared `price()` and `newsMul()` helpers into `shop-scenes.js` so clerk reactions reflect active news discounts and surcharges.
 - Delayed week-end transition while a clerk is speaking so **Turn in for the week** and last-hour actions no longer cut off clerk goodbye lines.
-
 - Reloading a save no longer renumbers the Heights Daily's story counter.
 
 ### Removed
