@@ -28,6 +28,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 - Fixed computer player banking so AI players withdraw from savings (including `wdall`) for rent, clothes, degrees, appliances and Parkview Towers, and keep near-term cash reserves instead of immediately sweeping cash back into the bank.
 - Passed shared `price()` and `newsMul()` helpers into `shop-scenes.js` so clerk reactions reflect active news discounts and surcharges.
 - Delayed week-end transition while a clerk is speaking so **Turn in for the week** and last-hour actions no longer cut off clerk goodbye lines.
+- Keyboard focus now stays on the action you just used instead of dropping off the page. If the action runs out it stays focused and says why, a new job or course moves focus to its next step, and anything else that disappears moves focus to the panel heading. Starting a week also puts focus on the panel, and holding Enter no longer repeats an action.
+- Tomato buttons, news badges and the title-screen ticker label use ink text instead of white (contrast up from 3.08:1 to 5.27:1), and disabled buttons are solid gray with readable text instead of see-through.
 
 ### Removed
 
