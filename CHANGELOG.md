@@ -21,6 +21,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 
 - The README's Play link now opens the Vercel build, which always checks for the latest files. Saves belong to one web address, so games saved on the GitHub Pages copy stay there.
 - Migrated the modal overlay to native `<dialog>` with `showModal()`, `aria-labelledby`, `closedby` (with Safari fallback) and `inert` on the closed Heights Daily phone overlay.
+- Reaching all four goals now starts a final round instead of ending the game on the spot. Everyone still to play that week gets their turn, then the best total of the four scores wins, counting only players who reached every goal. Ties go to the higher net worth, then to whoever got there first. Between identical computer players, the first seat used to win about half of all four-player games and the last seat under a tenth; now each wins about a quarter. The top bar, week summary and win screen all show the final round.
+- The game saves after every walk and action instead of only at the start of a turn, so a reload no longer wipes the week so far (or undoes a bad one). Existing saves still load.
 - Batched town trees, flower bushes, road dashes and streetlights with `THREE.InstancedMesh` and shared repeated geometries/materials (cars, clouds, hills, cinema bulbs, lamp halos/pools) to cut draw calls and GPU memory.
 - Replaced `shop-scenes.js` clerk nameplate `innerHTML` with DOM node construction and structured clerk metadata, and synced typewriter dialogue to `requestAnimationFrame` instead of `setInterval`.
 
@@ -28,6 +30,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 
 - Fixed WebGL/GPU leaks and rendering overhead: player tokens are reused/repositioned instead of rebuilt on every turn, attract-mode tokens are disposed on stop, `shop-scenes.js` disposes all textures (including unattached canvas textures and steam materials), smokestack puffs use a pooled geometry, town and shop render loops plus title-screen timers/ticker pause when obscured or hidden, and mouse hover raycasts are rAF-throttled with cached bounds and transform-only tooltip positioning.
 - Fixed computer player banking so AI players withdraw from savings (including `wdall`) for rent, clothes, degrees, appliances and Parkview Towers, and keep near-term cash reserves instead of immediately sweeping cash back into the bank.
+- Reloading a save no longer renumbers the Heights Daily's story counter.
 - Passed shared `price()` and `newsMul()` helpers into `shop-scenes.js` so clerk reactions reflect active news discounts and surcharges.
 - Delayed week-end transition while a clerk is speaking so **Turn in for the week** and last-hour actions no longer cut off clerk goodbye lines.
 - Keyboard focus now stays on the action you just used instead of dropping off the page. If the action runs out it stays focused and says why, a new job or course moves focus to its next step, and anything else that disappears moves focus to the panel heading. Starting a week also puts focus on the panel, and holding Enter no longer repeats an action.

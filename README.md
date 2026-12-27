@@ -4,7 +4,7 @@ A 3-D life-sim board game for the browser, built with [three.js](https://threejs
 
 **[▶ Play Hustle Heights in your browser](https://hustle-heights-alpha.vercel.app/)**
 
-Fourteen stops around one ring road and sixty hours a week. Land a job, earn degrees, build your savings and keep smiling. The first player to reach all four goals wins.
+Fourteen stops around one ring road and sixty hours a week. Land a job, earn degrees, build your savings and keep smiling. Reach all four goals to trigger the final round, then finish it with the best total score.
 
 ## Inspiration
 
@@ -51,10 +51,11 @@ Both run on every pull request.
 - **Luck:** random weekend events, break-ins at the cheap apartment, appliances that break, scratch cards at the pawn shop.
 - **Town news:** from week 6, headlines in the Heights Daily phone app shake up prices, pay, rent, jobs and classes for a few weeks at a time.
 - **Goals:** wealth, happiness, education and career. You set their targets before the game starts.
+- **Winning:** when a player reaches all four goals, everyone still to play that week gets their turn. Then the highest total of the four scores wins, counting only players who reached every goal. Ties go to the higher net worth, then to whoever got there first.
 
 ## Players
 
-1–4 players sharing one screen. Each seat can be a human or a computer player. The game saves itself in the browser at the start of every turn.
+1–4 players sharing one screen. Each seat can be a human or a computer player. The game saves itself in the browser after every walk and action, so a reload picks up where you left off.
 
 ## Controls
 
