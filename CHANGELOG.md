@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 - Three.js CDN and WebGL initialization failure recovery dialog, plus SHA-384 Subresource Integrity (`integrity`), `crossorigin="anonymous"`, and strict referrer policy metadata on third-party scripts.
 - Save-data schema versioning and defensive normalization (`validateSave`) so corrupted or older `localStorage` saves recover cleanly instead of crashing **Continue**.
 - A browser test that opens the real game in headless Chrome and plays a turn, run on every pull request alongside the existing tests.
+- An MIT license for the game (`LICENSE`).
 
 ### Changed
 

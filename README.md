@@ -82,3 +82,9 @@ gh release create vX.Y.Z --title "vX.Y.Z" --notes "Paste this version's CHANGELO
 ```
 
 Vercel redeploys the live game from `main`, so it shows the new number once the commit lands. GitHub Pages still serves a copy at the old address, which can lag by about 10 minutes.
+
+## License
+
+Hustle Heights is released under the [MIT License](LICENSE). Copyright (c) 2026 gitosaurusrex.
+
+three.js (MIT) and the Google Fonts Baloo 2, Caveat and Nunito (SIL Open Font License 1.1) load from CDNs, aren't included in this repository, and keep their own licenses.

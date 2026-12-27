@@ -1,6 +1,7 @@
 {
   "name": "hustle-heights",
   "version": "0.5.1",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
