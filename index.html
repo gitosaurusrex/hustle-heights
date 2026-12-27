@@ -32,9 +32,9 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing
 .btn{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--ink);min-height:44px;white-space:nowrap}
 .btn:hover{background:#fff3cf}
 .btn:active{transform:translate(2px,2px);box-shadow:none}
-.btn.primary{background:var(--tomato);color:#fff}
+.btn.primary{background:var(--tomato);color:var(--ink)}
 .btn.primary:hover{background:#ff7454}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn:disabled,.btn:disabled:hover{background:var(--soft);color:var(--muted);box-shadow:none;cursor:not-allowed;transform:none}
 .btn:focus-visible,.act:focus-visible,.loc-item:focus-visible,#townKbd:focus-visible,#panelHeading:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 #panelHeading:focus:not(:focus-visible){outline:none}
 #hud{position:fixed;z-index:5;top:calc(10px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
@@ -78,8 +78,8 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing
 .act .c{text-align:right;font-weight:800;white-space:nowrap}
 .act .d{grid-column:1/-1;color:var(--muted);font-size:13px}
 .act .why{grid-column:1/-1;color:var(--bad);font-size:13px;font-weight:800}
-.act[disabled]{background:var(--soft);box-shadow:none;cursor:not-allowed;transform:none}
-.act[disabled] b{color:var(--muted)}
+.act[disabled],.act[aria-disabled=true]{background:var(--soft);box-shadow:none;cursor:not-allowed;transform:none}
+.act[disabled] b,.act[aria-disabled=true] b{color:var(--muted)}
 .act.mine{background:#e5f7ef}
 .row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .row2 .act{display:block;text-align:center;padding:8px 4px}
@@ -194,7 +194,7 @@ details li{margin-bottom:5px}
 .tfine{margin:0;font-size:12px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.78);border-radius:8px;padding:3px 10px;text-align:center;animation:tfade .5s ease-out 1.3s both}
 @keyframes tfade{from{opacity:0;transform:translateY(10px)}}
 .ticker{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:stretch;background:var(--ink);color:#fff;border-top:2px solid var(--ink);font-weight:800;font-size:15px;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px)}
-.ticker b{flex:none;background:var(--tomato);padding:10px 14px;font:800 15px/1.2 "Baloo 2",Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;border-right:2px solid #fff;z-index:1}
+.ticker b{flex:none;background:var(--tomato);color:var(--ink);padding:10px 14px;font:800 15px/1.2 "Baloo 2",Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;border-right:2px solid #fff;z-index:1}
 .ticker .tk{flex:1;overflow:hidden;display:flex;align-items:center}
 .ticker .tk>div{display:flex;flex:none;white-space:nowrap;animation:tick var(--tdur,90s) linear infinite}
 #title.paused .ticker .tk>div{animation-play-state:paused}
@@ -206,7 +206,7 @@ details li{margin-bottom:5px}
 .nbtn{position:relative;padding:6px 10px}
 .nbtn svg{width:22px;height:26px;display:block}
 .nbtn b{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--sun);border:2px solid var(--ink);font:800 12px/18px Nunito,sans-serif;color:var(--ink);text-align:center}
-.nbtn.new b{background:var(--tomato);color:#fff}
+.nbtn.new b{background:var(--tomato)}
 .nbtn b:empty{min-width:16px;height:16px;padding:0;top:-6px;right:-6px}
 .abtn{padding:6px 10px;display:grid;place-items:center}
 .abtn svg{width:22px;height:22px;display:block}
@@ -283,7 +283,7 @@ details li{margin-bottom:5px}
 .hd-card small{display:block;color:var(--muted);font-weight:700;font-size:13px;margin-top:2px}
 .hd-old{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;width:100%;text-align:left;background:none;border:0;border-top:1.5px dashed #c9cede;padding:8px 2px;font-weight:700;font-size:14px;line-height:1.25;cursor:pointer}
 .hd-old span{color:var(--muted);font-weight:800;font-size:12px;padding-top:1px}
-.hd-new{font:800 10px/1 Nunito,sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--tomato);border-radius:10px;padding:3px 6px;margin-left:6px;vertical-align:1px}
+.hd-new{font:800 10px/1 Nunito,sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:var(--tomato);border-radius:10px;padding:3px 6px;margin-left:6px;vertical-align:1px}
 .hd-old .hd-ot{color:var(--ink);font-weight:700;font-size:14px;padding:0}
 .hd-empty{margin:6px 0 10px;color:var(--muted);font-weight:700;font-size:14px}
 body.phone-up #log{visibility:hidden}
@@ -1829,8 +1829,28 @@ function actBtn(a, p, locked) {
   return `<button type="button" class="act${a.mine ? ' mine' : ''}" data-a="${esc(a.id)}" ${w || locked ? 'disabled' : ''}><b>${esc(a.label)}</b><span class="c">${c.join(' · ') || 'free'}</span>${a.detail ? `<span class="d">${esc(a.detail)}</span>` : ''}${w && w !== 'Not your home' ? `<span class="why">${esc(w)}</span>` : ''}</button>`;
 }
 
+// renderPanel replaces every button in the panel, so put focus back where the player had it
+function restorePanelFocus(held) {
+  const pn = $('#panel'), id = held.dataset.a;
+  const act = x => pn.querySelector(`.act[data-a="${CSS.escape(x)}"]`);
+  // a new job or course swaps its button for the next step; anything else that is gone falls back to the heading
+  let el = id
+    ? act(id) || (id.startsWith('apply:') && act('work')) || (id.startsWith('enroll:') && act('attend:' + id.slice(7)))
+    : held.id && document.getElementById(held.id);
+  if (el && el.disabled) {
+    // a disabled button can't hold focus; this one stays focusable and says why it is unavailable when pressed
+    el.disabled = false;
+    el.setAttribute('aria-disabled', 'true');
+  }
+  el = el || $('#panelHeading');
+  if (!el) return;
+  el.focus({ preventScroll: true });
+  if (el.matches(':focus-visible')) el.scrollIntoView({ block: 'nearest' }); // keyboard players only
+}
+
 function renderPanel() {
   const pn = $('#panel');
+  const held = pn.contains(document.activeElement) ? document.activeElement : null;
   if (!S || !S.players || S.over) { pn.hidden = true; syncScene(null); return; }
   pn.hidden = false;
   const p = cur();
@@ -1868,6 +1888,7 @@ function renderPanel() {
     const t = $('#pMin');
     if (t) t.textContent = meOpen ? '▾' : '▴';
   }
+  if (held && !p.cpu) restorePanelFocus(held);
 }
 
 function spark(h) {
@@ -1879,7 +1900,7 @@ function spark(h) {
 
 function statusHTML(p) {
   const j = p.job && JB[p.job];
-  let h = `<div class="ph"><span class="sw" style="background:${p.color}"></span><div><h2>${esc(p.name)}</h2><p>${p.cpu ? 'Computer player' : 'Click any building or use Places to walk there.'} Living at ${HOMES[p.home].name}.</p></div><button type="button" class="btn x ptoggle" id="pMin" aria-label="Collapse">▾</button></div><div class="pbody">`;
+  let h = `<div class="ph"><span class="sw" style="background:${p.color}"></span><div><h2 id="panelHeading" tabindex="-1">${esc(p.name)}</h2><p>${p.cpu ? 'Computer player' : 'Click any building or use Places to walk there.'} Living at ${HOMES[p.home].name}.</p></div><button type="button" class="btn x ptoggle" id="pMin" aria-label="Collapse">▾</button></div><div class="pbody">`;
   const warn = [];
   if (!p.fed && p.food === 0) warn.push(['You have not eaten this week. Visit Sizzle Shack or buy groceries.', 'bad']);
   if (p.rentOwed > 0) warn.push([`You owe ${money(p.rentOwed)} rent at Keystone Realty${p.late ? '. It is late, so wages are garnished' : ''}.`, p.late ? 'bad' : '']);
@@ -1919,6 +1940,10 @@ $('#panel').addEventListener('click', e => {
     const speakMs = ShopScenes.react(lid, a.id, p, sceneCtx(p), lastMsg);
     if (S.ending && speakMs > 0) extendEndTurn(speakMs);
   }
+});
+// focus now stays on the action, so holding Enter must not repeat it
+$('#panel').addEventListener('keydown', e => {
+  if (e.repeat && e.key === 'Enter' && e.target.closest('.act')) e.preventDefault();
 });
 $('#endBtn').onclick = () => { const p = cur(); if (p.cpu || S.over || walking || S.ending) return; sfx('click'); endTurnSoon(); };
 $('#meBtn').onclick = () => { sfx('click'); openNode = null; panelReturnFocus = null; meOpen = true; if (GA) GA.setContext({ inShop: false }); renderPanel(); };
@@ -2172,7 +2197,7 @@ function showWeek(p, msgs) {
   if (S.week === 1) extra.push({ t: 'Tip: find a job first. Sizzle Shack, Corner Grocer, Starlight Cinema and Ironworks all hire beginners in casual clothes.', k: '' });
   if (p.rentOwed > 0) extra.push({ t: `Rent owed: ${money(p.rentOwed)} at Keystone Realty.`, k: p.late ? 'bad' : '' });
   const all = msgs.concat(extra);
-  const startWeek = () => { sfx('click'); hideModal(); renderPanel(); newsAlert(p); };
+  const startWeek = () => { sfx('click'); hideModal(); renderPanel(); $('#panelHeading').focus({ preventScroll: true }); newsAlert(p); };
   modal(
     `<span class="dot" style="background:${p.color};display:inline-block;vertical-align:middle;margin-right:8px"></span><span class="sub">Week ${S.week}${S.players.length > 1 ? ' · ' + esc(p.name) + "'s turn" : ''}</span><h1 id="modalTitle" style="margin-top:6px">${esc(p.name)}, you have ${p.hours} hours.</h1>
     <ul class="events">${all.map(m => `<li class="${m.k}">${esc(m.t)}</li>`).join('') || '<li>A quiet weekend. Time to get going.</li>'}</ul>
