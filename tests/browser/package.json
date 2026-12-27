@@ -1,0 +1,9 @@
+{
+  "name": "hustle-heights-browser-tests",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "three": "0.147.0"
+  }
+}

@@ -2,9 +2,9 @@
 
 A 3-D life-sim board game for the browser, built with [three.js](https://threejs.org/).
 
-**[▶ Play Hustle Heights in your browser](https://gitosaurusrex.github.io/hustle-heights/)**
+**[▶ Play Hustle Heights in your browser](https://hustle-heights-alpha.vercel.app/)**
 
-Fourteen stops around one ring road and sixty hours a week. Land a job, earn degrees, build your savings and keep smiling. The first player to reach all four goals wins.
+Fourteen stops around one ring road and sixty hours a week. Land a job, earn degrees, build your savings and keep smiling. Reach all four goals to trigger the final round, then finish it with the best total score.
 
 ## Inspiration
 
@@ -12,7 +12,7 @@ Hustle Heights is directly inspired by *Jones in the Fast Lane*, the 1990 life-s
 
 ## Play
 
-Play the live build at **https://gitosaurusrex.github.io/hustle-heights/**. No install needed.
+Play the live build at **https://hustle-heights-alpha.vercel.app/**. No install needed.
 
 To run it yourself: the game uses native ES modules with no build step—`index.html` (3-D town, HUD and game loop), `constants.js` (town layout, jobs, degrees, items and news catalog), `sim.js` (pure simulation, pricing, save validation and computer player logic), `shop-scenes.js` (3-D shop interiors and clerks), and `audio.js` (the zero-dependency Web Audio soundtrack and sound effects). It loads three.js (with Subresource Integrity) and three Google Fonts from CDNs, so you need an internet connection.
 
@@ -32,6 +32,15 @@ Simulation, pricing, news, save-validation and headless AI tests run on Node.js 
 npm test
 ```
 
+A browser test opens the real `index.html` in headless Chrome and plays a turn, and checks that a broken or half-updated copy shows an error with a working reload button instead of a blank page. It needs Google Chrome, and its two dev dependencies stay in `tests/browser`, so the game itself still has none:
+
+```bash
+npm ci --prefix tests/browser
+npm run test:browser
+```
+
+Both run on every pull request.
+
 ## How it works
 
 - **Weeks:** every player gets 60 hours a week. Walking one block costs 2 hours, or 1 with a scooter. Click a building to walk there, then choose an action. The sun sets as your hours run out.
@@ -42,10 +51,11 @@ npm test
 - **Luck:** random weekend events, break-ins at the cheap apartment, appliances that break, scratch cards at the pawn shop.
 - **Town news:** from week 6, headlines in the Heights Daily phone app shake up prices, pay, rent, jobs and classes for a few weeks at a time.
 - **Goals:** wealth, happiness, education and career. You set their targets before the game starts.
+- **Winning:** when a player reaches all four goals, everyone still to play that week gets their turn. Then the highest total of the four scores wins, counting only players who reached every goal. Ties go to the higher net worth, then to whoever got there first.
 
 ## Players
 
-1–4 players sharing one screen. Each seat can be a human or a computer player. The game saves itself in the browser at the start of every turn.
+1–4 players sharing one screen. Each seat can be a human or a computer player. The game saves itself in the browser after every walk and action, so a reload picks up where you left off.
 
 ## Controls
 
@@ -71,4 +81,4 @@ git push origin vX.Y.Z
 gh release create vX.Y.Z --title "vX.Y.Z" --notes "Paste this version's CHANGELOG section here"
 ```
 
-GitHub Pages redeploys from `main`, so the live game shows the new number once the commit lands.
+Vercel redeploys the live game from `main`, so it shows the new number once the commit lands. GitHub Pages still serves a copy at the old address, which can lag by about 10 minutes.
