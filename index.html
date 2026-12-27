@@ -330,6 +330,39 @@ body.phone-up #log{visibility:hidden}
 <div id="phone" role="dialog" aria-label="Heights Daily on your phone" aria-hidden="true" inert><div class="scr"><div class="hd-notch" aria-hidden="true"></div><div class="hd-stat"><b id="hdTime">8:00</b><span class="hd-ico" aria-hidden="true"><span class="hd-sig"><i style="height:4px"></i><i style="height:7px"></i><i style="height:11px"></i></span><span class="hd-bat"></span></span></div><div class="hd-view" id="hdView"></div></div><span class="hd-homebar" aria-hidden="true"></span></div>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="card" id="mcard"></div></dialog>
 
+<script>
+/* ================= LOAD GUARD =================
+   A plain script on purpose: when one of the game's modules is missing or out of date, none of the
+   module code below runs, so the error message can't live there. */
+function showLoadError(title, detail) {
+  var dlg = document.getElementById('modal');
+  if (document.getElementById('reloadBtn')) return; // keep the first, most specific message
+  document.getElementById('mcard').innerHTML = '<h1 id="modalTitle"></h1><p class="lede"></p><div class="mrow"><button type="button" class="btn primary" id="reloadBtn" autofocus>Reload page</button></div>';
+  document.getElementById('modalTitle').textContent = title;
+  dlg.querySelector('.lede').textContent = detail;
+  dlg.setAttribute('closedby', 'none');
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); });
+  if (!dlg.open) dlg.showModal();
+  document.getElementById('reloadBtn').onclick = function () {
+    this.disabled = true;
+    var reload = function () { location.reload(); };
+    // A plain reload can reuse the outdated file from the browser's cache, so refresh the game's own scripts first.
+    var own = performance.getEntriesByType('resource').map(function (r) { return r.name; }).filter(function (u) {
+      return u.indexOf(location.origin + '/') === 0 && /\.js$/.test(u.split('?')[0]);
+    });
+    Promise.all(own.map(function (u) { return fetch(u, { cache: 'reload' }); })).then(reload, reload);
+    setTimeout(reload, 5000);
+  };
+}
+function showBrokenGame() {
+  showLoadError(
+    'The town didn\u2019t load',
+    'Part of the game is missing or out of date, which can happen for a few minutes after an update. Reload to fetch a fresh copy. The contractor swears it was like that when they got here.'
+  );
+}
+// Module scripts finish before DOMContentLoaded, so if the game hasn't checked in by then, it never will.
+document.addEventListener('DOMContentLoaded', function () { if (!window.gameLoaded) showBrokenGame(); });
+</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="audio.js"></script>
@@ -425,14 +458,6 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
       }
     }
   });
-}
-
-function showLoadError(title, detail) {
-  modal(
-    `<h1 id="modalTitle">${esc(title)}</h1><p class="lede">${esc(detail)}</p><div class="mrow"><button type="button" class="btn primary" id="reloadBtn" autofocus>Reload page</button></div>`,
-    { dismissible: false },
-  );
-  $('#reloadBtn').onclick = () => location.reload();
 }
 
 /* ================= THREE.JS CDN & WEBGL GUARD ================= */
@@ -2338,5 +2363,9 @@ const fontsReady = document.fonts && document.fonts.load
 fontsReady.catch(() => {}).then(() => {
   buildTown();
   start();
+}).catch(err => {
+  showBrokenGame();
+  throw err;
 });
+window.gameLoaded = true; // tells the load guard that every module arrived and ran
 </script>
