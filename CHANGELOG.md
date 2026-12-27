@@ -24,6 +24,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 - Reaching all four goals now starts a final round instead of ending the game on the spot. Everyone still to play that week gets their turn, then the best total of the four scores wins, counting only players who reached every goal. Ties go to the higher net worth, then to whoever got there first. Between identical computer players, the first seat used to win about half of all four-player games and the last seat under a tenth; now each wins about a quarter. The top bar, week summary and win screen all show the final round.
 - The game saves after every walk and action instead of only at the start of a turn, so a reload no longer wipes the week so far (or undoes a bad one). Existing saves still load.
 - Batched town trees, flower bushes, road dashes and streetlights with `THREE.InstancedMesh` and shared repeated geometries/materials (cars, clouds, hills, cinema bulbs, lamp halos/pools) to cut draw calls and GPU memory.
+- Merged the town's plain-colored parts (buildings, roads, benches, hills, cars, clouds and player figures) and gave each building's window walls one shared texture, cutting a title-screen frame from 874 draw calls to 234 with the same look.
+- Streetlights now drop out of the lighting calculation until dusk, and their night shaders are built at load so dusk doesn't stutter.
+- The town draws at about 30 frames a second when nothing but background life is moving, to save battery. Walking, camera moves, time-of-day changes and the title screen keep the full frame rate.
 - Replaced `shop-scenes.js` clerk nameplate `innerHTML` with DOM node construction and structured clerk metadata, and synced typewriter dialogue to `requestAnimationFrame` instead of `setInterval`.
 
 ### Fixed
