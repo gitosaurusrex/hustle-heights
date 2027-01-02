@@ -30,13 +30,13 @@ async function load(file) {
 
 before(async () => {
   server = createServer(async (req, res) => {
-    // The game is also served from /hustle-heights/ (GitHub Pages), so mirror it there.
+    // Serve a second copy from a subfolder, to check that the game's relative paths work at any address.
     const path = new URL(req.url, 'http://localhost').pathname.replace(/^\/hustle-heights\//, '/');
     const file = path === '/' ? '/index.html' : normalize(path);
     try {
       const body = await load(file);
       if (body === null) throw new Error('missing');
-      // Same rule as GitHub Pages for scripts: the browser may reuse them for 10 minutes.
+      // Vercel makes browsers check every file, but other hosts let them reuse scripts for a while. Test that harder case.
       const cache = extname(file) === '.js' ? 'max-age=600' : 'no-store';
       res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'cache-control': cache });
       res.end(body);

@@ -87,7 +87,7 @@ git push origin vX.Y.Z
 gh release create vX.Y.Z --title "vX.Y.Z" --notes "Paste this version's CHANGELOG section here"
 ```
 
-Vercel redeploys the live game from `main`, so it shows the new number once the commit lands. GitHub Pages still serves a copy at the old address, which can lag by about 10 minutes.
+Vercel redeploys the live game from `main`, so it shows the new number once the commit lands.
 
 ## License
 

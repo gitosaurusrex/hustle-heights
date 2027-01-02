@@ -21,7 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 
 ### Changed
 
-- The README's Play link now opens the Vercel build, which always checks for the latest files. Saves belong to one web address, so games saved on the GitHub Pages copy stay there.
+- The README's Play link now opens the Vercel build, which always checks for the latest files. Saves belong to one web address, so games saved on the old GitHub Pages copy don't carry over and can't be opened once that copy is switched off.
 - Migrated the modal overlay to native `<dialog>` with `showModal()`, `aria-labelledby`, `closedby` (with Safari fallback) and `inert` on the closed Heights Daily phone overlay.
 - Reaching all four goals now starts a final round instead of ending the game on the spot. Everyone still to play that week gets their turn, then the best total of the four scores wins, counting only players who reached every goal. Ties go to the higher net worth, then to whoever got there first. Between identical computer players, the first seat used to win about half of all four-player games and the last seat under a tenth; now each wins about a quarter. The top bar, week summary and win screen all show the final round.
 - The game saves after every walk and action instead of only at the start of a turn, so a reload no longer wipes the week so far (or undoes a bad one). Existing saves still load.
