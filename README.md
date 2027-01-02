@@ -14,6 +14,8 @@ Hustle Heights is directly inspired by *Jones in the Fast Lane*, the 1990 life-s
 
 Play the live build at **https://hustle-heights-alpha.vercel.app/**. No install needed.
 
+To give it a window and icon of its own, install it: in Chrome on a computer, click the install icon at the right of the address bar; on Android, open the menu, then choose **Install and create shortcut** and **Install**. The installed game needs an internet connection and is always the same version as the website. Saves made in Chrome at that address carry over.
+
 To run it yourself: the game uses native ES modules with no build step—`index.html` (3-D town, HUD and game loop), `constants.js` (town layout, jobs, degrees, items and news catalog), `sim.js` (pure simulation, pricing, save validation and computer player logic), `shop-scenes.js` (3-D shop interiors and clerks), and `audio.js` (the zero-dependency Web Audio soundtrack and sound effects). It loads three.js (with Subresource Integrity) and three Google Fonts from CDNs, so you need an internet connection.
 
 Because browsers block ES module imports over `file://`, serve the folder over local HTTP and open it in a browser:
@@ -63,6 +65,10 @@ Both run on every pull request.
 - Keyboard navigation: use **Places** in the top bar (arrow keys / Home / End / Enter) or focus the ring-road map control and browse stops with arrow keys and Enter. Press **Escape** to close open dialogs, menus or location panels.
 - Drag to orbit the camera; scroll or pinch to zoom.
 - **End week** ends your turn early. **Me** shows your stats. **Skip ahead** speeds through computer turns.
+
+## Installable app
+
+`manifest.json` makes the game installable, and its paths are relative so it works at any address. Keep its `id` as it is: changing it would make browsers treat installed copies as a different app. There is deliberately no service worker. Chrome doesn't need one to install the game, and caching files in one could pair a new page with old scripts after a deploy.
 
 ## Versions and releases
 

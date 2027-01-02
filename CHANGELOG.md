@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and
 - Save-data schema versioning and defensive normalization (`validateSave`) so corrupted or older `localStorage` saves recover cleanly instead of crashing **Continue**.
 - A browser test that opens the real game in headless Chrome and plays a turn, run on every pull request alongside the existing tests.
 - An MIT license for the game (`LICENSE`).
+- Hustle Heights can be installed as an app. In Chrome, use the install icon in the address bar (or the menu on a phone) and the game opens in its own window with its own skyline icon. It keeps no offline copy, so an installed game updates exactly like the website and still needs an internet connection.
 
 ### Changed
 

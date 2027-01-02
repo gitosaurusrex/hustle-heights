@@ -10,7 +10,7 @@ import { chromium } from 'playwright-core';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const MODULES = fileURLToPath(new URL('./node_modules/', import.meta.url));
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
 
 const CDN = 'https://cdn.jsdelivr.net/npm/';
 
@@ -30,7 +30,8 @@ async function load(file) {
 
 before(async () => {
   server = createServer(async (req, res) => {
-    const path = new URL(req.url, 'http://localhost').pathname;
+    // The game is also served from /hustle-heights/ (GitHub Pages), so mirror it there.
+    const path = new URL(req.url, 'http://localhost').pathname.replace(/^\/hustle-heights\//, '/');
     const file = path === '/' ? '/index.html' : normalize(path);
     try {
       const body = await load(file);
@@ -128,3 +129,19 @@ test('a blocked three.js download shows its own error', async () => {
   await page.locator('#reloadBtn').waitFor();
   assert.match(await page.locator('#mcard').textContent(), /three\.js/i);
 });
+
+for (const path of ['', 'hustle-heights/']) {
+  test(`Chrome can install the game from /${path}`, async () => {
+    await page.goto(base + path);
+    const cdp = await context.newCDPSession(page);
+    const { url, errors, manifest } = await cdp.send('Page.getAppManifest');
+    assert.equal(url, `${base}${path}manifest.json`);
+    assert.deepEqual(errors, []);
+    assert.equal(manifest.startUrl, base + path);
+    assert.equal(manifest.scope, base + path);
+    // Test contexts are incognito, where Chrome never installs apps. Anything else is a real problem.
+    const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors');
+    assert.deepEqual(installabilityErrors.map(e => e.errorId).filter(id => id !== 'in-incognito'), []);
+    for (const icon of manifest.icons) assert.equal((await page.request.get(icon.url)).status(), 200, icon.url);
+  });
+}
